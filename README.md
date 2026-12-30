@@ -19,12 +19,12 @@ It is for two people, and for groups of up to ten, which one of the phones carri
 - encrypt everything from phone to phone, on top of Tor's own encryption: P-256 and ML-KEM-768 together, AES-256-GCM, new keys for every connection;
 - show twenty numbers to compare, so that you can be sure nobody is in between;
 - keep the internet address of each phone from the other one, and who talks with whom from the network;
-- keep contacts, messages and the vault sealed on the phone, with keys from its keystore, and out of backups.
+- keep contacts, messages and the vault sealed on the phone, with keys from its keystore, and out of backups;
+- protect your connection about as much as Orbot or Tor Browser.
 
 **It does not**
 
-- hide from your network that you use Tor. The bridges help against ordinary filters, not against a determined censor, and whoever runs them sees your internet address instead. **Automatic** goes straight to Tor, or by the way that worked last, and also tries the bridges if nothing moves for a few seconds; choose **Direct** if you do not want that;
-- protect against somebody who can watch the networks of both phones at once, or who has control of one of the phones;
+- hide from your network that you're using Tor;
 - make the other person's phone forget. Burning is a request that an unchanged Beeswax carries out, and does not reach copies saved elsewhere;
 - hide anything in a group from the phone that hosts it. That phone opens everything said there and could change it. Joining incognito hides you from the other members, not from the host;
 - keep messages anywhere for you. Both phones have to be on at the same time, and there is no backup.
