@@ -1,0 +1,316 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The card of a contact or a group, over the list. What is in it stands 20dp from its edges, signs included. -->
+<dev.quantumfox.walkie.ui.CardFrame
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_gravity="center"
+    android:layout_margin="12dp"
+    android:foreground="@drawable/wk_card_edge">
+    <ScrollView
+        android:id="@+id/wkCardScroll"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content">
+        <!-- It has the focus until a field is touched, so that no keyboard comes and what is typed goes nowhere else. -->
+        <LinearLayout
+            android:id="@+id/wkCardAll"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:defaultFocusHighlightEnabled="false"
+            android:focusable="true"
+            android:focusableInTouchMode="true"
+            android:importantForAccessibility="no"
+            android:orientation="vertical"
+            android:paddingBottom="20dp">
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:paddingHorizontal="8dp"
+                android:paddingTop="4dp">
+                <ImageView
+                    android:id="@+id/wkCardInfo"
+                    style="@style/Wk.Icon"
+                    android:contentDescription="@string/wk_card_info"
+                    android:src="@drawable/wk_ic_info" />
+                <Space
+                    android:layout_width="0dp"
+                    android:layout_height="1dp"
+                    android:layout_weight="1" />
+                <ImageView
+                    android:id="@+id/wkCardMore"
+                    style="@style/Wk.Icon"
+                    android:contentDescription="@string/wk_more"
+                    android:src="@drawable/wk_ic_more" />
+                <ImageView
+                    android:id="@+id/wkCardClose"
+                    style="@style/Wk.Icon"
+                    android:contentDescription="@string/wk_card_close"
+                    android:src="@drawable/wk_ic_close"
+                    app:tint="@color/wk_text" />
+            </LinearLayout>
+            <TextView
+                android:id="@+id/wkCardHelp"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginHorizontal="20dp"
+                android:layout_marginTop="4dp"
+                android:layout_marginBottom="16dp"
+                android:accessibilityLiveRegion="polite"
+                android:background="@drawable/wk_panel"
+                android:lineSpacingMultiplier="1.1"
+                android:paddingHorizontal="16dp"
+                android:paddingVertical="14dp"
+                android:textColor="@color/wk_text"
+                android:textSize="14sp"
+                android:visibility="gone" />
+            <!-- Larger with a picture of theirs: see CardPage. -->
+            <dev.quantumfox.walkie.ui.ContactRing
+                android:id="@+id/wkFace"
+                android:layout_width="96dp"
+                android:layout_height="96dp"
+                android:layout_gravity="center_horizontal"
+                android:importantForAccessibility="no" />
+            <!-- For the host of a group that has none. After that a tap on the picture is enough. -->
+            <TextView
+                android:id="@+id/wkCardPicture"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center_horizontal"
+                android:background="?attr/selectableItemBackground"
+                android:gravity="center"
+                android:minHeight="40dp"
+                android:paddingHorizontal="16dp"
+                android:text="@string/wk_group_picture_add"
+                android:textColor="@color/wk_gold"
+                android:textSize="15sp"
+                android:visibility="gone" />
+            <TextView
+                android:id="@+id/wkName"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginHorizontal="20dp"
+                android:layout_marginTop="8dp"
+                android:accessibilityHeading="true"
+                android:ellipsize="end"
+                android:gravity="center_horizontal"
+                android:maxLines="3"
+                android:textColor="@color/wk_text"
+                android:textSize="22sp"
+                android:textStyle="bold" />
+            <LinearLayout
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center_horizontal"
+                android:layout_marginHorizontal="20dp"
+                android:layout_marginTop="2dp"
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
+                <ImageView
+                    android:id="@+id/wkDot"
+                    android:layout_width="8dp"
+                    android:layout_height="8dp"
+                    android:layout_marginEnd="6dp"
+                    android:importantForAccessibility="no"
+                    android:src="@drawable/wk_dot" />
+                <TextView
+                    android:id="@+id/wkStatus"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:textColor="@color/wk_text_quiet"
+                    android:textSize="14sp" />
+            </LinearLayout>
+            <dev.quantumfox.walkie.ui.SideBySide
+                android:id="@+id/wkCardButtons"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center_horizontal"
+                android:layout_marginHorizontal="20dp"
+                android:layout_marginTop="16dp"
+                android:gravity="center">
+                <TextView
+                    android:id="@+id/wkWrite"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:background="@drawable/wk_box"
+                    android:clickable="true"
+                    android:focusable="true"
+                    android:gravity="center"
+                    android:maxLines="1"
+                    android:minWidth="116dp"
+                    android:minHeight="48dp"
+                    android:paddingHorizontal="12dp"
+                    android:text="@string/wk_messages"
+                    android:textColor="@color/wk_text"
+                    android:textSize="15sp"
+                    android:textStyle="bold" />
+                <TextView
+                    android:id="@+id/wkTalk"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:background="@drawable/wk_box"
+                    android:clickable="true"
+                    android:focusable="true"
+                    android:gravity="center"
+                    android:maxLines="1"
+                    android:minWidth="116dp"
+                    android:minHeight="48dp"
+                    android:paddingHorizontal="12dp"
+                    android:text="@string/wk_hold"
+                    android:textColor="@color/wk_text"
+                    android:textSize="15sp"
+                    android:textStyle="bold" />
+            </dev.quantumfox.walkie.ui.SideBySide>
+            <!-- Of a group. -->
+            <LinearLayout
+                android:id="@+id/wkCardPeople"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginHorizontal="20dp"
+                android:layout_marginTop="16dp"
+                android:background="@drawable/wk_person_card"
+                android:clickable="true"
+                android:focusable="true"
+                android:gravity="center_vertical"
+                android:minHeight="56dp"
+                android:orientation="horizontal"
+                android:paddingHorizontal="14dp"
+                android:paddingVertical="8dp"
+                android:visibility="gone">
+                <ImageView
+                    android:layout_width="24dp"
+                    android:layout_height="24dp"
+                    android:importantForAccessibility="no"
+                    android:src="@drawable/wk_ic_people"
+                    app:tint="@color/wk_gold" />
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginHorizontal="12dp"
+                    android:layout_weight="1"
+                    android:orientation="vertical">
+                    <TextView
+                        android:id="@+id/wkCardCount"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:fontFamily="sans-serif-medium"
+                        android:textColor="@color/wk_text"
+                        android:textSize="16sp"
+                        tools:text="@string/wk_group_people" />
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="@string/wk_group_page"
+                        android:textColor="@color/wk_text_quiet"
+                        android:textSize="13sp" />
+                </LinearLayout>
+                <ImageView
+                    android:layout_width="24dp"
+                    android:layout_height="24dp"
+                    android:importantForAccessibility="no"
+                    android:src="@drawable/wk_ic_forward"
+                    app:tint="@color/wk_gold" />
+            </LinearLayout>
+            <!-- Of a contact. -->
+            <LinearLayout
+                android:id="@+id/wkCardPhonePart"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:visibility="gone">
+                <TextView
+                    style="@style/Wk.Heading"
+                    android:layout_marginStart="24dp"
+                    android:layout_marginEnd="20dp"
+                    android:accessibilityHeading="true"
+                    android:labelFor="@id/wkCardPhone"
+                    android:text="@string/wk_card_phone"
+                    android:textColor="@color/wk_gold" />
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="20dp"
+                    android:layout_marginTop="6dp"
+                    android:layout_marginEnd="8dp"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal">
+                    <EditText
+                        android:id="@+id/wkCardPhone"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:background="@drawable/wk_field"
+                        android:enabled="false"
+                        android:hint="@string/wk_card_phone_hint"
+                        android:imeOptions="actionNext|flagNoPersonalizedLearning|flagNoExtractUi"
+                        android:importantForAutofill="no"
+                        android:inputType="phone"
+                        android:minHeight="48dp"
+                        android:nextFocusForward="@id/wkCardNotes"
+                        android:paddingHorizontal="18dp"
+                        android:paddingVertical="10dp"
+                        android:saveEnabled="false"
+                        android:textColor="@color/wk_text"
+                        android:textColorHint="@color/wk_text_quiet"
+                        android:textSize="16sp" />
+                    <ImageView
+                        android:id="@+id/wkCardCall"
+                        style="@style/Wk.Icon"
+                        android:contentDescription="@string/wk_card_phone_do"
+                        android:enabled="false"
+                        android:src="@drawable/wk_ic_phone"
+                        app:tint="@color/wk_edge_off" />
+                </LinearLayout>
+            </LinearLayout>
+            <!-- Not of a group that still waits for its host. -->
+            <LinearLayout
+                android:id="@+id/wkCardNotesPart"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical">
+                <TextView
+                    style="@style/Wk.Heading"
+                    android:layout_marginStart="24dp"
+                    android:layout_marginEnd="20dp"
+                    android:accessibilityHeading="true"
+                    android:labelFor="@id/wkCardNotes"
+                    android:text="@string/wk_card_notes"
+                    android:textColor="@color/wk_gold" />
+                <TextView
+                    android:id="@+id/wkCardShut"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="24dp"
+                    android:layout_marginTop="4dp"
+                    android:layout_marginEnd="20dp"
+                    android:text="@string/wk_card_shut"
+                    android:textColor="@color/wk_wait"
+                    android:textSize="14sp"
+                    android:visibility="gone" />
+                <EditText
+                    android:id="@+id/wkCardNotes"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginHorizontal="20dp"
+                    android:layout_marginTop="6dp"
+                    android:background="@drawable/wk_field"
+                    android:enabled="false"
+                    android:gravity="top|start"
+                    android:hint="@string/wk_card_notes_hint"
+                    android:imeOptions="flagNoPersonalizedLearning|flagNoExtractUi"
+                    android:importantForAutofill="no"
+                    android:inputType="textMultiLine|textCapSentences|textNoSuggestions"
+                    android:lineSpacingMultiplier="1.15"
+                    android:minLines="3"
+                    android:paddingHorizontal="18dp"
+                    android:paddingVertical="14dp"
+                    android:saveEnabled="false"
+                    android:textColor="@color/wk_text"
+                    android:textColorHint="@color/wk_text_quiet"
+                    android:textSize="16sp" />
+            </LinearLayout>
+        </LinearLayout>
+    </ScrollView>
+</dev.quantumfox.walkie.ui.CardFrame>

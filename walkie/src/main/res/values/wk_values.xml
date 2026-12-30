@@ -1,0 +1,109 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:tools="http://schemas.android.com/tools">
+    <!-- Black and gold. The light ones are in values-notnight; which it is, see Choices. -->
+    <color name="wk_page">#070707</color>
+    <color name="wk_card">#141414</color>
+    <!-- Gold to fill something with. -->
+    <color name="wk_accent">#FFC21A</color>
+    <!-- Gold to write or draw a line with. -->
+    <color name="wk_gold">#FFC21A</color>
+    <!-- Writing and icons on gold. -->
+    <color name="wk_ink">#171004</color>
+    <color name="wk_text">#FFFFFF</color>
+    <color name="wk_text_quiet">#A6A6A6</color>
+    <color name="wk_wait">#FF9440</color>
+    <color name="wk_good">#35E07A</color>
+    <color name="wk_bad">#F0525F</color>
+    <color name="wk_good_tint">#1F35E07A</color>
+    <!-- Laid over itself a few times, for the light around what is on. -->
+    <color name="wk_good_glow">#1A35E07A</color>
+    <!-- What lies on a card or opens over the page. -->
+    <color name="wk_raised">#1E1E1E</color>
+    <!-- What somebody else wrote. -->
+    <color name="wk_bubble">#242424</color>
+    <!-- The same, with something to play that has not been played. -->
+    <color name="wk_unheard_fill">#3A2E0C</color>
+    <color name="wk_unheard_edge">#FFC21A</color>
+    <color name="wk_line">#2B2B2B</color>
+    <color name="wk_edge">#4D4D4D</color>
+    <color name="wk_edge_off">#707070</color>
+    <color name="wk_gold_card">#1A1812</color>
+    <color name="wk_gold_edge">#B8860B</color>
+    <!-- The card about privacy in the settings: where its gold begins, and the light behind its cell. -->
+    <color name="wk_gold_deep">#241B06</color>
+    <color name="wk_gold_light">#55FFC21A</color>
+    <color name="wk_press">#33FFFFFF</color>
+    <!-- Over the list while a card lies on it. -->
+    <color name="wk_dim">#B3000000</color>
+    <color name="wk_unlit">#3D3D3D</color>
+    <color name="wk_shine">#FFE9A8</color>
+    <color name="wk_bar">#070707</color>
+    <bool name="wk_light">false</bool>
+    <!-- The arcs of the quality dial, and what is written beside it. -->
+    <array name="wk_dial">
+        <item>#A98532</item>
+        <item>#D29E22</item>
+        <item>#FFC21A</item>
+        <item>#FFE08A</item>
+    </array>
+    <array name="wk_dial_names">
+        <item>#A98532</item>
+        <item>#D29E22</item>
+        <item>#FFC21A</item>
+        <item>#FFE08A</item>
+    </array>
+
+    <!-- The same in light and in dark: behind the logo and videos, and on red, green or a picture. -->
+    <color name="wk_night">#070707</color>
+    <color name="wk_white">#FFFFFF</color>
+    <!-- On the picture of the camera, which is the same in both themes. -->
+    <color name="wk_scan_gold">#FFC21A</color>
+    <color name="wk_night_quiet">#A6A6A6</color>
+
+    <style name="Wk.Base" parent="Theme.AppCompat.NoActionBar" />
+    <style name="Wk.Theme" parent="Wk.Base">
+        <item name="android:windowBackground">@color/wk_page</item>
+        <item name="android:statusBarColor">@color/wk_page</item>
+        <item name="android:navigationBarColor">@color/wk_bar</item>
+        <item name="android:windowLightStatusBar">@bool/wk_light</item>
+        <item name="colorAccent">@color/wk_gold</item>
+        <item name="colorBackgroundFloating">@color/wk_raised</item>
+        <item name="android:textColorPrimary">@color/wk_text</item>
+        <item name="android:textColorSecondary">@color/wk_text_quiet</item>
+    </style>
+    <!--
+        What Android shows before the app is there to ask, always black and gold: it goes by the
+        phone's own theme, and would show a white page to somebody who has chosen the dark one.
+        WalkieScreen puts Wk.Theme in its place.
+    -->
+    <style name="Wk.Launch" parent="Wk.Theme">
+        <item name="android:windowBackground">@color/wk_night</item>
+        <item name="android:statusBarColor">@color/wk_night</item>
+        <item name="android:navigationBarColor">@color/wk_night</item>
+        <item name="android:windowLightStatusBar">false</item>
+        <item name="android:windowLightNavigationBar" tools:targetApi="27">false</item>
+    </style>
+    <style name="Wk.Button" parent="">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:minHeight">52dp</item>
+        <item name="android:background">@drawable/wk_button</item>
+        <item name="android:clickable">true</item>
+        <item name="android:focusable">true</item>
+        <item name="android:gravity">center</item>
+        <item name="android:padding">12dp</item>
+        <item name="android:textColor">@color/wk_ink</item>
+        <item name="android:textSize">16sp</item>
+        <item name="android:textStyle">bold</item>
+    </style>
+    <style name="Wk.Button.Quiet">
+        <item name="android:background">@drawable/wk_card</item>
+        <item name="android:textColor">@color/wk_text</item>
+    </style>
+    <style name="Wk.Icon" parent="">
+        <item name="android:layout_width">48dp</item>
+        <item name="android:layout_height">48dp</item>
+        <item name="android:background">?attr/selectableItemBackgroundBorderless</item>
+        <item name="android:padding">12dp</item>
+    </style>
+</resources>

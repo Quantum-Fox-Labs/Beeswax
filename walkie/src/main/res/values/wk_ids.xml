@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- On a button that is held to talk: a slide does not start from it. -->
+    <item name="wk_held" type="id" />
+</resources>

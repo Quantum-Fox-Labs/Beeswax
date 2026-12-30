@@ -1,0 +1,145 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The first page of the settings: how private Beeswax is set, and the way to everything else. -->
+<LinearLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/wkRoot"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical">
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:paddingHorizontal="4dp">
+        <ImageView
+            android:id="@+id/wkBack"
+            style="@style/Wk.Icon"
+            android:contentDescription="@string/wk_back"
+            android:src="@drawable/wk_ic_back" />
+        <TextView
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="4dp"
+            android:layout_weight="1"
+            android:accessibilityHeading="true"
+            android:text="@string/wk_settings"
+            android:textColor="@color/wk_text"
+            android:textSize="22sp"
+            android:textStyle="bold" />
+    </LinearLayout>
+    <ScrollView
+        android:id="@+id/wkScroll"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent">
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:clipChildren="false"
+            android:clipToPadding="false"
+            android:orientation="vertical"
+            android:paddingHorizontal="16dp"
+            android:paddingTop="12dp"
+            android:paddingBottom="24dp">
+            <!-- Its gold and the light around it are drawn; see GoldCard. -->
+            <LinearLayout
+                android:id="@+id/wkPrivacy"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:clickable="true"
+                android:focusable="true"
+                android:foreground="@drawable/wk_press_card"
+                android:gravity="center_vertical"
+                android:orientation="horizontal"
+                android:paddingVertical="18dp"
+                android:paddingStart="12dp"
+                android:paddingEnd="16dp">
+                <FrameLayout
+                    android:layout_width="92dp"
+                    android:layout_height="92dp"
+                    android:background="@drawable/wk_cell_glow">
+                    <ImageView
+                        android:layout_width="match_parent"
+                        android:layout_height="match_parent"
+                        android:background="@drawable/wk_cell"
+                        android:importantForAccessibility="no"
+                        android:padding="23dp"
+                        android:src="@drawable/wk_ic_shield"
+                        app:tint="@color/wk_gold" />
+                </FrameLayout>
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="14dp"
+                    android:layout_weight="1"
+                    android:orientation="vertical">
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginBottom="3dp"
+                        android:text="@string/wk_settings_private"
+                        android:textColor="@color/wk_text"
+                        android:textSize="19sp"
+                        android:textStyle="bold" />
+                    <TextView
+                        android:id="@+id/wkSayLock"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="3dp"
+                        android:textColor="@color/wk_text_quiet"
+                        android:textSize="13sp" />
+                    <TextView
+                        android:id="@+id/wkSayPictures"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="3dp"
+                        android:textColor="@color/wk_text_quiet"
+                        android:textSize="13sp" />
+                    <TextView
+                        android:id="@+id/wkSayBurn"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="3dp"
+                        android:textColor="@color/wk_text_quiet"
+                        android:textSize="13sp" />
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="9dp"
+                        android:drawableEnd="@drawable/wk_ic_go"
+                        android:drawablePadding="2dp"
+                        android:drawableTint="@color/wk_gold"
+                        android:fontFamily="sans-serif-medium"
+                        android:gravity="center_vertical"
+                        android:text="@string/wk_settings_change"
+                        android:textColor="@color/wk_gold"
+                        android:textSize="15sp" />
+                </LinearLayout>
+            </LinearLayout>
+            <Space
+                android:layout_width="match_parent"
+                android:layout_height="14dp" />
+            <include
+                android:id="@+id/wkHelp"
+                layout="@layout/wk_settings_card" />
+            <include
+                android:id="@+id/wkLook"
+                layout="@layout/wk_settings_card" />
+            <include
+                android:id="@+id/wkSound"
+                layout="@layout/wk_settings_card" />
+            <include
+                android:id="@+id/wkAbout"
+                layout="@layout/wk_settings_card" />
+            <dev.quantumfox.walkie.ui.SoftLogo
+                android:layout_width="230dp"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center_horizontal"
+                android:layout_marginTop="18dp"
+                android:adjustViewBounds="true"
+                android:importantForAccessibility="no"
+                android:src="@drawable/wk_logo" />
+        </LinearLayout>
+    </ScrollView>
+</LinearLayout>

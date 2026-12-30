@@ -1,0 +1,171 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:visibility="gone">
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:minHeight="60dp"
+        android:paddingStart="16dp"
+        android:paddingEnd="6dp">
+        <TextView
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:text="@string/wk_contacts"
+            android:textColor="@color/wk_text"
+            android:textSize="26sp"
+            android:ellipsize="end"
+            android:maxLines="1"
+            android:textStyle="bold" />
+        <ImageView
+            android:id="@+id/wkFind"
+            style="@style/Wk.Icon"
+            android:contentDescription="@string/wk_search"
+            android:src="@drawable/wk_ic_search" />
+        <ImageView
+            android:id="@+id/wkAdd"
+            style="@style/Wk.Icon"
+            android:contentDescription="@string/wk_add"
+            android:src="@drawable/wk_ic_add" />
+        <ImageView
+            android:id="@+id/wkCodes"
+            style="@style/Wk.Icon"
+            android:contentDescription="@string/wk_codes"
+            android:src="@drawable/wk_ic_qr" />
+    </LinearLayout>
+    <EditText
+        android:id="@+id/wkSearch"
+        android:layout_width="match_parent"
+        android:layout_height="48dp"
+        android:layout_marginHorizontal="16dp"
+        android:layout_marginBottom="8dp"
+        android:autofillHints=""
+        android:background="@drawable/wk_field"
+        android:hint="@string/wk_search_hint"
+        android:imeOptions="actionSearch|flagNoPersonalizedLearning"
+        android:inputType="textNoSuggestions"
+        android:paddingHorizontal="18dp"
+        android:textColor="@color/wk_text"
+        android:textColorHint="@color/wk_text_quiet"
+        android:textSize="16sp"
+        android:visibility="gone" />
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="match_parent">
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:paddingBottom="20dp">
+            <!-- This phone's own picture, which the others see. -->
+            <LinearLayout
+                android:id="@+id/wkMe"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginHorizontal="16dp"
+                android:background="@drawable/wk_person_card"
+                android:clickable="true"
+                android:focusable="true"
+                android:gravity="center_vertical"
+                android:orientation="horizontal"
+                android:padding="12dp">
+                <dev.quantumfox.walkie.ui.ContactRing
+                    android:id="@+id/wkMyRing"
+                    android:layout_width="56dp"
+                    android:layout_height="56dp"
+                    android:importantForAccessibility="no" />
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:layout_marginStart="12dp"
+                    android:orientation="vertical">
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="@string/wk_me"
+                        android:textColor="@color/wk_text"
+                        android:textSize="17sp"
+                        android:fontFamily="sans-serif-medium" />
+                    <TextView
+                        android:id="@+id/wkMeAbout"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:textColor="@color/wk_text_quiet"
+                        android:textSize="13sp" />
+                </LinearLayout>
+            </LinearLayout>
+            <TextView
+                android:id="@+id/wkMaking"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="@string/wk_making_invite"
+                android:textColor="@color/wk_wait"
+                android:textSize="15sp"
+                android:accessibilityLiveRegion="polite"
+                android:paddingHorizontal="20dp"
+                android:paddingTop="14dp"
+                android:visibility="gone" />
+            <!-- Two lists, of which one is open. -->
+            <LinearLayout
+                android:id="@+id/wkLists"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:gravity="center_vertical"
+                android:orientation="horizontal"
+                android:paddingStart="16dp"
+                android:paddingEnd="6dp">
+                <include
+                    android:id="@+id/wkListContacts"
+                    layout="@layout/wk_list_tab" />
+                <include
+                    android:id="@+id/wkListGroups"
+                    layout="@layout/wk_list_tab" />
+                <ImageView
+                    android:id="@+id/wkContactsInfo"
+                    style="@style/Wk.Icon"
+                    android:contentDescription="@string/wk_contacts_info"
+                    android:src="@drawable/wk_ic_info" />
+            </LinearLayout>
+            <TextView
+                android:id="@+id/wkContactsHelp"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="@string/wk_contacts_about"
+                android:textColor="@color/wk_text_quiet"
+                android:textSize="15sp"
+                android:accessibilityLiveRegion="polite"
+                android:paddingHorizontal="20dp"
+                android:paddingTop="8dp"
+                android:paddingBottom="10dp"
+                android:visibility="gone" />
+            <TextView
+                android:id="@+id/wkContactsNone"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:textColor="@color/wk_text_quiet"
+                android:textSize="15sp"
+                android:paddingHorizontal="20dp"
+                android:paddingVertical="8dp" />
+            <LinearLayout
+                android:id="@+id/wkList"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical" />
+            <TextView
+                android:id="@+id/wkContactsNewGroup"
+                style="@style/Wk.Button"
+                android:layout_marginHorizontal="16dp"
+                android:layout_marginTop="12dp"
+                android:text="@string/wk_group_new"
+                android:visibility="gone" />
+        </LinearLayout>
+    </ScrollView>
+</LinearLayout>

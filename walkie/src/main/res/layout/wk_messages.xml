@@ -1,0 +1,181 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:visibility="gone">
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:orientation="vertical">
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center_vertical"
+            android:orientation="horizontal"
+            android:paddingHorizontal="16dp"
+            android:paddingTop="8dp"
+            android:paddingBottom="6dp">
+            <ImageView
+                android:id="@+id/wkBee"
+                android:layout_width="52dp"
+                android:layout_height="52dp"
+                android:importantForAccessibility="no"
+                android:src="@drawable/wk_bee" />
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="12dp"
+                android:layout_weight="1"
+                android:orientation="vertical">
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:ellipsize="end"
+                    android:includeFontPadding="false"
+                    android:maxLines="1"
+                    android:text="@string/wk_tab_beeswax"
+                    android:textColor="@color/wk_gold"
+                    android:textSize="23sp"
+                    android:textStyle="bold" />
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="2dp"
+                    android:ellipsize="end"
+                    android:maxLines="1"
+                    android:text="@string/wk_encrypted"
+                    android:textColor="@color/wk_text"
+                    android:textSize="13sp" />
+            </LinearLayout>
+            <ImageView
+                android:layout_width="42dp"
+                android:layout_height="42dp"
+                android:layout_marginStart="8dp"
+                android:layout_marginEnd="8dp"
+                android:importantForAccessibility="no"
+                android:src="@drawable/wk_ic_shield"
+                app:tint="@color/wk_gold" />
+        </LinearLayout>
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center_vertical"
+            android:minHeight="56dp"
+            android:orientation="horizontal"
+            android:paddingStart="16dp"
+            android:paddingEnd="6dp">
+            <ImageView
+                android:layout_width="30dp"
+                android:layout_height="30dp"
+                android:layout_marginEnd="10dp"
+                android:importantForAccessibility="no"
+                android:src="@drawable/wk_ic_messages"
+                app:tint="@color/wk_gold" />
+            <TextView
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:ellipsize="end"
+                android:maxLines="1"
+                android:text="@string/wk_messages"
+                android:textColor="@color/wk_text"
+                android:textSize="28sp"
+                android:textStyle="bold" />
+            <ImageView
+            android:id="@+id/wkFind"
+            style="@style/Wk.Icon"
+            android:contentDescription="@string/wk_search"
+            android:src="@drawable/wk_ic_search" />
+        </LinearLayout>
+        <EditText
+            android:id="@+id/wkSearch"
+            android:layout_width="match_parent"
+            android:layout_height="48dp"
+            android:layout_marginHorizontal="16dp"
+            android:layout_marginBottom="8dp"
+            android:autofillHints=""
+            android:background="@drawable/wk_field"
+            android:hint="@string/wk_search_hint"
+            android:imeOptions="actionSearch|flagNoPersonalizedLearning"
+            android:inputType="textNoSuggestions"
+            android:paddingHorizontal="18dp"
+            android:textColor="@color/wk_text"
+            android:textColorHint="@color/wk_text_quiet"
+            android:textSize="16sp"
+            android:visibility="gone" />
+        <HorizontalScrollView
+            android:id="@+id/wkFilterBar"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:fadingEdgeLength="40dp"
+            android:paddingBottom="10dp"
+            android:requiresFadingEdge="horizontal"
+            android:scrollbars="none">
+            <LinearLayout
+                android:id="@+id/wkFilters"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:paddingStart="16dp"
+                android:paddingEnd="8dp"
+                android:orientation="horizontal" />
+        </HorizontalScrollView>
+        <ScrollView
+            android:id="@+id/wkMessagesScroll"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent">
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:paddingBottom="88dp">
+                <!-- Only if the groups cannot be opened. -->
+                <TextView
+                    android:id="@+id/wkGroupsShut"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:paddingHorizontal="20dp"
+                    android:paddingVertical="8dp"
+                    android:textColor="@color/wk_text"
+                    android:textSize="15sp"
+                    android:visibility="gone" />
+                <TextView
+                    android:id="@+id/wkMessagesNone"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:paddingHorizontal="20dp"
+                    android:paddingVertical="8dp"
+                    android:textColor="@color/wk_text_quiet"
+                    android:textSize="15sp" />
+                <TextView
+                    android:id="@+id/wkGroupsNew"
+                    style="@style/Wk.Button"
+                    android:layout_marginHorizontal="16dp"
+                    android:layout_marginTop="8dp"
+                    android:text="@string/wk_group_new"
+                    android:visibility="gone" />
+                <LinearLayout
+                    android:id="@+id/wkList"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical" />
+            </LinearLayout>
+        </ScrollView>
+    </LinearLayout>
+    <ImageView
+        android:id="@+id/wkCompose"
+        android:layout_width="60dp"
+        android:layout_height="60dp"
+        android:layout_gravity="bottom|end"
+        android:layout_margin="18dp"
+        android:background="@drawable/wk_round"
+        android:clickable="true"
+        android:contentDescription="@string/wk_compose"
+        android:elevation="6dp"
+        android:focusable="true"
+        android:padding="17dp"
+        android:src="@drawable/wk_ic_compose"
+        app:tint="@color/wk_ink" />
+</FrameLayout>

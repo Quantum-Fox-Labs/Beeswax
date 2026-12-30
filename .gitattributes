@@ -1,0 +1,25 @@
+# Let Git decide what is text, and store it with LF in the repository.
+* text=auto
+
+# These two are read by programs that care which line ending they get.
+# gradlew is run by a shell and breaks with CRLF; .bat is run by cmd and wants CRLF.
+*.bat  text eol=crlf
+*.cmd  text eol=crlf
+*.ps1  text eol=crlf
+gradlew      text eol=lf
+
+# Goes into the app as it is, so it has to be the same wherever the app is built.
+walkie/src/main/assets/licences.txt text eol=lf
+*.sh         text eol=lf
+
+# Binary: never touch these, and never try to diff them as text.
+*.png  binary
+*.webp binary
+*.jpg  binary
+*.jks  binary
+*.aab  binary
+*.apk  binary
+*.so   binary
+*.zip  binary
+*.jar  binary
+*.mp3  binary

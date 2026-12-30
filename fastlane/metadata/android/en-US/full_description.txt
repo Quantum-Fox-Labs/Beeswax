@@ -1,0 +1,34 @@
+Hold a button and talk. The other person hears you while you speak, as with a walkie-talkie. Beeswax sends everything from phone to phone through the Tor network. It has no server of its own, no account and no phone number.
+
+You add somebody by letting them scan a code or by sending them a link. Each invite works once. Then you read twenty numbers to each other: if they are the same on both phones, nobody is in between.
+
+What it can do
+
+- Voice, heard live and kept as a note, in four qualities from 8 to 56 kbit/s
+- If the line drops while you talk, keep talking: the rest is sent when it is back
+- Photos, videos of up to 20 seconds, typed messages, and files of up to 10 MB (3 MB in groups)
+- Ringing the other phone
+- Groups of up to ten people, under your own name or another one
+- Burning what was said, on both phones, by hand or by itself after a time
+- A vault for your own notes and for what you want to keep
+- An app lock, and screenshots blocked unless you allow them
+- Bridges (obfs4, Snowflake, meek) for networks that block Tor
+
+How it protects you
+
+- Everything is encrypted from phone to phone with new keys for every connection, using P-256 and ML-KEM-768 together, so that what somebody records today should stay closed to a later quantum computer.
+- Neither person's internet address is shown to the other.
+- Contacts, messages and the vault are encrypted on the phone and left out of backups.
+- Photos you send have no place, time or make of phone in them. Files go exactly as they are.
+
+What you should know
+
+- Both phones have to be on at the same time. Nothing waits on a server.
+- The connection stays open while Beeswax is on. That uses more battery than most apps, and about 35 MB of data a day in each direction for each contact, even when nobody talks. A notification shows while it is on.
+- Your network can see that you use Tor, unless a bridge hides it. Beeswax goes straight to Tor, or by the way that worked last, and also tries bridges by itself if nothing moves for a few seconds. Those who run them, among them the commercial network CDN77 and public STUN servers, can then see your internet address, but nothing of what you say or to whom. Choose Direct to stay without them.
+- Burning is carried out by the other person's Beeswax. It does not reach copies they have saved elsewhere.
+- A group is carried by the phone of whoever made it. That phone can open everything said there, and while it is off the group stands still. Joining incognito hides you from the other members, not from the host.
+- If the phone is lost or the app is removed, your contacts and messages are gone. There is no backup.
+- It is a young app. It has had no outside security review yet, and groups have been measured on emulators only.
+
+This product is produced independently from the Tor® anonymity software and carries no guarantee from The Tor Project about quality, suitability or anything else.

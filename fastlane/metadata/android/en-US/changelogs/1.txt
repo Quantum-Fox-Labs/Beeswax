@@ -1,0 +1,7 @@
+The first version.
+
+- Push-to-talk between two phones over Tor, live and kept as notes
+- Photos, videos, typed messages and files
+- Groups of up to ten people, carried by one of the phones
+- Burning, a vault, and an app lock
+- Bridges for networks that block Tor

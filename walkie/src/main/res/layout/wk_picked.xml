@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- In the place of what is at the top, while messages are being picked. -->
+<LinearLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:gravity="center_vertical"
+    android:orientation="horizontal"
+    android:paddingHorizontal="4dp"
+    android:visibility="gone">
+    <ImageView
+        android:id="@+id/wkPickedEnd"
+        style="@style/Wk.Icon"
+        android:contentDescription="@string/wk_picked_end"
+        android:src="@drawable/wk_ic_close"
+        app:tint="@color/wk_gold" />
+    <TextView
+        android:id="@+id/wkPickedCount"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_weight="1"
+        android:accessibilityLiveRegion="polite"
+        android:ellipsize="end"
+        android:maxLines="2"
+        android:paddingHorizontal="6dp"
+        android:textColor="@color/wk_text"
+        android:textSize="18sp"
+        android:textStyle="bold" />
+    <LinearLayout
+        android:id="@+id/wkPickedDo"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal" />
+</LinearLayout>

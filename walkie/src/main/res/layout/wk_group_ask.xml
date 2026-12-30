@@ -1,0 +1,147 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- In a question: the name of a new group, and one's own name in groups, or one to be incognito with. -->
+<ScrollView
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content">
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:paddingHorizontal="20dp"
+        android:paddingTop="10dp">
+        <!-- Only for a new group: whose phone it runs on. -->
+        <LinearLayout
+            android:id="@+id/wkAskServer"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginHorizontal="4dp"
+            android:layout_marginBottom="8dp"
+            android:gravity="center_vertical"
+            android:orientation="horizontal"
+            android:visibility="gone">
+            <ImageView
+                android:layout_width="48dp"
+                android:layout_height="48dp"
+                android:importantForAccessibility="no"
+                android:src="@drawable/wk_ic_dippers" />
+            <TextView
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="12dp"
+                android:layout_weight="1"
+                android:fontFamily="sans-serif-medium"
+                android:text="@string/wk_group_new_server"
+                android:textColor="@color/wk_text"
+                android:textSize="17sp" />
+        </LinearLayout>
+        <TextView
+            android:id="@+id/wkAskAbout"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginHorizontal="4dp"
+            android:layout_marginBottom="8dp"
+            android:textColor="@color/wk_text"
+            android:textSize="15sp" />
+        <EditText
+            android:id="@+id/wkAskGroup"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:autofillHints=""
+            android:hint="@string/wk_group_name_hint"
+            android:imeOptions="flagNoPersonalizedLearning"
+            android:inputType="text|textCapSentences|textNoSuggestions"
+            android:maxLength="40"
+            android:minHeight="48dp"
+            android:textColorHint="@color/wk_text_quiet" />
+        <!-- What is chosen, and under each what belongs to it. For a new group there is nothing to choose, and the first of them stands alone. -->
+        <RadioGroup
+            android:id="@+id/wkAskHow"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:checkedButton="@+id/wkAskMyself"
+            android:orientation="vertical">
+            <RadioButton
+                android:id="@+id/wkAskMyself"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:minHeight="48dp"
+                android:paddingStart="6dp"
+                android:paddingEnd="0dp"
+                android:text="@string/wk_incognito_not"
+                android:textColor="@color/wk_text"
+                android:textSize="16sp" />
+            <EditText
+                android:id="@+id/wkAskMe"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:autofillHints=""
+                android:hint="@string/wk_group_me_hint"
+                android:imeOptions="flagNoPersonalizedLearning"
+                android:inputType="text|textCapSentences|textNoSuggestions"
+                android:maxLength="40"
+                android:minHeight="48dp"
+                android:textColorHint="@color/wk_text_quiet" />
+            <TextView
+                android:id="@+id/wkAskMeAbout"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginHorizontal="4dp"
+                android:layout_marginTop="4dp"
+                android:accessibilityLiveRegion="polite"
+                android:textColor="@color/wk_text_quiet"
+                android:textSize="14sp" />
+            <RadioButton
+                android:id="@+id/wkAskIncognito"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:minHeight="48dp"
+                android:paddingStart="6dp"
+                android:paddingEnd="0dp"
+                android:text="@string/wk_incognito_choose"
+                android:textColor="@color/wk_text"
+                android:textSize="16sp" />
+            <LinearLayout
+                android:id="@+id/wkAskHiddenPart"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:visibility="gone">
+                <TextView
+                    android:id="@+id/wkAskHiddenAbout"
+                    android:accessibilityLiveRegion="polite"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginHorizontal="4dp"
+                    android:layout_marginBottom="4dp"
+                    android:textColor="@color/wk_text"
+                    android:textSize="14sp" />
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal">
+                    <EditText
+                        android:id="@+id/wkAskHidden"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:autofillHints=""
+                        android:hint="@string/wk_incognito_hint"
+                        android:imeOptions="flagNoPersonalizedLearning"
+                        android:inputType="text|textCapWords|textNoSuggestions"
+                        android:maxLength="40"
+                        android:minHeight="48dp"
+                        android:textColorHint="@color/wk_text_quiet" />
+                    <ImageView
+                        android:id="@+id/wkAskAnother"
+                        style="@style/Wk.Icon"
+                        android:contentDescription="@string/wk_group_me_change"
+                        android:src="@drawable/wk_ic_dice"
+                        app:tint="@color/wk_gold" />
+                </LinearLayout>
+            </LinearLayout>
+        </RadioGroup>
+    </LinearLayout>
+</ScrollView>

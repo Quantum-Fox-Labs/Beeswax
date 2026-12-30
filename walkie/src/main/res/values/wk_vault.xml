@@ -1,0 +1,122 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="wk_vault">Vault</string>
+    <string name="wk_vault_ask">Open the vault</string>
+    <string name="wk_vault_info">About the vault</string>
+    <string name="wk_vault_about">Notes, messages and files you put here are kept on this phone only. They are sealed, sent to nobody, and left out of backups. If the phone is lost or Beeswax is uninstalled, they are gone.\n\nTo save a voice message, photo, video, file or typed message, press and hold it and tap Vault at the top. Tap others as well to save several at once. What you save stays here when the message burns or the contact is removed, until you delete it. The other person is not told.\n\nWith Add a file you choose something on this phone. It is copied, and Beeswax leaves the original alone. Pictures and plain text open here, unless they are very large. Anything else opens in an app you choose, and that app can read it.\n\nThe vault keeps out somebody who picks up your phone or copies what is stored on it. It can\'t help if they know your PIN or make you open it, if there is spyware on the phone, or if the original or a copy is somewhere else.\n\nThe vault closes as soon as you leave it. Only while you choose a file or a place in Android\'s own list does it stay open, for two minutes at most and not when the screen goes dark.</string>
+    <string name="wk_vault_about_lock">Each time you open it, it asks for your fingerprint or the phone\'s PIN.</string>
+    <string name="wk_vault_about_no_lock">This phone has no screen lock, so the vault opens without asking. Set one up in the phone\'s settings and it will ask each time.</string>
+    <string name="wk_vault_none">Nothing here yet.\n\nRecord a voice note, write a note, or add a file from this phone below. To save something from a conversation or a talk window, press and hold it and tap Vault at the top.</string>
+    <string name="wk_vault_none_kind">None of these in the vault.</string>
+    <string name="wk_vault_shut">The vault can\'t be opened just now. Nothing is lost. Open another tab, then tap Vault again in a moment.</string>
+    <string name="wk_vault_notes">Written</string>
+    <string name="wk_vault_pictures">Pictures</string>
+    <string name="wk_vault_speak">Voice note</string>
+    <string name="wk_vault_write">Write a note</string>
+    <string name="wk_vault_files">Files</string>
+    <string name="wk_vault_add">Add a file</string>
+    <string name="wk_vault_bringing">Saving %1$s</string>
+    <string name="wk_vault_taking">Copying out %1$s</string>
+    <string name="wk_vault_bring_stop">Stop</string>
+    <string name="wk_vault_bringing_shut">Being copied. Open the vault again to see how it went.</string>
+    <string name="wk_vault_brought_title">Saved in the vault</string>
+    <string name="wk_vault_brought_none">Not saved</string>
+    <string name="wk_vault_brought_one">“%1$s” is in the vault.</string>
+    <plurals name="wk_vault_brought">
+        <item quantity="one">%1$d file is in the vault.</item>
+        <item quantity="other">%1$d files are in the vault.</item>
+    </plurals>
+    <!-- The app never deletes a file of the phone itself. -->
+    <plurals name="wk_vault_originals">
+        <item quantity="one">The original is still on your phone. Delete it if you need to, and check the trash too.</item>
+        <item quantity="other">The originals are still on your phone. Delete them if you need to, and check the trash too.</item>
+    </plurals>
+    <plurals name="wk_vault_unsure">
+        <item quantity="one">This is in the vault too, but Beeswax could not check that all of it arrived. Open it before you delete the original:</item>
+        <item quantity="other">These are in the vault too, but Beeswax could not check that all of them arrived whole. Open them before you delete the originals:</item>
+    </plurals>
+    <plurals name="wk_vault_brought_not">
+        <item quantity="one">This was not saved, so keep the original:</item>
+        <item quantity="other">These were not saved, so keep the originals:</item>
+    </plurals>
+    <string name="wk_vault_left_title">A copy was cut short</string>
+    <plurals name="wk_vault_left">
+        <item quantity="one">Part of a copy is still where you put it, and the vault does not protect it. Delete it there:</item>
+        <item quantity="other">Parts of copies are still where you put them, and the vault does not protect them. Delete them there:</item>
+    </plurals>
+    <string name="wk_vault_why_full">it could not be stored, there may be no room</string>
+    <string name="wk_vault_why_shut">the vault can\'t be opened just now</string>
+    <string name="wk_vault_why_empty">nothing in it</string>
+    <string name="wk_vault_why_cut_off">Beeswax was closed before it was done</string>
+    <string name="wk_vault_why_too_many">too many at once, add it again</string>
+    <string name="wk_vault_why_stopped">stopped</string>
+    <string name="wk_vault_why_unread">could not be read to its end</string>
+    <string name="wk_vault_elsewhere">Open in another app?</string>
+    <string name="wk_vault_elsewhere_about">Beeswax can\'t show this file. The app you choose can read it and may keep a copy, which the vault does not protect. It can stay open there until you close it.\n\nThe vault closes meanwhile.</string>
+    <string name="wk_vault_elsewhere_do">Choose an app</string>
+    <string name="wk_vault_sleep">The video may get cut off</string>
+    <string name="wk_vault_sleep_about">Your phone may put Beeswax to sleep while the video plays in the other app, and then the video stops.\n\nTo help prevent that, set Beeswax to Unrestricted in your phone\'s settings, under Apps, Beeswax, Battery. Also leave Beeswax on while you watch.</string>
+    <string name="wk_vault_sleep_do">Continue</string>
+    <string name="wk_vault_take">Save a copy to this phone</string>
+    <string name="wk_vault_take_title">Save a copy outside the vault?</string>
+    <string name="wk_vault_take_about">The vault does not protect that copy. Other apps and backups may reach it. This one stays here.</string>
+    <string name="wk_vault_take_do">Choose where</string>
+    <string name="wk_vault_take_stopped">Stopped. No copy was left there.</string>
+    <string name="wk_vault_taken">Saved. The vault does not protect that copy.</string>
+    <string name="wk_vault_written">Note</string>
+    <string name="wk_vault_message">Message</string>
+    <string name="wk_vault_hint">Write here</string>
+    <string name="wk_vault_done">Save</string>
+    <string name="wk_vault_edit">Edit</string>
+    <string name="wk_vault_open">Open</string>
+    <string name="wk_vault_delete">Delete</string>
+    <string name="wk_vault_delete_title">Delete this from the vault?</string>
+    <plurals name="wk_vault_delete_these">
+        <item quantity="one">Delete this %d item from the vault?</item>
+        <item quantity="other">Delete these %d items from the vault?</item>
+    </plurals>
+    <string name="wk_vault_delete_these_about">They cannot be brought back.</string>
+    <string name="wk_vault_delete_about">It cannot be brought back.</string>
+    <string name="wk_vault_blank">A note can\'t be empty, so it was left as it was. To remove it, delete it.</string>
+    <string name="wk_vault_recording">Recording…</string>
+    <string name="wk_vault_stop">Stop and save</string>
+    <string name="wk_vault_drop">Throw this recording away</string>
+    <string name="wk_vault_drop_title">Throw this recording away?</string>
+    <string name="wk_vault_drop_do">Throw away</string>
+    <string name="wk_vault_drop_not">Keep recording</string>
+    <string name="wk_vault_time_up">Ten minutes is the longest. It is saved.</string>
+    <string name="wk_vault_need_mic">Recording needs the microphone. Allow it in the phone\'s settings for this app.</string>
+    <!-- Whose words they are: theirs, or yours to them. -->
+    <string name="wk_vault_from">From %1$s</string>
+    <string name="wk_vault_to">You to %1$s</string>
+    <!-- What it is or whose, and when. -->
+    <string name="wk_vault_line">%1$s · %2$s</string>
+    <string name="wk_vault_more">More about this</string>
+
+    <string name="wk_vault_save">Save to vault</string>
+    <string name="wk_vault_saved">Saved in your vault, under %1$s. It stays there when the message burns.</string>
+    <string name="wk_vault_already">This is already in your vault, under %1$s.</string>
+    <plurals name="wk_vault_saved_these">
+        <item quantity="one">%d saved in your vault.</item>
+        <item quantity="other">%d saved in your vault.</item>
+    </plurals>
+    <plurals name="wk_vault_already_these">
+        <item quantity="one">%d was in there already.</item>
+        <item quantity="other">%d were in there already.</item>
+    </plurals>
+    <plurals name="wk_vault_not_these">
+        <item quantity="one">%d not saved</item>
+        <item quantity="other">%d not saved</item>
+    </plurals>
+    <string name="wk_vault_coming">This has not fully arrived yet. Try again when it has.</string>
+    <string name="wk_vault_not_these_about">What was not saved is still selected.</string>
+    <string name="wk_vault_gone">This could not be saved. It may have been burned.</string>
+    <string name="wk_vault_not_kept">This could not be saved. Try again in a moment.</string>
+    <string name="wk_vault_not_now">The vault can\'t be opened just now, so it was not saved. Try again in a moment.</string>
+    <string name="wk_copy_channel">Copying files</string>
+    <string name="wk_copy_title">Copying files</string>
+    <string name="wk_copy_text">Until it is done</string>
+    <string name="wk_lend_channel">Playing in another app</string>
+    <string name="wk_lend_title">Keeping your video playing</string>
+    <string name="wk_lend_text">Until you close it in the other app</string>
+</resources>

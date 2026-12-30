@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- One of the two over the list on the Contacts page. -->
+<LinearLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="0dp"
+    android:layout_height="wrap_content"
+    android:layout_weight="1"
+    android:background="?attr/selectableItemBackground"
+    android:clickable="true"
+    android:focusable="true"
+    android:minHeight="48dp"
+    android:gravity="bottom"
+    android:orientation="vertical">
+    <TextView
+        android:id="@+id/wkListName"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:gravity="center"
+        android:maxLines="1"
+        android:paddingVertical="8dp"
+        android:textColor="@color/wk_text_quiet"
+        android:textSize="17sp"
+        android:textStyle="bold" />
+    <View
+        android:id="@+id/wkListLine"
+        android:layout_width="match_parent"
+        android:layout_height="3dp"
+        android:background="@drawable/wk_tab_on" />
+</LinearLayout>

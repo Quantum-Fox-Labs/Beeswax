@@ -1,0 +1,111 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="wk_lock">App lock</string>
+    <string name="wk_lock_short">Asks for your fingerprint or PIN</string>
+    <string name="wk_lock_about">Opening Beeswax asks for your fingerprint or the phone\'s PIN. It locks 30 seconds after you leave it, or at once if the screen goes dark while you are in it. People can still be heard, and can still ring you.</string>
+    <string name="wk_lock_none">Set up a screen lock in the phone\'s settings first</string>
+    <string name="wk_lock_ask">Unlock Beeswax</string>
+    <string name="wk_lock_prove">Confirm it\'s you</string>
+    <string name="wk_lock_closed">Beeswax is locked</string>
+    <string name="wk_lock_open">Unlock</string>
+    <string name="wk_no_pictures">Block screenshots</string>
+    <string name="wk_no_pictures_short">They come out black</string>
+    <string name="wk_no_pictures_about">Screenshots and screen recordings of Beeswax come out black, and so does its picture among the recent apps.</string>
+
+    <string name="wk_settings_private">Your privacy</string>
+    <string name="wk_settings_change">Change</string>
+    <string name="wk_settings_tip">Tap the small i beside anything to read what it does.</string>
+    <string name="wk_settings_info">About: %1$s</string>
+    <!-- What is set, in a few words on the first page. -->
+    <string name="wk_say_lock_on">App lock is on</string>
+    <string name="wk_say_lock_off">App lock is off</string>
+    <string name="wk_say_lock_none">App lock can\'t lock: your phone has no screen lock</string>
+    <string name="wk_say_pictures_on">Screenshots are blocked</string>
+    <string name="wk_say_pictures_off">Screenshots are allowed</string>
+    <string name="wk_say_burn_never">No burn time is set</string>
+    <string name="wk_say_burn_hour">Messages burn after 1 hour</string>
+    <string name="wk_say_burn_day">Messages burn after 1 day</string>
+    <string name="wk_say_burn_week">Messages burn after 1 week</string>
+    <string name="wk_say_burn_month">Messages burn after 30 days</string>
+    <string name="wk_say_text_small">%1$s, small text</string>
+    <string name="wk_say_text_normal">%1$s, normal text</string>
+    <string name="wk_say_text_large">%1$s, large text</string>
+    <string name="wk_say_text_largest">%1$s, largest text</string>
+    <string name="wk_say_live_on">%1$s, live video on</string>
+    <string name="wk_say_live_off">%1$s, live video off</string>
+    <string name="wk_say_ring_none">Rings make no sound</string>
+    <string name="wk_say_ring_off">Rings are off or silent</string>
+    <string name="wk_say_ring_other">Another ring</string>
+    <string name="wk_settings_look">Look</string>
+    <string name="wk_settings_sound">Sound and video</string>
+
+    <string name="wk_burn_after">Messages that burn themselves</string>
+    <string name="wk_burn_after_about">What you get burns on both phones this long after you have heard it to the end (voice, video), seen it (messages, photos) or saved it (files). Nothing burns while you have the conversation open. What you send leaves your phone this long after it arrived, and theirs this long after they have heard, seen or saved it. If the other person has this on, it goes for everything between you. A copy that one of you saved in a vault stays there.</string>
+    <string name="wk_burn_after_never">Off. Your phone burns none by itself</string>
+    <string name="wk_burn_after_hour">After 1 hour</string>
+    <string name="wk_burn_after_day">After 1 day</string>
+    <string name="wk_burn_after_week">After 1 week</string>
+    <string name="wk_burn_after_month">After 30 days</string>
+    <plurals name="wk_burn_after_now">
+        <item quantity="one">Burn %d message now?</item>
+        <item quantity="other">Burn %d messages now?</item>
+    </plurals>
+    <string name="wk_burn_after_now_about">Their time is already up, so they burn as soon as you turn this on. They cannot be brought back.</string>
+    <string name="wk_burn_after_shut">Your messages can\'t be opened just now. Try again in a moment</string>
+    <string name="wk_burn_after_do">Turn on and burn</string>
+
+    <string name="wk_look">Theme</string>
+    <string name="wk_look_about">Light is easier to read in bright sun.</string>
+    <string name="wk_look_dark">Dark</string>
+    <string name="wk_look_light">Light</string>
+    <string name="wk_look_phone">Same as the phone</string>
+
+    <string name="wk_text_size">Text size</string>
+    <string name="wk_text_size_about">For Beeswax only, on top of the size your phone is set to.</string>
+    <string name="wk_text_small">Small</string>
+    <string name="wk_text_normal">Normal</string>
+    <string name="wk_text_large">Large</string>
+    <string name="wk_text_largest">Largest</string>
+
+    <string name="wk_slide">Slide to next screen</string>
+    <string name="wk_slide_short">Sideways, with your thumb</string>
+    <string name="wk_slide_about">Slide left or right to go between Beeswax, Contacts, Messages and Vault. The buttons at the bottom work either way. It works inside a conversation and in the talk window too, and what you leave open there is still open when you come back. It does not start from a button you hold to talk, so your thumb can drift while you talk. Nor does it start from the dial or from where you type.</string>
+
+    <string name="wk_sound">Ring sound</string>
+    <string name="wk_sound_about">What you hear when somebody rings you. It is as loud as your phone\'s ringer, and silent when your phone is.</string>
+    <string name="wk_sound_own">Beeswax ring</string>
+    <string name="wk_sound_none">No sound</string>
+    <string name="wk_sound_other">Another sound, set in the phone\'s settings</string>
+    <string name="wk_sound_off">Rings are off or silent in the phone\'s notification settings</string>
+    <string name="wk_sound_use">Use this</string>
+    <string name="wk_sound_silent">Your phone\'s ringer is silent, so you won\'t hear them now</string>
+    <string name="wk_sound_reset">Rings were reset. Set Do Not Disturb and lock screen again</string>
+
+    <string name="wk_missed">Missed message</string>
+    <string name="wk_missed_short">A short whistle</string>
+    <string name="wk_missed_about">A short whistle when something new is waiting for you and Beeswax is not on the screen: a message, photo, video or file, or a voice note you missed. Also from people you have muted. Silent when your phone is.</string>
+
+    <string name="wk_live">Live video</string>
+    <string name="wk_live_short">Seen while it is filmed</string>
+    <string name="wk_live_about">Your video is on its way while you record it. If they have your talk window open, they see it a moment later. Theirs plays the same way at the top of the talk window. In a group the host\'s phone can show it to up to three people while you film. The others see it as soon as it has arrived. Off: videos are sent, and shown, once they are finished. Where you are incognito, yours go live all the same, or this setting could give you away.</string>
+
+    <string name="wk_start_quality">Voice quality for new contacts</string>
+    <string name="wk_start_quality_about">How you sound to people you add from now on. For somebody you already have, use the dial in their talk window.</string>
+
+    <string name="wk_settings_about">About Beeswax</string>
+    <string name="wk_licences">Licences</string>
+
+    <style name="Wk.Heading" parent="">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:layout_marginTop">20dp</item>
+        <item name="android:layout_marginStart">4dp</item>
+        <item name="android:textColor">@color/wk_text_quiet</item>
+        <item name="android:textSize">14sp</item>
+        <item name="android:textStyle">bold</item>
+    </style>
+    <style name="Wk.Cover" parent="Wk.Theme">
+        <item name="android:windowIsFloating">false</item>
+        <item name="android:windowAnimationStyle">@null</item>
+    </style>
+</resources>

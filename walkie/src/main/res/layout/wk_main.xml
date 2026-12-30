@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/wkRoot"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical">
+    <dev.quantumfox.walkie.ui.Slides
+        android:id="@+id/wkSlides"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1">
+        <include
+            android:id="@+id/wkHome"
+            layout="@layout/wk_home" />
+        <include
+            android:id="@+id/wkContacts"
+            layout="@layout/wk_contacts" />
+        <include
+            android:id="@+id/wkMessages"
+            layout="@layout/wk_messages" />
+        <!-- What was written and sent, with one person, over the list of Messages. -->
+        <FrameLayout
+            android:id="@+id/wkChat"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:background="@color/wk_page"
+            android:clickable="true"
+            android:focusable="false"
+            android:visibility="gone" />
+        <!-- What there is to a group besides its conversation, which it lies over. -->
+        <FrameLayout
+            android:id="@+id/wkGroup"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:background="@color/wk_page"
+            android:clickable="true"
+            android:focusable="false"
+            android:visibility="gone" />
+        <!-- One person's talk window, or their invite, over the tab it belongs to. -->
+        <FrameLayout
+            android:id="@+id/wkWindow"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:background="@color/wk_page"
+            android:clickable="true"
+            android:focusable="false"
+            android:visibility="gone" />
+        <!-- The card of a contact or a group, over the list its picture was tapped in. A tap beside it closes it. -->
+        <FrameLayout
+            android:id="@+id/wkCard"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:background="@color/wk_dim"
+            android:clickable="true"
+            android:focusable="false"
+            android:importantForAccessibility="no"
+            android:visibility="gone" />
+    </dev.quantumfox.walkie.ui.Slides>
+    <include
+        android:id="@+id/wkTabs"
+        layout="@layout/wk_tabs" />
+</LinearLayout>

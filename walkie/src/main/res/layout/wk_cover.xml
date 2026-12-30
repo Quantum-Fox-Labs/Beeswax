@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Over everything while the app is locked. -->
+<LinearLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/wk_page"
+    android:gravity="center"
+    android:orientation="vertical"
+    android:padding="32dp">
+    <ImageView
+        android:id="@+id/wkCoverLogo"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:adjustViewBounds="true"
+        android:maxHeight="96dp"
+        android:contentDescription="@string/wk_logo"
+        android:src="@drawable/wk_logo" />
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="28dp"
+        android:text="@string/wk_lock_closed"
+        android:textColor="@color/wk_text"
+        android:textSize="20sp"
+        android:textStyle="bold" />
+    <Button
+        android:id="@+id/wkUnlock"
+        style="@style/Wk.Button"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="20dp"
+        android:minWidth="180dp"
+        android:minHeight="52dp"
+        android:textAllCaps="false"
+        android:text="@string/wk_lock_open" />
+</LinearLayout>

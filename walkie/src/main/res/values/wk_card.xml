@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The card of a contact or a group, with one's own notes on it. -->
+<resources>
+    <!-- What a tap on the picture opens, for a screen reader, and what it says when that is there. -->
+    <string name="wk_card_open">Card of %1$s</string>
+    <string name="wk_card_info">About this card</string>
+    <string name="wk_card_close">Close</string>
+    <string name="wk_card_phone">Phone number</string>
+    <string name="wk_card_phone_hint">Optional</string>
+    <string name="wk_card_phone_do">Call or copy the number</string>
+    <string name="wk_card_phone_open">Open in the phone app</string>
+    <string name="wk_card_phone_none">There is no phone app here.</string>
+    <string name="wk_card_notes">Your notes</string>
+    <string name="wk_card_notes_hint">Only you can see this</string>
+    <string name="wk_card_shut">Your notes cannot be opened just now. Close this and try again.</string>
+    <string name="wk_card_not_kept">Your notes could not be saved. Beeswax tries again while it is open.</string>
+    <string name="wk_card_about">What you write here is for you alone. It is encrypted on this phone and never sent.\n\nIt goes when the contact goes, whichever of you removes it. To keep something longer, copy it to your vault.\n\nA call to this number is an ordinary phone call. It does not go through Beeswax, and the phone companies see it.</string>
+    <string name="wk_card_about_group">What you write here is for you alone. It is encrypted on this phone. Neither the host nor anybody else in the group sees it.\n\nIt goes when the group goes from this phone, also if the host removes you and wipes it.\n\nThe picture of the group is chosen by its host.</string>
+    <!-- The same on the phone of its host. -->
+    <string name="wk_card_about_own_group">Tap the picture to add one or to change it. Everybody in the group sees it, and only you can change it.\n\nWhat you write here is for you alone. It is encrypted on this phone, and nobody else in the group sees it. It goes when the group goes from this phone.</string>
+    <!-- The same, while the host has yet to be reached. -->
+    <string name="wk_card_about_waiting">You can write notes here once you are in the group.</string>
+</resources>

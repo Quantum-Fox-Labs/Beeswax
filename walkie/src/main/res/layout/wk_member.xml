@@ -1,0 +1,88 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- On the page of a group: somebody in it, somebody who is asked in or can be, or a link that nobody has used yet. -->
+<LinearLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:gravity="center_vertical"
+    android:minHeight="64dp"
+    android:orientation="horizontal"
+    android:paddingStart="14dp"
+    android:paddingEnd="4dp"
+    android:paddingVertical="6dp">
+    <dev.quantumfox.walkie.ui.ContactRing
+        android:id="@+id/wkRing"
+        android:layout_width="46dp"
+        android:layout_height="46dp"
+        android:importantForAccessibility="no" />
+    <ImageView
+        android:id="@+id/wkIcon"
+        android:layout_width="46dp"
+        android:layout_height="46dp"
+        android:importantForAccessibility="no"
+        android:padding="10dp"
+        android:src="@drawable/wk_ic_qr"
+        android:visibility="gone"
+        app:tint="@color/wk_gold" />
+    <!-- Read out as one. -->
+    <LinearLayout
+        android:id="@+id/wkWords"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="12dp"
+        android:layout_marginEnd="8dp"
+        android:layout_weight="1"
+        android:focusable="true"
+        android:gravity="center_vertical"
+        android:minHeight="48dp"
+        android:orientation="vertical">
+        <TextView
+            android:id="@+id/wkName"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:ellipsize="end"
+            android:maxLines="2"
+            android:textAlignment="viewStart"
+            android:textColor="@color/wk_text"
+            android:textSize="17sp" />
+        <LinearLayout
+            android:id="@+id/wkStatusLine"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+            <ImageView
+                android:id="@+id/wkDot"
+                android:layout_width="8dp"
+                android:layout_height="8dp"
+                android:layout_marginEnd="6dp"
+                android:importantForAccessibility="no"
+                android:src="@drawable/wk_dot" />
+            <TextView
+                android:id="@+id/wkStatus"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:textColor="@color/wk_text_quiet"
+                android:textSize="13sp" />
+        </LinearLayout>
+    </LinearLayout>
+    <ImageView
+        android:id="@+id/wkMemberMore"
+        style="@style/Wk.Icon"
+        tools:ignore="ContentDescription"
+        android:src="@drawable/wk_ic_more"
+        app:tint="@color/wk_text" />
+    <!-- The whole row is what is tapped. -->
+    <CheckBox
+        android:id="@+id/wkTick"
+        android:layout_width="wrap_content"
+        android:layout_height="48dp"
+        android:layout_marginEnd="8dp"
+        android:clickable="false"
+        android:focusable="false"
+        android:importantForAccessibility="no"
+        android:visibility="gone" />
+</LinearLayout>

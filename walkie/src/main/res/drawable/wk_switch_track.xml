@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The same outline on and off, so that two switches under each other line up whatever they say. -->
+<selector xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:state_checked="true">
+        <shape android:shape="rectangle">
+            <size android:width="52dp" android:height="32dp" />
+            <solid android:color="@color/wk_accent" />
+            <stroke android:width="1.5dp" android:color="@color/wk_accent" />
+            <corners android:radius="16dp" />
+        </shape>
+    </item>
+    <item>
+        <shape android:shape="rectangle">
+            <size android:width="52dp" android:height="32dp" />
+            <solid android:color="@color/wk_raised" />
+            <stroke android:width="1.5dp" android:color="@color/wk_edge_off" />
+            <corners android:radius="16dp" />
+        </shape>
+    </item>
+</selector>

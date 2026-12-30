@@ -1,0 +1,122 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="android.permission.RECORD_AUDIO" />
+    <uses-permission android:name="android.permission.CAMERA" />
+    <uses-permission android:name="android.permission.WAKE_LOCK" />
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+    <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_SPECIAL_USE" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_DATA_SYNC" />
+    <uses-permission android:name="android.permission.REQUEST_IGNORE_BATTERY_OPTIMIZATIONS" />
+
+    <uses-feature android:name="android.hardware.camera" android:required="false" />
+    <uses-feature android:name="android.hardware.microphone" android:required="false" />
+
+    <application>
+        <!-- A task of its own, kept out of Recents: leaving it leaves no picture behind. -->
+        <activity
+            android:name=".ui.WalkieActivity"
+            android:configChanges="orientation|screenSize|smallestScreenSize|screenLayout|uiMode|keyboard|keyboardHidden|navigation"
+            android:excludeFromRecents="true"
+            android:exported="false"
+            android:launchMode="singleTask"
+            android:taskAffinity=""
+            android:theme="@style/Wk.Launch"
+            android:windowSoftInputMode="adjustResize" />
+        <activity
+            android:name=".ui.SettingsActivity"
+            android:configChanges="orientation|screenSize|smallestScreenSize|screenLayout|uiMode|keyboard|keyboardHidden|navigation"
+            android:excludeFromRecents="true"
+            android:exported="false"
+            android:taskAffinity=""
+            android:theme="@style/Wk.Launch" />
+        <activity
+            android:name=".ui.SettingsPageActivity"
+            android:configChanges="orientation|screenSize|smallestScreenSize|screenLayout|uiMode|keyboard|keyboardHidden|navigation"
+            android:excludeFromRecents="true"
+            android:exported="false"
+            android:taskAffinity=""
+            android:theme="@style/Wk.Launch" />
+        <activity
+            android:name=".ui.HelpActivity"
+            android:configChanges="orientation|screenSize|smallestScreenSize|screenLayout|uiMode|keyboard|keyboardHidden|navigation"
+            android:excludeFromRecents="true"
+            android:exported="false"
+            android:taskAffinity=""
+            android:theme="@style/Wk.Launch" />
+        <activity
+            android:name=".ui.LicencesActivity"
+            android:configChanges="orientation|screenSize|smallestScreenSize|screenLayout|uiMode|keyboard|keyboardHidden|navigation"
+            android:excludeFromRecents="true"
+            android:exported="false"
+            android:taskAffinity=""
+            android:theme="@style/Wk.Launch" />
+        <activity
+            android:name=".ui.VaultActivity"
+            android:configChanges="orientation|screenSize|smallestScreenSize|screenLayout|uiMode|keyboard|keyboardHidden|navigation"
+            android:excludeFromRecents="true"
+            android:exported="false"
+            android:taskAffinity=""
+            android:theme="@style/Wk.Launch"
+            android:windowSoftInputMode="adjustResize" />
+        <activity
+            android:name=".ui.ScanActivity"
+            android:exported="false"
+            android:taskAffinity=""
+            android:theme="@style/zxing_CaptureTheme" />
+
+        <!-- An invite link that was tapped. It only ever leads to a question. -->
+        <activity-alias
+            android:name=".ui.JoinLink"
+            android:exported="true"
+            android:targetActivity=".ui.WalkieActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
+                <data android:scheme="beeswax" android:host="join" />
+                <data android:scheme="beeswax" android:host="group" />
+            </intent-filter>
+        </activity-alias>
+
+        <!-- specialUse, as none of Android's other kinds fits: a connection that has to be
+             open whenever the phone is on is not a sync job with an end. -->
+        <service
+            android:name=".WalkieService"
+            android:exported="false"
+            android:foregroundServiceType="specialUse">
+            <property
+                android:name="android.app.PROPERTY_SPECIAL_USE_FGS_SUBTYPE"
+                android:value="Keeps an end-to-end encrypted push-to-talk connection open between the user and the contacts they have paired with and the groups they are in, so that speech is heard as it is spoken while the app is not on screen. The user turns it on and off. No server holds the speech; if the service is not running it cannot be delivered." />
+        </service>
+
+        <!-- Only while a file is being copied into the vault or out of it. Nothing is sent. -->
+        <service
+            android:name=".CopyService"
+            android:exported="false"
+            android:foregroundServiceType="dataSync" />
+
+        <!-- Only while another app plays a video of the vault and the walkie-talkie is off. -->
+        <service
+            android:name=".LendService"
+            android:exported="false"
+            android:foregroundServiceType="dataSync" />
+
+        <!-- Only ever read by the one app its owner has chosen for one file; see VaultProvider. -->
+        <provider
+            android:name=".VaultProvider"
+            android:authorities="${applicationId}.vault"
+            android:exported="false"
+            android:grantUriPermissions="true" />
+
+        <receiver android:name=".WalkieRestartReceiver" android:exported="false">
+            <intent-filter>
+                <action android:name="android.intent.action.BOOT_COMPLETED" />
+                <action android:name="android.intent.action.MY_PACKAGE_REPLACED" />
+            </intent-filter>
+        </receiver>
+    </application>
+</manifest>

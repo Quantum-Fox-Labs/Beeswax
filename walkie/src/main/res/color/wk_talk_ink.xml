@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Dark on the gold button, white while it is held and red. -->
+<selector xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:color="@color/wk_white" android:state_activated="true" />
+    <item android:color="@color/wk_ink" />
+</selector>

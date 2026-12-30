@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <!-- Permissions, the service and the invite link all come from the :walkie module. -->
+    <application
+        android:name=".BeeswaxApp"
+        android:allowBackup="false"
+        android:dataExtractionRules="@xml/bw_data_extraction_rules"
+        android:icon="@mipmap/bw_ic_launcher"
+        android:label="@string/bw_name"
+        android:supportsRtl="true"
+        android:theme="@style/Wk.Launch">
+
+        <!-- The :walkie module keeps all its screens out of Recents. The first one belongs there: an
+             app that vanished on every switch would look broken. BeeswaxApp keeps its picture there blank. -->
+        <activity
+            android:name="dev.quantumfox.walkie.ui.WalkieActivity"
+            android:excludeFromRecents="false"
+            tools:replace="android:excludeFromRecents" />
+
+        <!-- The icon on the home screen. Has to come after the activity it points at. -->
+        <activity-alias
+            android:name=".MainActivity"
+            android:exported="true"
+            android:targetActivity="dev.quantumfox.walkie.ui.WalkieActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity-alias>
+
+        <!-- Comes with AppCompat, and asks the phone for a font of newer emoji at every start. On
+             most phones it is Google Play services that answers, and so learns that this was opened.
+             The class comes with AppCompat too, where lint does not see it from here. -->
+        <provider
+            android:name="androidx.startup.InitializationProvider"
+            android:authorities="${applicationId}.androidx-startup"
+            android:exported="false"
+            tools:ignore="MissingClass"
+            tools:node="merge">
+            <meta-data
+                android:name="androidx.emoji2.text.EmojiCompatInitializer"
+                tools:node="remove" />
+        </provider>
+    </application>
+</manifest>

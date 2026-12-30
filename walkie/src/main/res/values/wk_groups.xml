@@ -1,0 +1,309 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Groups. One phone, the host's, carries each: see docs/GROUPS.md. -->
+<resources>
+    <!-- Where its name is not known yet, and behind it where people and groups stand in one list. -->
+    <string name="wk_group">Group</string>
+    <string name="wk_group_this">this group</string>
+    <string name="wk_group_somebody">Somebody</string>
+
+    <string name="wk_group_new">New group</string>
+    <!-- Beside it stand two crossed honey dippers. -->
+    <string name="wk_group_new_server">You are the server, young Padded One.</string>
+    <string name="wk_group_new_about">This group runs on your phone, not on a company\'s server. That\'s good for privacy: what is said stays on the phones of the people in it.\n\nBecause you are the server, a busy group can use a little more battery. When your phone is off, the group stands still.</string>
+    <string name="wk_group_name_hint">Name of the group</string>
+    <string name="wk_group_me_hint">Your name in groups</string>
+    <string name="wk_group_me_about">The others in a group see this name. Your contacts are not told it. In a group you are in, it stays as it is.</string>
+    <string name="wk_group_me_is">The others see you as %1$s.</string>
+    <string name="wk_group_me_change">Another name</string>
+    <string name="wk_group_make">Make</string>
+
+    <string name="wk_group_join">Join a group</string>
+    <string name="wk_group_join_about">This is a way into a group, not an invite from one person. Everything said in a group goes through the phone of its host, who can hear and read it all.</string>
+    <string name="wk_group_join_do">Join</string>
+    <string name="wk_group_twice_title">Join %1$s once more?</string>
+    <string name="wk_group_twice">You are in this group already, and would be two people in it. Do this only if you were removed and asked in again.</string>
+    <string name="wk_group_twice_waiting_title">Use this link as well?</string>
+    <string name="wk_group_twice_waiting">You are still waiting to be let into this group. If both ways in work, you are two people in it.</string>
+    <string name="wk_group_twice_do">Go on</string>
+
+    <!-- An invite from a contact, which is a row in Messages. -->
+    <string name="wk_group_invites_you">%1$s invites you to %2$s</string>
+    <string name="wk_group_join_who">Join %1$s</string>
+    <string name="wk_group_invite_about">Everything said in a group goes through the phone of its host, who can hear and read it all.</string>
+    <string name="wk_group_decline">Decline</string>
+    <string name="wk_group_decline_who">Decline the invite to %1$s</string>
+    <string name="wk_group_dismiss_who">Remove the invite to %1$s</string>
+    <string name="wk_group_invite_joining">Waiting for %1$s\'s phone</string>
+    <string name="wk_group_invite_lapsed">It took more than a day. Asking %1$s\'s phone once more.</string>
+    <string name="wk_group_invite_full">The group is full just now. Try again later.</string>
+    <string name="wk_group_invite_closed">This invite is not open any more.</string>
+    <string name="wk_group_invite_taken_back">%1$s has taken this invite back, or ended the group.</string>
+    <string name="wk_group_invite_already_in">You are already in this group.</string>
+    <string name="wk_groups_none">No groups yet. When somebody invites you to one, it shows up here too.</string>
+
+    <!-- On the Contacts page, where the groups are the second of two lists. -->
+    <string name="wk_groups_none_here">No groups yet. When somebody invites you to one, the invite is in Messages.</string>
+    <string name="wk_groups_search_none">No group by that name.</string>
+    <string name="wk_groups_info">About groups</string>
+    <string name="wk_groups_about">Tap a group to open its talk window, or its messages if the group is over. Tap the picture for its card.\n\nTo mute a group, see who is in it or leave it, use the three dots. When somebody invites you to a group, the invite is in Messages.</string>
+
+    <!-- Joining under a name of its own. What is said here of what it hides has to be true, and no more than that: see docs/GROUPS.md. -->
+    <string name="wk_incognito_not">As myself</string>
+    <string name="wk_incognito_choose">Incognito</string>
+    <string name="wk_incognito_hint">Name for this group</string>
+    <string name="wk_incognito_about_invite">The others see only this name, and that you are incognito. %1$s invited you and can work out that it is you. Your voice, your face and what you send can give you away.</string>
+    <string name="wk_incognito_about_link">The others see only this name, and that you are incognito. Whoever gave you the link, and the host, can work out that it is you. Your voice, your face and what you send can give you away.</string>
+    <!-- Beside a name, with the mark. -->
+    <string name="wk_incognito">incognito</string>
+    <string name="wk_incognito_is">%1$s (incognito)</string>
+    <string name="wk_incognito_you">You are incognito here, as %1$s</string>
+    <string name="wk_incognito_file">You are incognito here. The name of the file and what is in it, such as its author, can give you away.</string>
+    <string name="wk_incognito_help_you">You are incognito here: the others see only the name %1$s, and that you are incognito. Whoever invited you or gave you the link, and the host, can work out that it is you. Your voice, your face and what you send can give you away.</string>
+    <string name="wk_incognito_help">Whoever is marked as incognito has chosen a name for this group only.</string>
+    <!-- To the host. -->
+    <string name="wk_incognito_host">Beeswax does not tell you who somebody incognito is, and keeps no note of it. You may be able to work it out.</string>
+    <string name="wk_incognito_asking">If one of your contacts is here incognito, they stand in this list like anybody else, because Beeswax does not know who they are.</string>
+
+    <!-- Why something was not done. -->
+    <string name="wk_group_shut">Your groups cannot be opened just now, because this phone\'s key store is not answering. Nothing has been deleted, and Beeswax keeps trying.</string>
+    <string name="wk_group_later">Your groups were saved by a newer Beeswax. Update this one to open them. Nothing has been deleted.</string>
+    <string name="wk_group_not_saved">This phone is full, so nothing was changed.</string>
+    <string name="wk_group_bad_name">That name cannot be used. Try another one.</string>
+    <string name="wk_group_most_hosted">You already host %1$d groups, and that is the most. End one of them first.</string>
+    <string name="wk_group_most_joined">You are already in %1$d groups of others, and that is the most. Leave one of them first.</string>
+    <string name="wk_group_expired">This link is too old. It is good for 24 hours. Ask for a new one.</string>
+    <string name="wk_group_own">This link leads into your own group. It is for somebody else.</string>
+    <string name="wk_group_already_in">You have already joined with this link.</string>
+    <string name="wk_group_already_used">You have used this link before, and it works only once. Ask for a new one.</string>
+    <string name="wk_group_full">There is no room for more: a group is %1$d people with you. A link that is not used yet keeps a place, and so does somebody who is on the way in.</string>
+    <string name="wk_group_changed">It has changed in the meantime, so nothing was done.</string>
+
+    <!-- How it stands, in a few words under its name. -->
+    <string name="wk_group_alone">Only you</string>
+    <string name="wk_group_online">%1$d of %2$d online</string>
+    <!-- On the first page: several speak at once, and what is said here goes to them only once the button is let go. -->
+    <string name="wk_group_so_many_talking">%1$d are talking</string>
+    <string name="wk_group_held">Sent when you let go</string>
+    <!-- On the first page, where a dot says that the host is there. -->
+    <plurals name="wk_group_so_many">
+        <item quantity="one">%d person</item>
+        <item quantity="other">%d people</item>
+    </plurals>
+    <plurals name="wk_group_here">
+        <item quantity="one">Host online · %1$d person</item>
+        <item quantity="other">Host online · %1$d people</item>
+    </plurals>
+    <string name="wk_group_host_off">Host offline</string>
+    <string name="wk_group_waiting">Waiting for the host</string>
+    <string name="wk_group_not_let_in">Not let in</string>
+    <string name="wk_group_turned_away">Turned away</string>
+    <string name="wk_group_out_short">No longer in it</string>
+    <string name="wk_group_ended_short">Ended</string>
+    <string name="wk_group_wiped_short">Removed by the host</string>
+
+    <!-- The same at length, over the field to type in. -->
+    <string name="wk_group_alone_about">Nobody else is in this group.</string>
+    <string name="wk_group_host_off_about">The host\'s phone cannot be reached now. What you send goes when it can.</string>
+    <string name="wk_group_off_about">Beeswax is off on this phone. What you send goes once it is on.</string>
+    <string name="wk_group_waiting_about">Waiting for the host\'s phone. You are in as soon as both phones are online. If that takes more than a day, you need a new link.</string>
+    <!-- Incognito, once the link has been used. -->
+    <string name="wk_group_waiting_held">Waiting for the host\'s phone. This can take longer than a day. Both phones have to be online at the same time.</string>
+    <!-- The same two when a contact has asked in. -->
+    <string name="wk_group_waiting_invited">Waiting for the host\'s phone. You are in as soon as both phones are online. If that takes more than a day, what you have said here is deleted, and Beeswax asks again.</string>
+    <string name="wk_group_not_let_in_invited">The host\'s phone did not accept this phone. Beeswax is asking for another way in.</string>
+    <string name="wk_group_not_let_in_about">The link was not accepted. It may be too old, taken back, or used by somebody else. Ask for a new one.</string>
+    <string name="wk_group_turned_away_about">The host\'s phone turns this phone away. You may have been removed from the group.</string>
+    <string name="wk_group_ended_about">The host has ended this group.</string>
+    <string name="wk_group_ended_mine">You have ended this group.</string>
+    <string name="wk_group_wiped_about">The host has removed you from this group. Its messages and your notes about it are gone from this phone.</string>
+    <string name="wk_group_host_full">The host\'s phone is full. What you send waits.</string>
+    <string name="wk_group_full_here">This phone is full, so the others can send nothing. Make some room.</string>
+    <!-- On the phone of one who has joined. -->
+    <string name="wk_group_full_joined">This phone is full, so nothing more comes from this group. Make some room.</string>
+    <string name="wk_group_add">Add people</string>
+
+    <!-- The conversation, and the talk window. -->
+    <string name="wk_group_chat_none">Nothing here yet. Hold the button and talk, or type a message.</string>
+    <string name="wk_group_row_none">No messages yet</string>
+    <string name="wk_group_missed">Some messages did not wait for you.</string>
+    <!-- Who said it, and what. -->
+    <string name="wk_group_said">%1$s: %2$s</string>
+    <string name="wk_group_play">Play what was sent in %1$s</string>
+    <string name="wk_group_stop">Stop what was sent in %1$s</string>
+    <string name="wk_group_got_host">The host\'s phone has it</string>
+    <string name="wk_group_got_not">Not at the host\'s phone yet.</string>
+    <string name="wk_group_got_never">Never sent</string>
+    <string name="wk_group_got_turn">Waiting for its turn</string>
+    <string name="wk_group_got_some">%1$d of %2$d have it</string>
+    <string name="wk_group_got_all">Everybody has it</string>
+    <string name="wk_group_got_missed">Somebody may have missed it</string>
+    <string name="wk_group_got_nobody">Nobody else was here</string>
+    <!-- While somebody speaks, heard already or not: their name, and how many more. -->
+    <string name="wk_group_is_talking">%1$s is talking</string>
+    <string name="wk_group_are_talking">%1$s and %2$d more are talking</string>
+    <!-- They have finished, and what they said is on its way. -->
+    <string name="wk_group_coming">Coming…</string>
+    <!-- One's own voice, after that of one other or of more. -->
+    <string name="wk_group_next">Yours comes next</string>
+    <string name="wk_group_after">Yours comes after %1$d others</string>
+    <string name="wk_group_talking">Talking…\nLet go to send</string>
+    <string name="wk_group_quality">How you sound to the group</string>
+    <!-- Behind the "i" beside that. -->
+    <string name="wk_group_quality_cost">The host\'s phone sends your voice on to everybody. About %1$d kbit/s for each of them.</string>
+    <string name="wk_group_quality_many">With more than %1$d people here your voice goes out as High. The host\'s phone could not carry HD to everybody.</string>
+    <string name="wk_group_quality_incognito">You are incognito here, so your voice goes out as Standard. A setting of your own could give you away.</string>
+    <string name="wk_group_notes_none">What is said in this group is saved here.</string>
+    <string name="wk_group_videos_none">Videos sent in this group are saved here.</string>
+    <string name="wk_group_photos_none">Photos sent in this group are saved here.</string>
+
+    <!-- Burning. -->
+    <string name="wk_group_burn">Burn for everybody</string>
+    <string name="wk_group_burn_here">Remove from this phone</string>
+    <string name="wk_group_burn_here_short">Remove</string>
+    <plurals name="wk_group_burn_title">
+        <item quantity="one">Burn this for everybody?</item>
+        <item quantity="other">Burn these %1$d messages for everybody?</item>
+    </plurals>
+    <plurals name="wk_group_burn_here_title">
+        <item quantity="one">Remove this from your phone?</item>
+        <item quantity="other">Remove these %1$d messages from your phone?</item>
+    </plurals>
+    <string name="wk_group_burn_explain">Gone from every phone in the group, and it cannot be brought back. A phone that is off hears of it when it is next online. Copies saved in a vault stay there.</string>
+    <string name="wk_group_burn_here_explain">Gone from this phone, and it cannot be brought back. The others keep it and are not told. A copy in your vault stays there.</string>
+    <string name="wk_group_burn_mixed_explain">What you sent goes from every phone in the group. What others sent goes only from this phone. It cannot be brought back. Copies saved in a vault stay there.</string>
+
+    <!-- The page of a group. -->
+    <string name="wk_group_page">About this group</string>
+    <!-- For its host alone. -->
+    <string name="wk_group_picture">Picture of the group</string>
+    <string name="wk_group_picture_add">Add a picture</string>
+    <string name="wk_group_picture_remove">Remove the picture</string>
+    <string name="wk_group_info">How groups work</string>
+    <string name="wk_group_help_host">Everything said here goes through your phone, which can open it all. While it is off, the group stands still. If you lose it, the group is gone.\n\nYou see who is online. The others do not.\n\nA voice plays while its button is still held, one at a time. On a phone with an older version it plays once it is let go. Whoever is away for more than 14 days misses what is older, and somebody new gets nothing from before.</string>
+    <string name="wk_group_help">Everything said here goes through the host\'s phone. The host can hear, read and keep it all, and sees when you are online. The others do not see that.\n\nWhile that phone is off, the group stands still and messages wait. Whoever is away for more than 14 days misses what is older.\n\nA voice plays while its button is still held, one at a time, or once it is let go if the host\'s phone has an older version. Two ticks mean that the host\'s phone has your message.</string>
+
+    <string name="wk_group_invite">Invite contacts</string>
+    <string name="wk_group_invite_room">Room for %1$d more.</string>
+    <string name="wk_group_invite_explain">The invite waits in their Messages until they answer. There is room for %1$d more, and whoever joins first gets in.</string>
+    <string name="wk_group_invite_explain_full">There is no room just now: a group is %1$d people with you. You can still invite, and they can join once there is.</string>
+    <string name="wk_group_invite_in">In this group</string>
+    <string name="wk_group_invite_do">Invite</string>
+    <string name="wk_group_invite_do_these">Invite (%1$d)</string>
+    <string name="wk_group_invite_not_now">Not now</string>
+    <!-- Those who have been invited and are not in it. -->
+    <string name="wk_group_asked">Invited</string>
+    <string name="wk_group_asked_not_told">Not told yet</string>
+    <string name="wk_group_asked_needs_newer">Needs a newer Beeswax</string>
+    <string name="wk_group_asked_waiting">Waiting for an answer</string>
+    <string name="wk_group_asked_coming">Said yes, on the way in</string>
+    <string name="wk_group_asked_declined">Declined</string>
+    <string name="wk_group_asked_back">Take back the invite to %1$s</string>
+    <string name="wk_group_asked_back_title">Take back the invite to %1$s?</string>
+    <string name="wk_group_asked_back_about">It goes from their phone as well, when that is next online. You can invite them again.</string>
+    <string name="wk_group_asked_back_late">Too late: they have joined, or it is gone already.</string>
+    <string name="wk_group_asked_dismiss">Take %1$s off this list</string>
+
+    <string name="wk_group_link_make">Make a link for somebody</string>
+    <string name="wk_group_link_making">Making a link…</string>
+    <string name="wk_group_link_about">For somebody who is not a contact: once, within 24 hours.</string>
+    <string name="wk_group_links">Links not used yet</string>
+    <string name="wk_group_link">Link for one person</string>
+    <string name="wk_group_link_until">Good until %1$s</string>
+    <string name="wk_group_link_show">Show the link</string>
+    <string name="wk_group_link_back">Take back</string>
+    <string name="wk_group_link_back_title">Take back this link?</string>
+    <string name="wk_group_link_back_about">It stops working at once. Nobody can join with it any more.</string>
+    <string name="wk_group_link_back_late">Too late: somebody has joined with it, or it has run out.</string>
+    <string name="wk_group_link_explain">Let somebody scan this, or send the link. In Beeswax they open Contacts, then the person with a plus, and scan or paste it there.\n\nWhoever uses it first is in the group. It works once and stops working on %1$s.</string>
+    <string name="wk_group_link_cd">Code to scan, for joining the group</string>
+    <string name="wk_group_link_ran_out">The link has run out. Make a new one.</string>
+    <string name="wk_group_has_joined">Your link was used: somebody has joined.</string>
+
+    <string name="wk_group_people">People (%1$d)</string>
+    <string name="wk_group_host">Host</string>
+    <string name="wk_group_host_you">You, the host</string>
+    <string name="wk_group_removed">Removed</string>
+    <string name="wk_group_others">The others</string>
+    <string name="wk_group_no_answer">No answer yet</string>
+    <string name="wk_group_no_answer_about">Their phones hear of it when they are next online, within 30 days.</string>
+
+    <string name="wk_group_remove">Remove</string>
+    <string name="wk_group_remove_title">Remove %1$s?</string>
+    <string name="wk_group_remove_about">%1$s gets nothing more from this group. What has been said so far stays on that phone.</string>
+    <string name="wk_group_wipe">Remove and wipe</string>
+    <string name="wk_group_wipe_title">Remove %1$s and wipe?</string>
+    <string name="wk_group_wipe_about">Are you sure? This removes %1$s and deletes this group\'s messages from %1$s\'s phone, if it comes online within 30 days. What %1$s saved to the vault or outside Beeswax stays.</string>
+
+    <string name="wk_group_queue">First come, first played</string>
+    <string name="wk_group_queue_on">When several talk at once, whoever began first is heard first.</string>
+    <string name="wk_group_queue_off">When several talk at once, whoever began first is heard while talking. Of the others, whoever finishes first is heard first.</string>
+    <string name="wk_group_mute">Mute this group</string>
+    <string name="wk_group_mute_about">Voices do not play by themselves, and nothing new makes a sound. The red number still counts it.</string>
+    <string name="wk_group_room">Takes %1$s on this phone</string>
+
+    <string name="wk_group_leave">Leave this group</string>
+    <string name="wk_group_leave_title">Leave %1$s?</string>
+    <string name="wk_group_leave_about">Nothing more comes from this group, and what has not reached the host\'s phone yet is not sent. To come back you have to be asked in again.</string>
+    <string name="wk_group_leave_delete">Delete its messages and your notes about it</string>
+    <string name="wk_group_leave_do">Leave</string>
+    <string name="wk_group_give_up_title">Give up joining?</string>
+    <string name="wk_group_give_up_about">What you have written here goes, and so do your notes about it. The link itself may still work until it runs out, and only the host can take it back.</string>
+    <string name="wk_group_give_up_invited">What you have written here goes, and so do your notes about it. The host hears that you have declined.</string>
+    <string name="wk_group_give_up_do">Give up</string>
+    <string name="wk_group_end">End the group</string>
+    <string name="wk_group_end_title">End %1$s?</string>
+    <string name="wk_group_end_about">It is over for everybody, and nobody can say anything in it any more. What has been said stays on every phone. This cannot be undone.</string>
+    <string name="wk_group_end_do">End</string>
+    <string name="wk_group_forget">Remove from this phone</string>
+    <string name="wk_group_forget_title">Remove %1$s from this phone?</string>
+    <string name="wk_group_forget_about">All that was said in it goes from this phone, and so do your notes about it. It cannot be brought back. Copies in your vault stay there.</string>
+
+    <!-- Asking somebody of a group to connect: with a yes the two are contacts, apart from the group. Whoever asks is never told of a no, so nothing here may hint at one. -->
+    <string name="wk_connect_ask">Ask to connect</string>
+    <string name="wk_connect_ask_title">Ask %1$s to connect?</string>
+    <string name="wk_connect_ask_about">With a yes, you two become contacts, apart from this group. If they do not answer, it goes after 7 days.</string>
+    <string name="wk_connect_ask_do">Ask</string>
+    <string name="wk_connect_most">You have asked %1$d people here already, and that is the most at a time. Whatever gets no answer goes after 7 days.</string>
+    <string name="wk_connect_lately">You two connected in the last 7 days, and the contact is gone. You can ask again once they are over.</string>
+    <!-- Beside a name on the page of the group: how it stands. -->
+    <string name="wk_connect_asked">Asked to connect</string>
+    <string name="wk_connect_asks_you">Asks to connect</string>
+    <string name="wk_connect_waiting">Allowed, waiting for their phone</string>
+    <string name="wk_connect_not_sent">Allowed, not sent yet</string>
+    <string name="wk_connect_done">Added to your contacts</string>
+    <!-- A row in Messages: who asks, and in which group. -->
+    <string name="wk_connect_row">%1$s, in %2$s, asks to connect</string>
+    <string name="wk_connect_allow">Allow</string>
+    <string name="wk_connect_allow_who">Allow %1$s to connect</string>
+    <string name="wk_connect_decline_who">Decline %1$s</string>
+    <!-- The same two in the menu of a row, on the page of the group. -->
+    <string name="wk_connect_allow_menu">Allow connecting</string>
+    <string name="wk_connect_decline_menu">Decline connecting</string>
+    <string name="wk_connect_allowed">Allowed. %1$s will be in your Contacts.</string>
+    <!-- Before Allow, always: under the row in Messages, or in the question. -->
+    <string name="wk_connect_allow_about">A contact can ring you, talk to you out loud, and see your picture, if you have one, and when you are online.</string>
+    <!-- To somebody incognito, before they ask or allow. The second name is their own in the group. -->
+    <string name="wk_connect_allow_title">Connect with %1$s?</string>
+    <string name="wk_connect_incognito">As a contact, %1$s sees your picture, and can tell from then on that %2$s is you.</string>
+    <string name="wk_connect_incognito_no_picture">As a contact, %1$s can tell from then on that %2$s is you, and sees any picture you choose later.</string>
+    <!-- In Contacts, until both phones have met. The second name is that of the group. -->
+    <string name="wk_connect_waits_for">Waiting for %1$s</string>
+    <string name="wk_connect_waits_for_in">Waiting for %1$s (%2$s)</string>
+    <string name="wk_connect_waits_about">You can talk and write as soon as both phones have been online at the same time. If that has not happened by %1$s, this goes by itself.</string>
+    <string name="wk_connect_waits_not">This goes by itself on %1$s.</string>
+    <string name="wk_connect_remove_about">You have not connected yet, and then nothing comes of it. The other phone is not told: what waits there goes by itself, after 7 days at most. Your notes about them go too.</string>
+    <!-- Added to what stands at the numbers to compare. -->
+    <string name="wk_connect_code">It matters more here, as you connected through a group: compare them in person or in a phone call, not in that group.</string>
+    <string name="wk_connect_code_in">It matters more here, as you connected through %1$s: compare them in person or in a phone call, not in that group.</string>
+    <!-- The host's switch. -->
+    <string name="wk_connect_switch">People can ask to connect</string>
+    <string name="wk_connect_on">If both want it, two people here become contacts. Switched off, questions without an answer are lost.</string>
+    <string name="wk_connect_off">Nobody here can ask. Questions without an answer are gone.</string>
+    <!-- Behind the small i, after how groups work. -->
+    <string name="wk_connect_help">Tap a name to ask them to connect. With a yes, you two become contacts. You are not told of a no. The host\'s phone passes it on, so compare the numbers afterwards.</string>
+    <string name="wk_connect_help_host">Tap a name to ask them to connect. With a yes, you two become contacts. You are not told of a no. The others can ask each other too, through your phone.</string>
+
+    <!-- Added to what the settings say, once there is a group. -->
+    <string name="wk_group_burn_after_about">In a group this is for your phone alone: nothing of it burns on the phones of the others.</string>
+    <string name="wk_group_missed_about">A group you have muted makes no sound.</string>
+</resources>

@@ -1,0 +1,150 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- One thing in the vault. -->
+<FrameLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:descendantFocusability="afterDescendants"
+    android:paddingHorizontal="16dp"
+    android:paddingVertical="5dp">
+    <LinearLayout
+        android:id="@+id/wkCard"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="@drawable/wk_person_card"
+        android:focusable="true"
+        android:orientation="vertical"
+        android:paddingStart="14dp"
+        android:paddingEnd="4dp"
+        android:paddingBottom="12dp">
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+            <ImageView
+                android:id="@+id/wkKind"
+                android:layout_width="18dp"
+                android:layout_height="18dp"
+                android:layout_marginEnd="8dp"
+                android:importantForAccessibility="no"
+                app:tint="@color/wk_gold" />
+            <TextView
+                android:id="@+id/wkWhose"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:ellipsize="end"
+                android:maxLines="2"
+                android:textColor="@color/wk_text_quiet"
+                android:textSize="13sp" />
+            <ImageView
+                android:id="@+id/wkMore"
+                style="@style/Wk.Icon"
+                android:contentDescription="@string/wk_vault_more"
+                android:src="@drawable/wk_ic_more" />
+        </LinearLayout>
+        <TextView
+            android:id="@+id/wkText"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginEnd="10dp"
+            android:ellipsize="end"
+            android:maxLines="6"
+            android:textColor="@color/wk_text"
+            android:textSize="16sp" />
+        <LinearLayout
+            android:id="@+id/wkVoice"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="-4dp"
+            android:layout_marginEnd="10dp"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+            <ImageView
+                android:id="@+id/wkPlay"
+                android:layout_width="48dp"
+                android:layout_height="48dp"
+                android:background="?attr/selectableItemBackgroundBorderless"
+                android:clickable="true"
+                android:contentDescription="@string/wk_note_play"
+                android:focusable="true"
+                android:padding="4dp"
+                android:src="@drawable/wk_play_round" />
+            <dev.quantumfox.walkie.ui.Wave
+                android:id="@+id/wkWave"
+                android:layout_width="0dp"
+                android:layout_height="34dp"
+                android:layout_marginHorizontal="8dp"
+                android:layout_weight="1"
+                android:importantForAccessibility="no" />
+            <TextView
+                android:id="@+id/wkLength"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:textColor="@color/wk_text"
+                android:textSize="14sp" />
+        </LinearLayout>
+        <LinearLayout
+            android:id="@+id/wkFile"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginEnd="10dp"
+            android:layout_marginBottom="4dp"
+            android:orientation="vertical">
+            <TextView
+                android:id="@+id/wkFileName"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:ellipsize="middle"
+                android:singleLine="true"
+                android:textColor="@color/wk_text"
+                android:textSize="16sp"
+                android:textStyle="bold" />
+            <TextView
+                android:id="@+id/wkFileSize"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:textColor="@color/wk_text_quiet"
+                android:textSize="13sp" />
+        </LinearLayout>
+        <FrameLayout
+            android:id="@+id/wkStill"
+            android:layout_width="match_parent"
+            android:layout_height="190dp"
+            android:layout_marginEnd="10dp"
+            android:background="@drawable/wk_still"
+            android:clickable="true"
+            android:focusable="true"
+            android:foreground="?attr/selectableItemBackground">
+            <ImageView
+                android:id="@+id/wkImage"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:importantForAccessibility="no"
+                android:scaleType="centerCrop" />
+            <ImageView
+                android:id="@+id/wkFilm"
+                android:layout_width="56dp"
+                android:layout_height="56dp"
+                android:layout_gravity="center"
+                android:background="@drawable/wk_round"
+                android:importantForAccessibility="no"
+                android:padding="13dp"
+                android:src="@drawable/wk_ic_play"
+                app:tint="@color/wk_ink" />
+            <TextView
+                android:id="@+id/wkFilmLength"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="bottom|end"
+                android:layout_margin="8dp"
+                android:shadowColor="#000000"
+                android:shadowRadius="6"
+                android:textColor="@color/wk_white"
+                android:textSize="13sp"
+                android:textStyle="bold" />
+        </FrameLayout>
+    </LinearLayout>
+</FrameLayout>

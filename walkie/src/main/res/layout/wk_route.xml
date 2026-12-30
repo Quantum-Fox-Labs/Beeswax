@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:gravity="center_vertical"
+        android:orientation="horizontal">
+
+        <RadioButton
+            android:id="@+id/wkRouteName"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:minHeight="52dp"
+            android:paddingStart="18dp"
+            android:paddingEnd="0dp"
+            android:textColor="@color/wk_text"
+            android:textSize="17sp" />
+
+        <ImageView
+            android:id="@+id/wkRouteInfo"
+            style="@style/Wk.Icon"
+            android:contentDescription="@string/wk_route"
+            android:src="@drawable/wk_ic_info" />
+    </LinearLayout>
+
+    <TextView
+        android:id="@+id/wkRouteAbout"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:accessibilityLiveRegion="polite"
+        android:lineSpacingMultiplier="1.1"
+        android:paddingStart="50dp"
+        android:paddingEnd="12dp"
+        android:paddingBottom="10dp"
+        android:textColor="@color/wk_text_quiet"
+        android:textSize="15sp"
+        android:visibility="gone" />
+</LinearLayout>

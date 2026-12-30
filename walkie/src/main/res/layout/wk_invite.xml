@@ -1,0 +1,149 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- In Messages: a contact asks this phone's owner into a group, or somebody of a group asks to connect. Its parts are where those of wk_message are. -->
+<LinearLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical">
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:baselineAligned="false"
+        android:gravity="top"
+        android:minHeight="80dp"
+        android:orientation="horizontal"
+        android:paddingStart="16dp"
+        android:paddingEnd="10dp"
+        android:paddingTop="10dp"
+        android:paddingBottom="12dp">
+        <dev.quantumfox.walkie.ui.ContactRing
+            android:id="@+id/wkRing"
+            android:layout_width="60dp"
+            android:layout_height="60dp"
+            android:importantForAccessibility="no" />
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="12dp"
+            android:layout_weight="1"
+            android:orientation="vertical">
+            <!-- Read out as one. As high as the picture, and level with it. -->
+            <LinearLayout
+                android:id="@+id/wkWords"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:focusable="true"
+                android:gravity="center_vertical"
+                android:minHeight="60dp"
+                android:orientation="vertical">
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal">
+                    <!-- It begins with a name, which is not to say from which side all of it is read. -->
+                    <TextView
+                        android:id="@+id/wkName"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:ellipsize="end"
+                        android:maxLines="5"
+                        android:textColor="@color/wk_text"
+                        android:textDirection="locale"
+                        android:textSize="18sp"
+                        android:textStyle="bold" />
+                    <LinearLayout
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="6dp"
+                        android:layout_marginTop="4dp"
+                        android:gravity="end"
+                        android:orientation="vertical">
+                        <TextView
+                            android:id="@+id/wkTime"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:maxLines="1"
+                            android:textColor="@color/wk_text_quiet"
+                            android:textSize="13sp" />
+                        <TextView
+                            android:id="@+id/wkMark"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="5dp"
+                            android:background="@drawable/wk_mark"
+                            android:gravity="center"
+                            android:includeFontPadding="false"
+                            android:minWidth="22dp"
+                            android:minHeight="22dp"
+                            android:paddingHorizontal="6dp"
+                            android:textColor="@color/wk_white"
+                            android:textSize="12sp"
+                            android:textStyle="bold"
+                            android:visibility="gone" />
+                    </LinearLayout>
+                    <!-- Where the others have an arrow. -->
+                    <Space
+                        android:id="@+id/wkForward"
+                        android:layout_width="28dp"
+                        android:layout_height="1dp" />
+                </LinearLayout>
+                <!-- Below the time too, as it can be long. -->
+                <TextView
+                    android:id="@+id/wkStatus"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="3dp"
+                    android:layout_marginEnd="6dp"
+                    android:accessibilityLiveRegion="polite"
+                    android:textColor="@color/wk_text_quiet"
+                    android:textDirection="locale"
+                    android:textSize="15sp" />
+            </LinearLayout>
+            <dev.quantumfox.walkie.ui.SideBySide
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="6dp">
+                <TextView
+                    android:id="@+id/wkJoin"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:background="@drawable/wk_box_gold"
+                    android:clickable="true"
+                    android:focusable="true"
+                    android:gravity="center"
+                    android:maxLines="1"
+                    android:minWidth="96dp"
+                    android:minHeight="48dp"
+                    android:paddingHorizontal="12dp"
+                    android:text="@string/wk_group_join_do"
+                    android:textColor="@color/wk_text"
+                    android:textSize="15sp"
+                    android:textStyle="bold" />
+                <TextView
+                    android:id="@+id/wkDecline"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:background="@drawable/wk_box"
+                    android:clickable="true"
+                    android:focusable="true"
+                    android:gravity="center"
+                    android:maxLines="1"
+                    android:minWidth="96dp"
+                    android:minHeight="48dp"
+                    android:paddingHorizontal="12dp"
+                    android:text="@string/wk_group_decline"
+                    android:textColor="@color/wk_text"
+                    android:textSize="15sp"
+                    android:textStyle="bold" />
+            </dev.quantumfox.walkie.ui.SideBySide>
+        </LinearLayout>
+    </LinearLayout>
+    <View
+        android:layout_width="match_parent"
+        android:layout_height="1dp"
+        android:layout_marginStart="88dp"
+        android:layout_marginEnd="16dp"
+        android:alpha=".4"
+        android:background="@color/wk_gold_edge" />
+</LinearLayout>

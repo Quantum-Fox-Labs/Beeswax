@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- A photo that was opened, over everything else. -->
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/wk_night"
+    android:clickable="true"
+    android:contentDescription="@string/wk_photo_close"
+    android:focusable="true">
+
+    <ImageView
+        android:id="@+id/wkPhoto"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:importantForAccessibility="no"
+        android:scaleType="fitCenter" />
+
+    <TextView
+        android:id="@+id/wkPhotoKeep"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="bottom|center_horizontal"
+        android:layout_marginBottom="52dp"
+        android:background="@drawable/wk_card"
+        android:clickable="true"
+        android:drawablePadding="10dp"
+        android:focusable="true"
+        android:gravity="center"
+        android:minHeight="48dp"
+        android:paddingStart="14dp"
+        android:paddingEnd="18dp"
+        android:text="@string/wk_vault_save"
+        android:textColor="@color/wk_text"
+        android:textSize="15sp"
+        android:textStyle="bold"
+        app:drawableStartCompat="@drawable/wk_ic_vault" />
+</FrameLayout>

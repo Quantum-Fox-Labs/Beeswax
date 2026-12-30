@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- A video being watched, over everything else. -->
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/wk_night"
+    android:clickable="true"
+    android:contentDescription="@string/wk_note_video_close"
+    android:focusable="true">
+
+    <TextureView
+        android:id="@+id/wkFilm"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:layout_gravity="center"
+        android:importantForAccessibility="no" />
+
+    <ProgressBar
+        android:id="@+id/wkFilmBar"
+        style="?android:attr/progressBarStyleHorizontal"
+        android:layout_width="match_parent"
+        android:layout_height="4dp"
+        android:layout_gravity="bottom"
+        android:layout_marginHorizontal="24dp"
+        android:layout_marginBottom="112dp"
+        android:importantForAccessibility="no"
+        android:max="1000"
+        android:progressBackgroundTint="@color/wk_night_quiet"
+        android:progressTint="@color/wk_accent" />
+
+    <ImageView
+        android:id="@+id/wkFilmStop"
+        style="@style/Wk.Icon"
+        android:layout_gravity="bottom|center_horizontal"
+        android:layout_marginBottom="52dp"
+        android:background="@drawable/wk_card"
+        android:contentDescription="@string/wk_note_video_close"
+        android:src="@drawable/wk_ic_stop" />
+</FrameLayout>

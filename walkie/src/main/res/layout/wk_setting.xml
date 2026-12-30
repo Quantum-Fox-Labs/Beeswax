@@ -1,0 +1,103 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- One thing to set. The row is tapped to change it, the i to read what it does. -->
+<LinearLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical">
+    <View
+        android:id="@+id/wkLine"
+        android:layout_width="match_parent"
+        android:layout_height="1dp"
+        android:layout_marginStart="64dp"
+        android:layout_marginEnd="14dp"
+        android:background="@color/wk_line" />
+    <LinearLayout
+        android:id="@+id/wkBar"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="?attr/selectableItemBackground"
+        android:clickable="true"
+        android:focusable="true"
+        android:gravity="center_vertical"
+        android:minHeight="76dp"
+        android:orientation="horizontal"
+        android:paddingHorizontal="12dp"
+        android:paddingVertical="12dp">
+        <ImageView
+            android:id="@+id/wkIcon"
+            android:layout_width="40dp"
+            android:layout_height="40dp"
+            android:layout_marginEnd="11dp"
+            android:background="@drawable/wk_cell"
+            android:importantForAccessibility="no"
+            android:padding="10dp"
+            app:tint="@color/wk_gold" />
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:orientation="vertical">
+            <TextView
+                android:id="@+id/wkTitle"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:fontFamily="sans-serif-medium"
+                android:hyphenationFrequency="normal"
+                android:textColor="@color/wk_text"
+                android:textSize="16sp" />
+            <TextView
+                android:id="@+id/wkNow"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="2dp"
+                android:textColor="@color/wk_text_quiet"
+                android:textSize="13sp" />
+        </LinearLayout>
+        <ImageView
+            android:id="@+id/wkInfo"
+            style="@style/Wk.Icon"
+            android:padding="13dp"
+            android:src="@drawable/wk_ic_info"
+            app:tint="@color/wk_text_quiet" />
+        <!-- As wide with either, so that every i stands under the one above. -->
+        <FrameLayout
+            android:layout_width="wrap_content"
+            android:minWidth="52dp"
+            android:layout_height="wrap_content">
+            <!-- Every row has one of the same name, so Android would give all of them back what the last one had. -->
+            <androidx.appcompat.widget.SwitchCompat
+                android:id="@+id/wkSwitch"
+                android:layout_width="wrap_content"
+                android:layout_height="48dp"
+                android:layout_gravity="center"
+                android:clickable="false"
+                android:focusable="false"
+                android:importantForAccessibility="no"
+                android:saveEnabled="false"
+                android:thumb="@drawable/wk_switch_thumb"
+                app:switchMinWidth="52dp"
+                app:switchPadding="0dp"
+                app:track="@drawable/wk_switch_track" />
+            <ImageView
+                android:id="@+id/wkGo"
+                android:layout_width="24dp"
+                android:layout_height="48dp"
+                android:layout_gravity="center"
+                android:importantForAccessibility="no"
+                android:src="@drawable/wk_ic_go" />
+        </FrameLayout>
+    </LinearLayout>
+    <TextView
+        android:id="@+id/wkAbout"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:accessibilityLiveRegion="polite"
+        android:lineSpacingMultiplier="1.1"
+        android:paddingHorizontal="16dp"
+        android:paddingBottom="16dp"
+        android:textColor="@color/wk_text_quiet"
+        android:textSize="14sp"
+        android:visibility="gone" />
+</LinearLayout>

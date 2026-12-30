@@ -1,0 +1,3 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- A hat, and glasses under it. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android" android:width="24dp" android:height="24dp" android:viewportWidth="24" android:viewportHeight="24"><path android:fillColor="@color/wk_text" android:fillType="evenOdd" android:pathData="M6.4,9.6L8,4.3c0.25,-0.8 1.1,-1.2 1.9,-0.9L12,4.2l2.1,-0.8c0.8,-0.3 1.65,0.1 1.9,0.9l1.6,5.3zM2,10.6h20v1.8H2zM7.3,13.6c1.75,0 3.2,1.15 3.65,2.75 0.65,-0.3 1.45,-0.3 2.1,0 0.45,-1.6 1.9,-2.75 3.65,-2.75a3.8,3.8 0 1,1 -3.75,4.4c-0.55,-0.5 -1.35,-0.5 -1.9,0a3.8,3.8 0 1,1 -3.75,-4.4zM7.3,15.2a2.2,2.2 0 1,0 0,4.4 2.2,2.2 0 0,0 0,-4.4zM16.7,15.2a2.2,2.2 0 1,0 0,4.4 2.2,2.2 0 0,0 0,-4.4z" /></vector>

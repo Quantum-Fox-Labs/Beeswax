@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The light behind the large cell in the settings. -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android" android:shape="rectangle">
+    <gradient android:type="radial" android:gradientRadius="44dp" android:startColor="@color/wk_gold_light" android:endColor="#00FFC21A" />
+</shape>

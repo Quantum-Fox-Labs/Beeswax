@@ -1,0 +1,308 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical">
+    <include android:id="@+id/wkPicked" layout="@layout/wk_picked" />
+    <LinearLayout
+        android:id="@+id/wkTop"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:gravity="center_vertical"
+        android:minHeight="64dp"
+        android:orientation="horizontal"
+        android:paddingHorizontal="2dp">
+        <ImageView
+            android:id="@+id/wkBack"
+            style="@style/Wk.Icon"
+            android:contentDescription="@string/wk_back"
+            android:src="@drawable/wk_ic_back"
+            app:tint="@color/wk_gold" />
+        <dev.quantumfox.walkie.ui.ContactRing
+            android:id="@+id/wkFace"
+            android:layout_width="46dp"
+            android:layout_height="46dp"
+            android:importantForAccessibility="no" />
+        <!-- Of a group it leads to its page. -->
+        <LinearLayout
+            android:id="@+id/wkTitles"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="8dp"
+            android:layout_marginEnd="6dp"
+            android:layout_weight="1"
+            android:gravity="center_vertical"
+            android:minHeight="48dp"
+            android:orientation="vertical">
+            <TextView
+                android:id="@+id/wkName"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:ellipsize="end"
+                android:maxLines="1"
+                android:textColor="@color/wk_text"
+                android:textSize="18sp"
+                android:textStyle="bold" />
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
+                <ImageView
+                    android:id="@+id/wkDot"
+                    android:layout_width="8dp"
+                    android:layout_height="8dp"
+                    android:layout_marginEnd="5dp"
+                    android:importantForAccessibility="no"
+                    android:src="@drawable/wk_dot" />
+                <TextView
+                    android:id="@+id/wkStatus"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:ellipsize="end"
+                    android:maxLines="1"
+                    android:textSize="13sp" />
+            </LinearLayout>
+        </LinearLayout>
+        <LinearLayout
+            android:id="@+id/wkWalkie"
+            android:layout_width="wrap_content"
+            android:layout_height="48dp"
+            android:background="@drawable/wk_button"
+            android:clickable="true"
+            android:contentDescription="@string/wk_walkie"
+            android:focusable="true"
+            android:gravity="center"
+            android:minWidth="52dp"
+            android:orientation="horizontal"
+            android:paddingHorizontal="12dp">
+            <ImageView
+                android:layout_width="24dp"
+                android:layout_height="24dp"
+                android:importantForAccessibility="no"
+                android:src="@drawable/wk_ic_walkie"
+                app:tint="@color/wk_ink" />
+            <TextView
+                android:id="@+id/wkWalkieName"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="5dp"
+                android:importantForAccessibility="no"
+                android:maxLines="1"
+                android:text="@string/wk_walkie"
+                android:textColor="@color/wk_ink"
+                android:textSize="14sp"
+                android:textStyle="bold" />
+        </LinearLayout>
+        <ImageView
+            android:id="@+id/wkMore"
+            style="@style/Wk.Icon"
+            android:contentDescription="@string/wk_more"
+            android:src="@drawable/wk_ic_more" />
+    </LinearLayout>
+    <View
+        android:layout_width="match_parent"
+        android:layout_height="1dp"
+        android:alpha=".4"
+        android:background="@color/wk_gold_edge" />
+    <FrameLayout
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1">
+        <ListView
+            android:id="@+id/wkBubbles"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:overScrollMode="never"
+            android:clipToPadding="false"
+            android:divider="@null"
+            android:listSelector="@android:color/transparent"
+            android:paddingVertical="8dp"
+            android:transcriptMode="disabled" />
+        <TextView
+            android:id="@+id/wkChatNone"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center"
+            android:gravity="center"
+            android:padding="32dp"
+            android:text="@string/wk_chat_none"
+            android:textColor="@color/wk_text_quiet"
+            android:textSize="15sp" />
+    </FrameLayout>
+    <!-- Of a group: what has to be known before anything is said there, and what can be done about it. -->
+    <LinearLayout
+        android:id="@+id/wkNotice"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginHorizontal="10dp"
+        android:layout_marginTop="8dp"
+        android:background="@drawable/wk_box"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:paddingStart="14dp"
+        android:paddingEnd="6dp"
+        android:paddingVertical="4dp"
+        android:visibility="gone">
+        <TextView
+            android:id="@+id/wkNoticeText"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginEnd="8dp"
+            android:layout_weight="1"
+            android:accessibilityLiveRegion="polite"
+            android:paddingVertical="8dp"
+            android:textColor="@color/wk_text"
+            android:textSize="14sp" />
+        <TextView
+            android:id="@+id/wkNoticeDo"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:background="?attr/selectableItemBackground"
+            android:clickable="true"
+            android:focusable="true"
+            android:gravity="center"
+            android:maxWidth="120dp"
+            android:minWidth="56dp"
+            android:minHeight="48dp"
+            android:paddingHorizontal="8dp"
+            android:textColor="@color/wk_gold"
+            android:textSize="15sp"
+            android:textStyle="bold" />
+    </LinearLayout>
+    <!-- Of a group in which one is incognito: as whom one is about to speak or to write. -->
+    <TextView
+        android:id="@+id/wkAsWho"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="8dp"
+        android:gravity="center_horizontal"
+        android:paddingHorizontal="14dp"
+        android:textColor="@color/wk_text"
+        android:textSize="14sp"
+        android:visibility="gone" />
+    <LinearLayout
+        android:id="@+id/wkWriteBar"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:gravity="bottom"
+        android:orientation="horizontal"
+        android:paddingHorizontal="10dp"
+        android:paddingVertical="8dp">
+        <ImageView
+            android:id="@+id/wkPlus"
+            android:layout_width="48dp"
+            android:layout_height="48dp"
+            android:background="@drawable/wk_round_line"
+            android:clickable="true"
+            android:contentDescription="@string/wk_plus"
+            android:focusable="true"
+            android:padding="12dp"
+            android:src="@drawable/wk_ic_plus"
+            app:tint="@color/wk_gold" />
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginHorizontal="8dp"
+            android:layout_weight="1"
+            android:background="@drawable/wk_field"
+            android:gravity="bottom"
+            android:minHeight="48dp"
+            android:orientation="horizontal">
+            <EditText
+                android:id="@+id/wkType"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:autofillHints=""
+                android:background="@null"
+                android:hint="@string/wk_type"
+                android:imeOptions="flagNoPersonalizedLearning|flagNoExtractUi"
+                android:inputType="textMultiLine|textCapSentences|textNoSuggestions"
+                android:maxLines="5"
+                android:minHeight="48dp"
+                android:paddingStart="18dp"
+                android:paddingEnd="0dp"
+                android:paddingVertical="10dp"
+                android:textColor="@color/wk_text"
+                android:textColorHint="@color/wk_text_quiet"
+                android:textSize="16sp" />
+            <ImageView
+            android:id="@+id/wkSmile"
+            style="@style/Wk.Icon"
+            android:contentDescription="@string/wk_smile"
+            android:src="@drawable/wk_ic_smile"
+            app:tint="@color/wk_gold" />
+        </LinearLayout>
+        <ImageView
+            android:id="@+id/wkSendText"
+            android:layout_width="48dp"
+            android:layout_height="48dp"
+            android:background="@drawable/wk_round"
+            android:clickable="true"
+            android:contentDescription="@string/wk_send_text"
+            android:focusable="true"
+            android:paddingStart="14dp"
+            android:paddingEnd="10dp"
+            android:paddingVertical="12dp"
+            android:src="@drawable/wk_ic_send"
+            app:tint="@color/wk_ink" />
+    </LinearLayout>
+    <GridView
+        android:id="@+id/wkSmiles"
+        android:layout_width="match_parent"
+        android:layout_height="216dp"
+        android:columnWidth="46dp"
+        android:gravity="center"
+        android:numColumns="auto_fit"
+        android:paddingHorizontal="8dp"
+        android:stretchMode="columnWidth"
+        android:visibility="gone" />
+    <LinearLayout
+        android:id="@+id/wkHold"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginHorizontal="10dp"
+        android:layout_marginBottom="8dp"
+        android:background="@drawable/wk_talk"
+        android:clickable="true"
+        android:focusable="true"
+        android:gravity="center"
+        android:minHeight="56dp"
+        android:orientation="horizontal"
+        android:paddingHorizontal="16dp">
+        <ImageView
+            android:id="@+id/wkWaveLeft"
+            android:layout_width="26dp"
+            android:layout_height="26dp"
+            android:importantForAccessibility="no"
+            android:src="@drawable/wk_ic_waves" />
+        <ImageView
+            android:id="@+id/wkHoldMic"
+            android:layout_width="26dp"
+            android:layout_height="26dp"
+            android:layout_marginStart="16dp"
+            android:importantForAccessibility="no"
+            android:src="@drawable/wk_ic_mic" />
+        <TextView
+            android:id="@+id/wkHoldText"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="6dp"
+            android:layout_marginEnd="16dp"
+            android:maxLines="1"
+            android:text="@string/wk_hold_to_talk"
+            android:textSize="18sp"
+            android:textStyle="bold" />
+        <ImageView
+            android:id="@+id/wkWaveRight"
+            android:layout_width="26dp"
+            android:layout_height="26dp"
+            android:importantForAccessibility="no"
+            android:src="@drawable/wk_ic_waves" />
+    </LinearLayout>
+</LinearLayout>

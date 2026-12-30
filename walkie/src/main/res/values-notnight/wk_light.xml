@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The light theme: gold on cream. Writing in each of these is at least 4.5 to 1 on every background here. -->
+<resources>
+    <color name="wk_page">#FAF6EC</color>
+    <color name="wk_card">#FFFFFF</color>
+    <color name="wk_gold">#855600</color>
+    <color name="wk_text">#1B1710</color>
+    <color name="wk_text_quiet">#655F54</color>
+    <color name="wk_wait">#A84700</color>
+    <color name="wk_good">#0B7A3B</color>
+    <color name="wk_bad">#C0202E</color>
+    <color name="wk_good_tint">#1F0B7A3B</color>
+    <color name="wk_good_glow">#140B7A3B</color>
+    <color name="wk_raised">#FFFFFF</color>
+    <color name="wk_bubble">#FFFFFF</color>
+    <color name="wk_unheard_fill">#FFEDB8</color>
+    <color name="wk_unheard_edge">#C98F00</color>
+    <color name="wk_line">#E6DDC9</color>
+    <color name="wk_edge">#B9AE97</color>
+    <color name="wk_edge_off">#8A8069</color>
+    <color name="wk_gold_card">#FFF6DC</color>
+    <color name="wk_gold_edge">#D9A520</color>
+    <color name="wk_gold_deep">#FFEDB8</color>
+    <color name="wk_gold_light">#40FFB300</color>
+    <color name="wk_press">#22000000</color>
+    <color name="wk_dim">#80000000</color>
+    <color name="wk_unlit">#C9C0AD</color>
+    <color name="wk_shine">#FF9D00</color>
+    <!-- Android 8.0 cannot draw dark buttons on a light bar. -->
+    <color name="wk_bar">#070707</color>
+    <bool name="wk_light">true</bool>
+    <array name="wk_dial">
+        <item>#D9B24A</item>
+        <item>#DFA21C</item>
+        <item>#D18E00</item>
+        <item>#A86A00</item>
+    </array>
+    <array name="wk_dial_names">
+        <item>#855600</item>
+        <item>#855600</item>
+        <item>#855600</item>
+        <item>#855600</item>
+    </array>
+
+    <style name="Wk.Base" parent="Theme.AppCompat.Light.NoActionBar" />
+</resources>

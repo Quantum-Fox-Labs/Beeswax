@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The picture is square, with the hexagon out to its edges. Phones show the middle two thirds
+     of an icon, some of them as a circle; this inset keeps the hexagon's points inside that. -->
+<adaptive-icon xmlns:android="http://schemas.android.com/apk/res/android">
+    <background android:drawable="@color/bw_icon_background" />
+    <foreground>
+        <inset android:drawable="@drawable/bw_icon" android:inset="18.5%" />
+    </foreground>
+</adaptive-icon>

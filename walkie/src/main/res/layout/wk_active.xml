@@ -1,0 +1,111 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The picture, the name with how they are under it, a small button and their speaker, all on one
+     line. That line is as high as the picture. When there is more to say than fits, the card grows
+     downwards, so that the picture stays level with the button and the button under the finger. -->
+<LinearLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_marginTop="10dp"
+    android:background="@drawable/wk_person_card"
+    android:clickable="true"
+    android:focusable="true"
+    android:baselineAligned="false"
+    android:gravity="top"
+    android:orientation="horizontal"
+    android:paddingStart="12dp"
+    android:paddingEnd="2dp"
+    android:paddingVertical="8dp">
+    <dev.quantumfox.walkie.ui.ContactRing
+        android:id="@+id/wkRing"
+        android:layout_width="56dp"
+        android:layout_height="56dp"
+        android:importantForAccessibility="no" />
+    <LinearLayout
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_weight="1"
+        android:layout_marginStart="12dp"
+        android:layout_marginEnd="4dp"
+        android:gravity="center_vertical"
+        android:minHeight="56dp"
+        android:orientation="vertical">
+        <TextView
+            android:id="@+id/wkName"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:textColor="@color/wk_text"
+            android:textSize="17sp"
+            android:fontFamily="sans-serif-medium"
+            android:ellipsize="end"
+            android:maxLines="1" />
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+            <ImageView
+                android:id="@+id/wkDot"
+                android:layout_width="8dp"
+                android:layout_height="8dp"
+                android:layout_marginEnd="6dp"
+                android:contentDescription="@null"
+                android:src="@drawable/wk_dot" />
+            <TextView
+                android:id="@+id/wkStatus"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:textColor="@color/wk_text_quiet"
+                android:textSize="13sp" />
+        </LinearLayout>
+    </LinearLayout>
+    <!-- Held, it talks; tapped, it opens their window, as the rest of the card does. It is taller
+         than what is seen of it, so that a finger just above or below is still on it. -->
+    <LinearLayout
+        android:id="@+id/wkTalk"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:clickable="true"
+        android:focusable="true"
+        android:gravity="center"
+        android:minHeight="56dp"
+        android:orientation="horizontal"
+        android:paddingStart="4dp"
+        android:paddingEnd="0dp">
+        <LinearLayout
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:background="@drawable/wk_talk"
+            android:gravity="center"
+            android:minHeight="44dp"
+            android:orientation="horizontal"
+            android:paddingStart="12dp"
+            android:paddingEnd="14dp">
+            <ImageView
+                android:layout_width="18dp"
+                android:layout_height="18dp"
+                android:layout_marginEnd="5dp"
+                android:contentDescription="@null"
+                android:src="@drawable/wk_ic_walkie"
+                app:tint="@color/wk_talk_ink" />
+            <!-- Not on a narrow phone with large writing: see HomePage. -->
+            <TextView
+                android:id="@+id/wkTalkWord"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:maxLines="1"
+                android:text="@string/wk_hold"
+                android:textColor="@color/wk_talk_ink"
+                android:textSize="15sp"
+                android:textStyle="bold" />
+        </LinearLayout>
+    </LinearLayout>
+    <ImageView
+        android:id="@+id/wkSpeaker"
+        style="@style/Wk.Icon"
+        android:layout_marginTop="4dp"
+        android:padding="14dp"
+        tools:ignore="ContentDescription" />
+</LinearLayout>

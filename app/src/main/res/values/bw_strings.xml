@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Every place the name is shown. The wk_ ones replace the walkie
+     module's own strings of the same names. -->
+<resources>
+    <string name="bw_name">Beeswax</string>
+    <string name="wk_title">Beeswax</string>
+    <string name="wk_notification_channel">Beeswax connection</string>
+    <string name="wk_notification_title">Beeswax is on</string>
+
+    <!-- On the page it opens with; see Opening.kt. -->
+    <string name="bw_opening_line">Minding your beeswax with post-quantum encryption and Tor.</string>
+    <!-- Only the first time it is opened. -->
+    <string name="bw_opening_go_on">Tap to continue</string>
+    <!-- Over "Quantum Fox", which is a picture. -->
+    <string name="bw_opening_by">by</string>
+    <string name="bw_opening_spoken">%1$s. %2$s By Quantum Fox.</string>
+
+    <color name="bw_icon_background">#000000</color>
+
+    <style name="Bw.Opening" parent="Theme.AppCompat.NoActionBar">
+        <item name="android:windowBackground">@android:color/transparent</item>
+        <item name="android:backgroundDimEnabled">false</item>
+        <item name="android:windowAnimationStyle">@null</item>
+        <item name="android:windowDrawsSystemBarBackgrounds">true</item>
+        <item name="android:statusBarColor">@android:color/transparent</item>
+        <item name="android:navigationBarColor">@android:color/transparent</item>
+    </style>
+</resources>

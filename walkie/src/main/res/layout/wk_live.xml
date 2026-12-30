@@ -1,0 +1,92 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- What somebody films, over the top of their talk window. How high, and the picture itself: Live. -->
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="178dp"
+    android:layout_marginHorizontal="20dp"
+    android:background="@drawable/wk_live_panel"
+    android:clickable="true"
+    android:focusable="false"
+    android:importantForAccessibility="yes">
+
+    <View
+        android:id="@+id/wkLiveShade"
+        android:layout_width="match_parent"
+        android:layout_height="64dp"
+        android:background="@drawable/wk_live_shade"
+        android:visibility="gone" />
+
+    <ProgressBar
+        android:id="@+id/wkLiveWait"
+        android:layout_width="36dp"
+        android:layout_height="36dp"
+        android:layout_gravity="center"
+        android:importantForAccessibility="no"
+        android:indeterminate="true"
+        android:indeterminateTint="@color/wk_accent" />
+
+    <!-- As in wk_photo_box, but beside the cross. -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="14dp"
+        android:layout_marginTop="12dp"
+        android:layout_marginEnd="56dp"
+        android:importantForAccessibility="noHideDescendants"
+        android:orientation="horizontal">
+
+        <TextView
+            android:id="@+id/wkLiveMark"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginEnd="10dp"
+            android:drawablePadding="6dp"
+            android:maxLines="1"
+            android:shadowColor="@color/wk_night"
+            android:shadowRadius="6"
+            android:text="@string/wk_live_mark"
+            android:textColor="@color/wk_white"
+            android:textSize="14sp"
+            android:textStyle="bold"
+            app:drawableStartCompat="@drawable/wk_dot"
+            app:drawableTint="@color/wk_bad" />
+
+        <TextView
+            android:id="@+id/wkLiveWho"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:ellipsize="end"
+            android:maxLines="1"
+            android:shadowColor="@color/wk_night"
+            android:shadowRadius="6"
+            android:textColor="@color/wk_white"
+            android:textSize="14sp"
+            android:textStyle="bold"
+            android:visibility="gone" />
+    </LinearLayout>
+
+    <ImageView
+        android:id="@+id/wkLiveClose"
+        style="@style/Wk.Icon"
+        android:layout_gravity="top|end"
+        android:contentDescription="@string/wk_note_video_close"
+        android:src="@drawable/wk_ic_close" />
+
+    <TextView
+        android:id="@+id/wkLiveWords"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="bottom|center_horizontal"
+        android:layout_marginHorizontal="14dp"
+        android:layout_marginBottom="10dp"
+        android:accessibilityLiveRegion="polite"
+        android:background="@drawable/wk_live_words"
+        android:gravity="center_horizontal"
+        android:paddingHorizontal="10dp"
+        android:paddingVertical="4dp"
+        android:textColor="@color/wk_white"
+        android:textSize="13sp"
+        android:visibility="gone" />
+</FrameLayout>

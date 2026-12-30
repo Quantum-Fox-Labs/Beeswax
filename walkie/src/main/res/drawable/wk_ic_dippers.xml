@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Two crossed honey dippers, glowing, drawn for the box that makes a group. Own drawing, own colours, the same in light and dark. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="56dp"
+    android:height="56dp"
+    android:viewportWidth="56"
+    android:viewportHeight="56">
+    <group android:pivotX="28" android:pivotY="28" android:rotation="45">
+        <path android:pathData="M25.4,2.6h5.2M22.8,6.5h10.4M21.6,10.4h12.8M22.4,14.3h11.2M24.6,18.2h6.8M28,2L28,53.5" android:strokeColor="#2F8CFF" android:strokeAlpha="0.26" android:strokeWidth="7" android:strokeLineCap="round" />
+        <path android:pathData="M28,3L28,18" android:strokeColor="#0F4E9E" android:strokeWidth="3" android:strokeLineCap="round" />
+        <path android:pathData="M28,21L28,53.5" android:strokeColor="#2F8CFF" android:strokeWidth="4" android:strokeLineCap="round" />
+        <path android:pathData="M28,22L28,53.2" android:strokeColor="#FFFFFF" android:strokeWidth="1.5" android:strokeLineCap="round" />
+        <path android:pathData="M25.4,2.6h5.2M22.8,6.5h10.4M21.6,10.4h12.8M22.4,14.3h11.2M24.6,18.2h6.8" android:strokeColor="#2F8CFF" android:strokeWidth="2.7" android:strokeLineCap="round" />
+        <path android:pathData="M25.8,2.15h2.34M23.2,6.05h4.68M22,9.95h5.76M22.8,13.85h5.04M25,17.75h3.06" android:strokeColor="#FFFFFF" android:strokeWidth="1" android:strokeLineCap="round" />
+    </group>
+    <group android:pivotX="28" android:pivotY="28" android:rotation="-45">
+        <path android:pathData="M25.4,2.6h5.2M22.8,6.5h10.4M21.6,10.4h12.8M22.4,14.3h11.2M24.6,18.2h6.8M28,2L28,53.5" android:strokeColor="#F2A900" android:strokeAlpha="0.26" android:strokeWidth="7" android:strokeLineCap="round" />
+        <path android:pathData="M28,3L28,18" android:strokeColor="#8A5E00" android:strokeWidth="3" android:strokeLineCap="round" />
+        <path android:pathData="M28,21L28,53.5" android:strokeColor="#F2A900" android:strokeWidth="4" android:strokeLineCap="round" />
+        <path android:pathData="M28,22L28,53.2" android:strokeColor="#FFFFFF" android:strokeWidth="1.5" android:strokeLineCap="round" />
+        <path android:pathData="M25.4,2.6h5.2M22.8,6.5h10.4M21.6,10.4h12.8M22.4,14.3h11.2M24.6,18.2h6.8" android:strokeColor="#F2A900" android:strokeWidth="2.7" android:strokeLineCap="round" />
+        <path android:pathData="M25.8,2.15h2.34M23.2,6.05h4.68M22,9.95h5.76M22.8,13.85h5.04M25,17.75h3.06" android:strokeColor="#FFFFFF" android:strokeWidth="1" android:strokeLineCap="round" />
+    </group>
+</vector>

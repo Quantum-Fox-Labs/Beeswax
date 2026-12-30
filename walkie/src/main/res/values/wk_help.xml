@@ -1,0 +1,142 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    How everything works, behind Help in the settings; see HelpActivity. Each line says one thing, and what is said
+    of what somebody else can hear, see or keep has to be true, and no more than that. What stands in bold is a
+    name on a button, as it is there.
+-->
+<resources>
+    <string name="wk_help">Help</string>
+    <string name="wk_help_about">How everything works, with pictures</string>
+    <string name="wk_help_intro">Tap what you want to know more about.</string>
+
+    <string name="wk_help_start">Getting started</string>
+    <string-array name="wk_help_start_lines">
+        <item>Turn on the switch at the top of the <b>Beeswax</b> tab. The first time it can take a minute until it says <b>On, through Tor</b>.</item>
+        <item>If Android asks about notifications and running in the background, allow both. Otherwise your phone may not ring, and may lose the line.</item>
+        <item>To add somebody, go to <b>Contacts</b> and tap the person with a plus. Send them a link, or show them your QR code.</item>
+        <item>They need Beeswax too. They tap your link, or tap the person with a plus on their phone and paste the link or scan your code.</item>
+        <item>If the code looks blurry while you scan it, tap it to focus. If that is not enough, hold the phone further away and zoom in: spread two fingers on the picture, or tap <b>1×</b> in the corner.</item>
+        <item>To go to the next page, slide sideways with your thumb, or tap its name at the bottom. If you would rather not slide, turn it off in the settings, under <b>Look</b>.</item>
+        <item>An invite works once and for one day. Whoever uses it first gets in, so send it only to that person.</item>
+        <item>Both phones have to be online with Beeswax on, to join and to talk later.</item>
+    </string-array>
+
+    <string name="wk_help_sure">Is it really them?</string>
+    <string-array name="wk_help_sure_lines">
+        <item>When somebody has joined, the talk window shows twenty numbers.</item>
+        <item>Read them to each other face to face, or in an ordinary phone call where you know the voice. Do not do it through Beeswax: that is the line you are checking.</item>
+        <item>If both phones show the same, nobody is in between. Tap <b>They match</b>.</item>
+        <item>If they differ, somebody else may have used the invite. Both of you tap <b>They are different</b> and then <b>Burn</b>. Then send a new invite another way.</item>
+        <item>To see the numbers again, tap the three dots in the talk window, then <b>Check the numbers</b>.</item>
+    </string-array>
+
+    <string name="wk_help_talk">Talking</string>
+    <string-array name="wk_help_talk_lines">
+        <item>Tap <b>Talk</b> beside a name in Contacts. Hold the big button and speak, for up to a minute. Let go to listen.</item>
+        <item>Voices play out loud straight away, on their phone and on yours, even in a pocket with the screen dark.</item>
+        <item>If they have muted you, or their phone is on silent and put away, your voice waits in their Messages. You are not told.</item>
+        <item>What you both say is saved under <b>Voice notes</b> in the talk window until it is burned.</item>
+        <item>The dial sets how you sound to them. If the line is slow, turn it down.</item>
+    </string-array>
+
+    <string name="wk_help_ring">Ringing and muting</string>
+    <string-array name="wk_help_ring_lines">
+        <item>Tap <b>Ring</b> in the talk window, and their phone rings for up to 20 seconds. You both have to be connected, and you can ring somebody once a minute.</item>
+        <item>You cannot tell whether their phone made a sound. It may be on silent.</item>
+        <item>To mute one person, tap the three dots beside their name in Contacts, then <b>Mute</b>. They are not told.</item>
+        <item>To mute everybody, turn on <b>Muted</b> on the Beeswax tab. You then hear somebody only while you have their talk window or messages open.</item>
+        <item>What you miss waits in Messages. Muting people does not stop rings or the whistle for a new message: both are in Settings, under <b>Sound and video</b>. A group you have muted makes no sound.</item>
+    </string-array>
+
+    <string name="wk_help_camera">Photos and videos</string>
+    <string-array name="wk_help_camera_lines">
+        <item>In the talk window, tap <b>Photo</b> or <b>Video</b> above the big button. The round arrows change to the other camera.</item>
+        <item><b>Photo</b>: tap the big button. The photo is sent at once, without asking you.</item>
+        <item>A photo has no sound. To say something about it, tap <b>Voice</b> afterwards, then hold the button and talk.</item>
+        <item><b>Video</b>: hold the big button and talk while it films, for up to 20 seconds. Let go to send it.</item>
+        <item>If they have your talk window open, they can already see and hear a video while you film.</item>
+        <item>You both find them further down in the talk window. They are not in your phone\'s gallery.</item>
+    </string-array>
+
+    <string name="wk_help_write">Messages and files</string>
+    <string-array name="wk_help_write_lines">
+        <item>In <b>Messages</b>, tap a name, or tap the pencil to write to somebody else. If they are offline, it waits on your phone until you are both connected.</item>
+        <item>Tap somebody twice, quickly, in <b>Messages</b> to open the talk window instead, where you can talk, take a photo or film. It works for a group too.</item>
+        <item>Tap the plus, then <b>Picture</b>, to send one from your phone. The place and time the camera saved in it are left out.</item>
+        <item>Tap the plus, then <b>File</b>, for anything else, up to 10 MB, or 3 MB in a group. It goes exactly as it is, so a photo sent this way can tell where it was taken.</item>
+        <item>One tick: not there yet. Two ticks: it has arrived. In somebody else\'s group they mean that the host\'s phone has it. They never mean that it was read.</item>
+        <item>The red number is how many new things wait for you.</item>
+        <item>Press and hold a message to select it, and tap others to add them. Then copy them, save them in your vault or burn them.</item>
+    </string-array>
+
+    <string name="wk_help_groups">Groups</string>
+    <string-array name="wk_help_groups_lines">
+        <item>To make one, for up to 10 people with you, go to <b>Contacts</b>, tap <b>Groups</b>, then <b>New group</b>. All your groups are listed there.</item>
+        <item>Only the host can bring people in: tap the name of the group at the top. <b>Invite contacts</b> is for people you have in Beeswax. <b>Make a link for somebody</b> is for one other person, once, within 24 hours.</item>
+        <item>While somebody else in a group is there, it is on the <b>Beeswax</b> tab too, after your contacts. Hold <b>Talk</b> there to speak to all of them.</item>
+        <item>Hold the button and talk, as with one contact. If several talk at once, you hear them one after the other.</item>
+        <item>A group runs on the phone of whoever made it, the host. While that phone or its Beeswax is off, the group stands still and messages wait.</item>
+        <item>The host can hear, read and keep everything said there. Join only if you trust that person.</item>
+        <item>To go, tap the name of the group, then <b>Leave this group</b>. There the host can also remove people or end the group.</item>
+    </string-array>
+
+    <string name="wk_help_incognito">Joining a group incognito</string>
+    <string-array name="wk_help_incognito_lines">
+        <item>When you join a group, tap <b>Incognito</b> before you tap <b>Join</b>. Keep the made up name, or type another one.</item>
+        <item>The others see only that name, marked as incognito. They do not see your usual name or your picture.</item>
+        <item>Whoever invited you, and the host, can still work out that it is you.</item>
+        <item>Your voice is not disguised. Your voice, your face and what you send can give you away.</item>
+        <item>You cannot switch later. You would have to leave and be asked in again.</item>
+    </string-array>
+
+    <string name="wk_help_connect">Adding somebody from a group</string>
+    <string-array name="wk_help_connect_lines">
+        <item>Tap the name of the group, then theirs, then <b>Ask to connect</b>. If they allow it, you two become contacts, apart from the group.</item>
+        <item>You are not told of a no. A question without an answer goes after 7 days.</item>
+        <item>If you are incognito and you two connect, that person can tell that it is you, and sees your picture if you have one.</item>
+    </string-array>
+
+    <string name="wk_help_burn">Burning</string>
+    <string-array name="wk_help_burn_lines">
+        <item>Press and hold a message, then tap <b>Burn</b> at the top. Between you and a contact it goes from both phones, for good.</item>
+        <item>If their phone is off, they keep it until you are both connected again.</item>
+        <item>To remove a contact, press and hold their name in Contacts. Everything you two said and sent goes from your phone at once, and from theirs if you both connect within a week.</item>
+        <item>To have messages burn by themselves, go to Settings, <b>Your privacy</b>, <b>Messages that burn themselves</b>, and choose a time. In a group that clears only your own phone.</item>
+        <item>Burning cannot reach a copy in a vault, a file saved outside Beeswax, or a picture somebody took of the screen.</item>
+    </string-array>
+
+    <string name="wk_help_vault">The vault</string>
+    <string-array name="wk_help_vault_lines">
+        <item>It keeps things for you alone, on this phone. Nothing in it is sent to anybody.</item>
+        <item>To keep a message, photo, video, voice note or file, press and hold it, then tap <b>Vault</b> at the top. The copy stays when the message burns.</item>
+        <item>For something of your own, use the buttons at the bottom of the vault. A file you add is a copy: the original stays on your phone until you delete it there.</item>
+        <item>It asks for your fingerprint or the phone\'s PIN each time. If your phone has no screen lock, it opens without asking.</item>
+        <item>There is no backup. If you lose the phone or uninstall Beeswax, what is in the vault is gone.</item>
+    </string-array>
+
+    <string name="wk_help_lock">App lock and screenshots</string>
+    <string-array name="wk_help_lock_lines">
+        <item>With <b>App lock</b> on, Beeswax asks for your fingerprint or the phone\'s PIN. Whoever knows that PIN can open it too.</item>
+        <item>The lock hides the screen, not the sound. People can still ring you, and you may still hear them out loud.</item>
+        <item><b>Block screenshots</b> is on from the start. It works on your phone only: the other person can switch it off on theirs, or photograph the screen.</item>
+        <item>Both are in Settings, under <b>Your privacy</b>.</item>
+    </string-array>
+
+    <string name="wk_help_card">Notes about people, and your picture</string>
+    <string-array name="wk_help_card_lines">
+        <item>Tap the round picture or letter beside a name to open their card. There you can write notes and a phone number. Nobody else sees them.</item>
+        <item>A call to that number is an ordinary phone call, not through Beeswax.</item>
+        <item>Your notes go when the contact goes, also if the other person removes you. Copy what you want to keep to your vault.</item>
+        <item>To add a picture of yourself, tap <b>My picture</b> in Contacts. All your contacts see it.</item>
+        <item>If you made a group, you can give it a picture: tap its round picture or letter in Messages, then <b>Add a picture</b>. Everybody in the group sees it.</item>
+    </string-array>
+
+    <string name="wk_help_stuck">When it does not connect</string>
+    <string-array name="wk_help_stuck_lines">
+        <item>Both phones need internet, and both must say <b>Beeswax ON</b>. Open Beeswax on both.</item>
+        <item>Wait until it says <b>On, through Tor</b>. That can take a minute, or a few if the network blocks Tor.</item>
+        <item>Not sure what to choose under <b>Connection</b>? Take <b>Automatic</b>. It tries the ways for you and keeps the first that works.</item>
+        <item>If there is an orange note on the Beeswax tab, tap it and allow what it asks.</item>
+        <item>If nobody could join with your invite within 24 hours, make a new one.</item>
+    </string-array>
+</resources>
