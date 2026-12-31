@@ -6,6 +6,7 @@ import android.net.Uri
 import android.os.Bundle
 import androidx.annotation.DrawableRes
 import androidx.annotation.StringRes
+import androidx.core.view.isVisible
 import androidx.lifecycle.lifecycleScope
 import dev.quantumfox.walkie.Choices
 import dev.quantumfox.walkie.Choices.BurnAfter
@@ -63,6 +64,8 @@ class SettingsActivity : WalkieScreen() {
             else -> R.string.wk_say_lock_on
         })
         views.wkSayPictures.setText(if (Guard.picturesBlocked(this)) R.string.wk_say_pictures_on else R.string.wk_say_pictures_off)
+        views.wkSaySound.isVisible = Guard.soundCanBeBlocked
+        views.wkSaySound.setText(if (Guard.soundBlocked(this)) R.string.wk_say_sound_on else R.string.wk_say_sound_off)
         views.wkSayBurn.setText(when (Choices.burnAfter(this)) {
             BurnAfter.NEVER -> R.string.wk_say_burn_never
             BurnAfter.HOUR -> R.string.wk_say_burn_hour

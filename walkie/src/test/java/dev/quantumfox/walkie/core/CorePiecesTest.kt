@@ -308,6 +308,8 @@ class CorePiecesTest {
         assertThat(fileName("..")).isEqualTo("file")
         assertThat(fileName("a\u0000b\n.txt")).isEqualTo("ab.txt")
         assertThat(fileName("n".repeat(500) + ".pdf")).isEqualTo("n".repeat(80) + ".pdf")
+        // Half an emoji is no letter, and could not be read back as it was written.
+        for (name in listOf("v1. Vacation12\uD83C\uDFD6", "n".repeat(79) + "\uD83C\uDFD6.pdf")) fileName(name).let { assertThat(String(it.toByteArray())).isEqualTo(it) }
     }
 
     @Test fun `a conversation holds everything but the voices that were heard as they were spoken`() {

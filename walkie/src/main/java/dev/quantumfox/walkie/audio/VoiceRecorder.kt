@@ -4,6 +4,7 @@ import android.annotation.SuppressLint
 import android.media.AudioFormat
 import android.media.AudioRecord
 import android.media.MediaRecorder
+import android.os.Build
 import android.os.Process
 import android.util.Log
 import dev.quantumfox.walkie.core.Quality
@@ -11,6 +12,17 @@ import kotlin.concurrent.thread
 
 /** Why the microphone closed, or the camera. NOT_SAVED: what was recorded could not be kept. NO_PHOTO: none was taken. */
 enum class MicEnd { LET_GO, MINUTE_UP, MIC_FAILED, VIDEO_FULL, CAMERA_FAILED, NOT_SAVED, NO_PHOTO }
+
+/**
+ * In mono and 16 bits. From Android 11 on nobody else records at the same time, not even an assistant or a helper app that may otherwise:
+ * they get silence. Android does that by itself only for the source that calls use.
+ */
+@SuppressLint("MissingPermission")
+internal fun microphone(source: Int, rate: Int, bytes: Int): AudioRecord =
+    if (Build.VERSION.SDK_INT < 30) AudioRecord(source, rate, AudioFormat.CHANNEL_IN_MONO, AudioFormat.ENCODING_PCM_16BIT, bytes)
+    else AudioRecord.Builder().setAudioSource(source).setBufferSizeInBytes(bytes).setPrivacySensitive(true)
+        .setAudioFormat(AudioFormat.Builder().setSampleRate(rate).setChannelMask(AudioFormat.CHANNEL_IN_MONO).setEncoding(AudioFormat.ENCODING_PCM_16BIT).build())
+        .build()
 
 /** The microphone, from the button going down to the button coming up. */
 internal class VoiceRecorder(
@@ -38,8 +50,7 @@ internal class VoiceRecorder(
                 val source = if (quality == Quality.HD) MediaRecorder.AudioSource.MIC
                     else MediaRecorder.AudioSource.VOICE_COMMUNICATION
                 // Three seconds, so that nothing is lost while a large file is being written down.
-                record = AudioRecord(source, quality.rate, CHANNEL, ENCODING, maxOf(least, quality.samples * 2 * 50),
-                )
+                record = microphone(source, quality.rate, maxOf(least, quality.samples * 2 * 50))
                 check(record.state == AudioRecord.STATE_INITIALIZED) { "The microphone is not available" }
                 record.startRecording()
                 val encoder = VoiceEncoder(quality)

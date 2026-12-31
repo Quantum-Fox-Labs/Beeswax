@@ -45,6 +45,8 @@ internal class Pace(private val all: () -> Collection<Pace> = { emptyList() }, p
     fun answered(wire: String, count: Int): Int? {
         val lots = asked[wire] ?: return count
         val at = lots.indexOfFirst { it.until == count && count >= 0 }
+        // Then its first lot went with the offer, and is still to be answered.
+        val offer = count == 0 && at < 0 && lots.first().until == OFFER
         if (at >= 0) measure(lots[at])
         // So small that nothing of what has gone out since can have held it up. The first lot that goes alone says it better.
         else if (lots.first().run { until == OFFER && alone }) best = elapsedMs() - lots.first().at
@@ -53,7 +55,7 @@ internal class Pace(private val all: () -> Collection<Pace> = { emptyList() }, p
         return when {
             offering(wire) -> null
             lots.isEmpty() -> count
-            at >= 0 -> lots.last().until
+            at >= 0 || offer -> lots.last().until
             else -> null
         }
     }

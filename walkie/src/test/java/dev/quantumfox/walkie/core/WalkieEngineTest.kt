@@ -272,6 +272,58 @@ class WalkieEngineTest : PhonesTest() {
         }
     }
 
+    @Test fun `a burn is seen through when the screen that asked for it is gone`() = test {
+        for (late in listOf(false, true)) {
+            val (a, b) = pair()
+            a.engine.talk(a.only.contact.id)!!.apply { words(20).forEach { packet(it.toByteArray()) }; end() }
+            until { b.engine.notes.notes.value.any { it.whole } }
+            val screen = CoroutineScope(Dispatchers.Default)
+            // Before it has begun, or in the middle of the deleting.
+            val busy = java.util.concurrent.CountDownLatch(1)
+            val id = a.only.contact.id
+            if (late) a.notes.deleted = { screen.cancel() }
+            else CoroutineScope(Dispatchers.Default).launch { a.engine.onThread { busy.await() } }.also { delay(100) }
+            screen.launch(start = kotlinx.coroutines.CoroutineStart.UNDISPATCHED) { a.engine.burn(id) }
+            if (!late) { screen.cancel(); busy.countDown() }
+            until { a.store.saved.isEmpty() && b.store.saved.isEmpty() }
+            assertThat(a.notes.about).isEmpty(); assertThat(b.notes.about).isEmpty()
+            a.engine.stop(); b.engine.stop()
+        }
+    }
+
+    @Test fun `what is begun just as the other phone burns does not stay behind`() = test {
+        val (a, b) = pair()
+        val id = b.only.contact.id
+        a.engine.talk(a.only.contact.id)!!.apply { words(20).forEach { packet(it.toByteArray()) }; end() }
+        until { b.engine.notes.notes.value.any { it.whole } }
+        val pressed = java.util.concurrent.CopyOnWriteArrayList<Thread>()
+        val said = java.util.concurrent.CopyOnWriteArrayList<WalkieEngine.Talk>()
+        // It has to wait until the others are deleted, and is then the only one.
+        b.notes.deleted = { if (pressed.isEmpty()) pressed += kotlin.concurrent.thread { b.engine.talk(id)?.let(said::add) }.also { Thread.sleep(100) } }
+        b.store.saving = { pressed.forEach { it.join(5_000) } }
+        a.engine.burn(a.only.contact.id)
+        until { b.store.saved.isEmpty() && pressed.isNotEmpty() }
+        said.forEach { talk -> words(20).forEach { talk.packet(it.toByteArray()) }; talk.end() }
+        delay(200)
+        assertThat(b.notes.about).isEmpty()
+        assertThat(b.engine.notes.notes.value).isEmpty()
+    }
+
+    @Test fun `one that asks to be called again and again is called again once in a while`() = test {
+        // Slow to call a line dead, or a computer that is busy for a moment would be a reason to call too.
+        fun patient() = Phone(pingEveryMs = 2_000, deadAfterMs = 60_000)
+        val (a, b) = pair(new = ::patient)
+        suspend fun asks(ms: Long) { val until = System.nanoTime() + ms * 1_000_000; while (System.nanoTime() < until) { a.net.moves.value++; delay(50) } }
+        asks(2_000)
+        // At once the first time, as when somebody moves.
+        assertThat(b.net.sockets).hasSize(2)
+        assertThat(b.only.status).isEqualTo(LinkStatus.CONNECTED)
+        // Somebody who moves twice in one evening is called at once both times.
+        val (c, d) = pair(new = ::patient)
+        for (n in 2..3) { c.net.moves.value++; until { d.net.sockets.size == n }; d.ahead += 21_000 }
+        d.connected()
+    }
+
     @Test fun `a phone that was off learns of the burn when it is back`() = test {
         val (a, b) = pair()
         a.engine.stop()
@@ -945,7 +997,7 @@ class WalkieEngineTest : PhonesTest() {
         val dials = b.net.dials
         b.engine.talk(b.only.contact.id)!!.apply { words(20).forEach { packet(it.toByteArray()) }; end() }
         until { "end" in a.ear.heard }
-        a.engine.setQuality(a.only.contact.id, Quality.HD)
+        for (quality in listOf(Quality.HIGH, Quality.HD)) a.engine.setQuality(a.only.contact.id, quality)
         assertThat(a.store.lost.get()).isAtLeast(2)
         assertThat(b.net.dials).isEqualTo(dials)
         assertThat(a.only.status).isEqualTo(LinkStatus.CONNECTED)

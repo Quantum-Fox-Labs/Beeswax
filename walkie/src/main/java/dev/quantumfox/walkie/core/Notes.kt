@@ -153,9 +153,11 @@ fun List<Note>.conversation(speaking: (String) -> Boolean): List<Note> = filter 
 fun fileName(said: String): String {
     val bare = said.substringAfterLast('/').substringAfterLast('\\')
         .filter { !it.isISOControl() && it.category != CharCategory.FORMAT && it !in ":*?\"<>|\u2028\u2029" }.trim().trimStart('.')
-    val end = bare.substringAfterLast('.', "").take(12)
+    // Not through the middle of an emoji.
+    fun String.upTo(most: Int) = take(most).let { if (it.lastOrNull()?.isHighSurrogate() == true) it.dropLast(1) else it }
+    val end = bare.substringAfterLast('.', "").upTo(12)
     val start = if (end.isEmpty()) bare else bare.substringBeforeLast('.')
-    val short = start.take(NAME_MOST).let { if (it.lastOrNull()?.isHighSurrogate() == true) it.dropLast(1) else it }
+    val short = start.upTo(NAME_MOST)
     return (if (end.isEmpty()) short else "$short.$end").ifBlank { "file" }
 }
 private const val NAME_MOST = 80

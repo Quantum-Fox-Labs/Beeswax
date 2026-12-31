@@ -49,6 +49,14 @@ class GroupTalkTest : GroupPhonesTest() {
         assertThat(watch.nextAt).isNull()
     }
 
+    @Test fun `a host that says a thousand times that somebody comes and goes does not fill the phone`() {
+        repeat(1_000) { look(2, 3); look(2) }
+        val line = TalkWatch::class.java.getDeclaredField("line").run { isAccessible = true; get(watch) as Collection<*> }
+        assertThat(line.size).isAtMost(64)
+        assertThat(look(2).names()).contains("Ann")
+        assertThat(look(2, 3).names()).containsAtLeast("Ann", "Bob").inOrder()
+    }
+
     @Test fun `nothing is left standing when nothing comes`() {
         look(2)
         look()

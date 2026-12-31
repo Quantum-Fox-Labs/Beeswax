@@ -354,6 +354,7 @@ internal class VideoCamera(context: Context, private val live: () -> Boolean, pr
     private fun prepareFile(camera: CameraDevice, show: Surface, size: Size) {
         val made = (if (Build.VERSION.SDK_INT >= 31) MediaRecorder(app) else MediaRecorder()).also { recorder = it }
         made.setAudioSource(MediaRecorder.AudioSource.MIC)
+        if (Build.VERSION.SDK_INT >= 30) made.setPrivacySensitive(true) // See microphone().
         made.setVideoSource(MediaRecorder.VideoSource.SURFACE)
         made.setOutputFormat(MediaRecorder.OutputFormat.MPEG_4)
         made.setVideoEncoder(MediaRecorder.VideoEncoder.H264)

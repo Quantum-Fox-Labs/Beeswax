@@ -29,15 +29,19 @@ class ReceptionTest : PhonesTest() {
     private fun invited(n: Int, hybrid: Boolean = true) =
         Contact(id(n), "Guest $n", Role.HOST, address, address, secret(n), inviteExpiresAt = expires, hybrid = hybrid)
 
+    /** Otherwise a line that is quiet for a twentieth of a second is taken for silent and another is tried, which a busy computer is enough for. */
+    private fun ping(patient: Boolean) = if (patient) 2_000L else 50L
+    private fun dead(patient: Boolean) = if (patient) 20_000L else 600L
+
     /** A phone with invites for [guests] people, all to one address. Nothing in the app makes these yet. */
-    private suspend fun host(guests: Int = 3, doors: Int = 6, io: CoroutineDispatcher = Dispatchers.IO, hybrid: (Int) -> Boolean = { true }): Phone {
-        return Phone(MemoryStore(List(guests) { invited(it, hybrid(it)) }), doors = doors, io = io).also { host ->
+    private suspend fun host(guests: Int = 3, doors: Int = 6, io: CoroutineDispatcher = Dispatchers.IO, patient: Boolean = false, hybrid: (Int) -> Boolean = { true }): Phone {
+        return Phone(MemoryStore(List(guests) { invited(it, hybrid(it)) }), doors = doors, io = io, pingEveryMs = ping(patient), deadAfterMs = dead(patient)).also { host ->
             host.engine.start()
             until { host.engine.contacts.value.all { it.status == LinkStatus.INVITE_OPEN } }
         }
     }
 
-    private suspend fun guest(n: Int) = Phone().also {
+    private suspend fun guest(n: Int, patient: Boolean = false) = Phone(pingEveryMs = ping(patient), deadAfterMs = dead(patient)).also {
         it.engine.start()
         assertThat(it.engine.join(Invite(address, secret(n), expires), "Host").problem).isNull()
     }
@@ -47,8 +51,8 @@ class ReceptionTest : PhonesTest() {
             guests.all { it.only.status == LinkStatus.CONNECTED && it.store.saved.single().oldKey == null }
     }
 
-    private suspend fun three(): Pair<Phone, List<Phone>> {
-        val host = host(); val guests = List(3) { guest(it) }
+    private suspend fun three(patient: Boolean = false): Pair<Phone, List<Phone>> {
+        val host = host(patient = patient); val guests = List(3) { guest(it, patient) }
         allConnected(host, guests)
         return host to guests
     }
@@ -92,7 +96,7 @@ class ReceptionTest : PhonesTest() {
         socket().use { s -> runCatching { s.call(key, hybrid) }.exceptionOrNull() is RefusedException }
 
     @Test fun `three people are connected over one address at once, each with a key of their own`() = test {
-        val (host, guests) = three()
+        val (host, guests) = three(patient = true)
         assertThat(directory.keys).containsExactly(address)
         guests.forEachIndexed { n, guest ->
             assertThat(guest.only.contact.key).isEqualTo(host.about(n).contact.key)
@@ -104,7 +108,7 @@ class ReceptionTest : PhonesTest() {
     }
 
     @Test fun `people go one by one without disturbing the rest, and the address goes with the last`() = test {
-        val (host, guests) = three()
+        val (host, guests) = three(patient = true)
         val keys = host.store.saved.map { it.key }
         // The host ends it with one,
         host.engine.burn(id(0))

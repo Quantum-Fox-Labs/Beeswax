@@ -683,6 +683,224 @@ class PaceTest : GroupPhonesTest() {
         assertThat(lots.get()).isIn(300..340)
     }
 
+    // ---- a photo in a group: its first lot goes with the offer ----
+
+    private fun Peer.now() = answers(::any).map { it.type }.filter { it == FrameType.GROUP_OFFER || it == FrameType.NOTE_PART }
+    /** The next one offered, with what comes behind it up to the first that asks for an answer; what is sent goes out in its own time. */
+    private fun Peer.together(): List<Frame> {
+        val all = ArrayList<Frame>()
+        do { any().let { if (it.type == FrameType.GROUP_OFFER || it.type == FrameType.NOTE_PART) all += it } } while (all.lastOrNull().let { it?.type != FrameType.NOTE_PART || it.body[12] != 1.toByte() })
+        assertThat(all.map { it.type }).isEqualTo(listOf(FrameType.GROUP_OFFER) + List(all.size - 1) { FrameType.NOTE_PART })
+        return all
+    }
+    /** That there is no more than the offer, also after a while. */
+    private suspend fun Peer.alone() { offered(); delay(150); assertThat(now()).isEmpty() }
+
+    @Test fun `the first lot of a new photo comes right behind its offer, and nothing of it twice`() = test {
+        val hub = host()
+        val peer = caller(hub.way())
+        hub.send(90_000)
+        val all = peer.together()
+        assertThat(all).hasSize(17)
+        val taker = Taker(peer, bytes(GroupFrames.Offer.of(all.first { it.type == FrameType.GROUP_OFFER }.body)!!.id))
+        all.forEach(taker::takes)
+        assertThat(taker.held).isEqualTo(16)
+        // No more until that lot is answered, whatever they say to the offer.
+        assertThat(taker.says(0).map { it.type }).doesNotContain(FrameType.NOTE_PART)
+        assertThat(taker.says()).isNotEmpty()
+        taker.rest()
+        assertThat(taker.held).isEqualTo(48)
+        assertThat(taker.twice).isEqualTo(0)
+        until { hub.owed().isEmpty() }
+    }
+
+    @Test fun `on a line that is known to be wide the rest goes as soon as the offer is answered`() = test {
+        val hub = host()
+        val peer = caller(hub.way())
+        for (n in 0..1) {
+            hub.send(300_000 + n)
+            val all = peer.together()
+            val taker = Taker(peer, bytes(GroupFrames.Offer.of(all.first().body)!!.id)); all.forEach(taker::takes)
+            assertThat(taker.held).isEqualTo(16)
+            assertThat(taker.says(0).count { it.type == FrameType.NOTE_PART }).isEqualTo(if (n == 0) 0 else taker.held - 16)
+            if (n == 1) assertThat(taker.held).isGreaterThan(16)
+            taker.rest()
+            assertThat(taker.held).isEqualTo(159)
+            assertThat(taker.twice).isEqualTo(0)
+            until { hub.owed().isEmpty() }
+        }
+    }
+
+    @Test fun `with several there everybody is offered it before the first lot goes to anybody`() = test {
+        val hub = host()
+        val order = CopyOnWriteArrayList<FrameType>()
+        val peers = List(4) { caller(hub.way()) }
+        hub.send(300_000)
+        val takers = peers.map { peer -> val all = peer.together(); order += all.first().type; Taker(peer, bytes(GroupFrames.Offer.of(all.first().body)!!.id)).also { all.forEach(it::takes) } }
+        // Each answers quickly but for the last, whose line has to be known by its own time and not by theirs.
+        for (one in takers.dropLast(1)) one.says(0)
+        delay(1_200)
+        takers.last().says(0)
+        for (one in takers.dropLast(1)) one.rest()
+        repeat(6) { delay(400); takers.last().says() }
+        assertThat(takers.last().due.size).isAtLeast(2)
+        takers.last().rest()
+        for (one in takers) { assertThat(one.held).isEqualTo(159); assertThat(one.twice).isEqualTo(0) }
+        until { hub.owed().isEmpty() }
+    }
+
+    @Test fun `a small one is all there with its offer`() = test {
+        val hub = host()
+        val peer = caller(hub.way())
+        hub.send(5_000)
+        val all = peer.together()
+        val taker = Taker(peer, bytes(GroupFrames.Offer.of(all.first { it.type == FrameType.GROUP_OFFER }.body)!!.id))
+        all.forEach(taker::takes)
+        assertThat(taker.held).isEqualTo(3)
+        assertThat(taker.says(0).map { it.type }).doesNotContain(FrameType.NOTE_PART)
+        taker.rest()
+        assertThat(taker.came).isEqualTo(3)
+        until { hub.owed().isEmpty() }
+    }
+
+    @Test fun `files, texts and a photo that is not new wait for the answer`() = test {
+        val hub = host()
+        val peer = caller(hub.way())
+        hub.send(80_000, Kind.FILE); peer.alone()
+        hub.type("words"); peer.alone()
+        // It waited for the host, who may have some of it from an earlier line.
+        val ann = Somebody("Ann").on()
+        val (host, group) = ann.hostedByHand()
+        host.say(trap())
+        until { ann.engine.begun(group) }
+        for (ago in listOf(40_000L, 0L)) {
+            assertThat(ann.engine.sendFile(group, Kind.PHOTO, Random.nextBytes(90_000), 0, ann.phone.clock - ago)).isTrue()
+            val id = host.first(FrameType.PHOTO_OFFER).body.copyOf(8)
+            delay(150)
+            assertThat(host.now()).hasSize(if (ago == 0L) 16 else 0)
+            repeat(2) { host.has(id, 48) }
+        }
+    }
+
+    @Test fun `they have no room, and it is offered again without it`() = test {
+        val hub = host(askAgainMs = 300)
+        val peer = caller(hub.way())
+        hub.send(90_000)
+        val first = peer.together()
+        val id = bytes(GroupFrames.Offer.of(first.first { it.type == FrameType.GROUP_OFFER }.body)!!.id)
+        // Once for the offer and once for the lot, as every version does.
+        repeat(2) { peer.has(id, WalkieEngine.NOT_NOW) }
+        assertThat(peer.now()).isEmpty()
+        delay(500)
+        assertThat(peer.now()).containsExactly(FrameType.GROUP_OFFER)
+        val taker = Taker(peer, id).also { it.says(0) }.rest()
+        assertThat(taker.held).isEqualTo(48)
+        assertThat(taker.twice).isEqualTo(0)
+        until { hub.owed().isEmpty() }
+    }
+
+    @Test fun `they have it already or do not want it, and the next one goes`() = test {
+        val hub = host()
+        val peer = caller(hub.way())
+        for (says in listOf(NoteBook.GONE, 48)) {
+            hub.send(90_000 + says)
+            val all = peer.together()
+            assertThat(all).hasSize(17)
+            val id = bytes(GroupFrames.Offer.of(all.first { it.type == FrameType.GROUP_OFFER }.body)!!.id)
+            repeat(2) { peer.has(id, says) }
+            assertThat(peer.now()).isEmpty()
+            until { hub.owed().isEmpty() }
+        }
+    }
+
+    @Test fun `burned before they have said anything`() = test {
+        val hub = host()
+        val peer = caller(hub.way())
+        hub.send(90_000)
+        val all = peer.together()
+        val offer = GroupFrames.Offer.of(all.first { it.type == FrameType.GROUP_OFFER }.body)!!
+        hub.engine.burnNote(hub.engine.notes.notes.value.single().id)
+        val taker = Taker(peer, bytes(offer.id)); all.forEach(taker::takes)
+        assertThat(taker.says(0).map { it.type }).doesNotContain(FrameType.NOTE_PART)
+        while (taker.due.isNotEmpty()) assertThat(taker.says().map { it.type }).doesNotContain(FrameType.NOTE_PART)
+        hub.send(80_000)
+        assertThat(peer.together()).hasSize(17)
+    }
+
+    @Test fun `while something more urgent is on its way it waits for the answer`() = test {
+        val busy = AtomicBoolean(true)
+        val hub = Somebody("Sam", real = true, yieldTo = busy::get).on().also { it.group = it.hall.start("Hiking", "Sam")!!.id }
+        val peer = caller(hub.way())
+        hub.send(90_000)
+        peer.alone()
+    }
+
+    @Test fun `whoever made it is only told of its place, and the others get it at once`() = test {
+        val hub = host()
+        val peer = caller(hub.way()); val other = caller(hub.way())
+        val pieces = List(48) { Random.nextBytes(NoteBook.PIECE) }
+        peer.say(FrameType.PHOTO_OFFER, id(7) + ByteBuffer.allocate(12).putInt(48).putLong(0).array())
+        for (n in pieces.indices) peer.part(7, n, listOf(pieces[n]))
+        until { hub.reads().size == 1 }
+        peer.alone()
+        assertThat(other.together()).hasSize(17)
+    }
+
+    @Test fun `the line goes after the first lot, and on the next one it goes on from there`() = runBlocking {
+        withTimeout(60_000) {
+            val hub = host()
+            val one = Somebody("Ann").on()
+            val way = hub.way()
+            until { directory[way.address] != null }
+            val line = SlowLine(directory[way.address]!!, oneWay = 100, width = 60)
+            directory[way.address] = line.localPort
+            one.group = one.hall.joinWith(way, "Ann", false)!!
+            until { one.there && one.disk.saved.links.single().oldKey == null }
+            for (n in 0 until 6) {
+                val before = line.carried.get()
+                hub.send(150_000 + n)
+                val cutAt = 100L + 90 * n
+                delay(cutAt)
+                line.cut()
+                until { one.reads().size == n + 1 && hub.owed().isEmpty() }
+                assertThat(one.reads()).isEqualTo(hub.reads())
+                // Lost is what was on its way, by now up to three lots, but not what was there before the line went: 60 bytes in a millisecond, 100 ms later at the
+                // earliest. The rest is for a new line, and for a busy computer.
+                assertThat(line.carried.get() - before).isLessThan(153_000 + 3 * Pace.LOT + 6_000 - 60 * (cutAt - 250).coerceAtLeast(0))
+            }
+        }
+    }
+
+    /** As over Tor: some 0.7 s there and back, and 65 kB in a second. */
+    @Test fun `a member's photo is with the others one time there and back sooner on each line`() = runBlocking {
+        withTimeout(60_000) {
+            val hub = host(real = true)
+            val all = listOf("Ann", "Bob").map { Somebody(it, real = true) }
+            var straight = 0
+            for (one in all) {
+                one.on()
+                val way = hub.way()
+                until { directory[way.address] != null }
+                if (straight == 0) straight = directory[way.address]!!
+                directory[way.address] = SlowLine(straight, oneWay = 350, width = 65).localPort
+                one.group = one.hall.joinWith(way, one.name, false)!!
+                until { one.there && one.disk.saved.links.single().oldKey == null }
+            }
+            val from = System.nanoTime()
+            all[0].send(90_000)
+            until { hub.reads().size == 1 }
+            val there = ms(from)
+            until { all[1].reads().size == 1 && hub.owed().isEmpty() && all[0].engine.notes.notes.value.single().delivered }
+            println("A photo of 90 kB: $there ms to the host, ${ms(from)} ms to the other")
+            until { hub.phone.logged.any { it.startsWith("Photo: ") } && all[0].phone.logged.any { it.startsWith("Photo: ") } }
+            // Nothing of whose it was, nor what it is called.
+            val said = (hub.phone.logged + all[0].phone.logged).filter { it.startsWith("Photo: ") }
+            println(said)
+            for (line in said) assertThat(line).matches("Photo: 90 kB there in \\d+ ms, \\d+ kB/s. There and back (\\d+|\\?) ms, other lines (\\d+|\\?)")
+            assertThat(said).hasSize(2)
+        }
+    }
+
     private fun Phone.note() = engine.notes.notes.value.single()
 
     private companion object { const val FULL = 16 * (NoteBook.PIECE + 2 + 13) }

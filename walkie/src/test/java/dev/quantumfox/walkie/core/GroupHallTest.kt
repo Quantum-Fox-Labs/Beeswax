@@ -32,7 +32,7 @@ class GroupHallTest : GroupPhonesTest() {
         }
         assertThat(all.drop(1).map { it.phone.net.dials }.toSet()).containsExactly(1)
         // Nothing went wrong, and nothing said about it would tell anything.
-        for (one in all) assertThat(one.phone.logged.map { it.takeWhile { c -> !c.isDigit() } }.toSet() - setOf("Line up, post-quantum", "Live video offered: ", "FILE of ", "PHOTO of ", "TEXT of ", "VIDEO of ")).isEmpty()
+        for (one in all) assertThat(one.phone.logged.map { it.takeWhile { c -> !c.isDigit() } }.toSet() - setOf("Line up, post-quantum", "Live video offered: ", "Live video: ", "Photo: ", "FILE of ", "PHOTO of ", "TEXT of ", "VIDEO of ")).isEmpty()
     }
 
     @Test fun `of two who speak at once, whoever began first goes first, and with the queue off whoever is done first`() = test {

@@ -72,6 +72,34 @@ class PlayoutTest {
         assertThat(out.next(14_000, othersWait = true)).isInstanceOf(Playout.Next.Finished::class.java)
     }
 
+    @Test fun `one that never ends does not keep the others waiting for ever`() {
+        val out = Playout()
+        out.start("a", 0, "note-a")
+        out.start("b", 1_000, "note-b"); repeat(20) { out.packet("b", p, 1_000) }; out.end("b")
+        var now = 0L
+        var over: Playout.Next.Finished? = null
+        // Something every fourteen seconds, for an hour.
+        while (over == null && now < 3_600_000) {
+            now += 14_000
+            out.packet("a", p, now)
+            repeat(3) { (out.next(now) as? Playout.Next.Finished)?.let { over = it } }
+        }
+        assertThat(over!!.note).isEqualTo("note-a"); assertThat(over!!.cutOff).isTrue()
+        assertThat(now).isIn(com.google.common.collect.Range.closed(180_000L, 200_000L))
+        assertThat(out.expects("a")).isFalse()
+        assertThat((out.next(now) as Playout.Next.Play).contactId).isEqualTo("b")
+    }
+
+    @Test fun `a minute that a slow line needs nearly three for is heard to its end`() {
+        val out = Playout()
+        out.start("a", 0, "note-a")
+        var played = 0
+        for (n in 1..1_000) { out.packet("a", p, n * 170L); if (out.next(n * 170L) is Playout.Next.Play) played++ }
+        out.end("a")
+        while (true) { val next = out.next(170_000); if (next is Playout.Next.Play) played++ else { assertThat((next as Playout.Next.Finished).cutOff).isFalse(); break } }
+        assertThat(played).isEqualTo(1_000)
+    }
+
     @Test fun `it is empty only with nobody to be played or expected`() {
         val out = Playout(startWith = 1)
         assertThat(out.empty).isTrue()

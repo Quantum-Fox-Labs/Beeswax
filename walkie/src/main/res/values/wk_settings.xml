@@ -11,6 +11,9 @@
     <string name="wk_no_pictures">Block screenshots</string>
     <string name="wk_no_pictures_short">They come out black</string>
     <string name="wk_no_pictures_about">Screenshots and screen recordings of Beeswax come out black, and so does its picture among the recent apps.</string>
+    <string name="wk_no_sound">Block sound recording</string>
+    <string name="wk_no_sound_short">Other apps get silence</string>
+    <string name="wk_no_sound_about">Other apps, and the phone\'s own screen recorder, get silence instead of what Beeswax plays: people talking, voice notes and videos, also those in the vault. Turn it off when another app should hear it, such as live captions.\n\nIt can\'t stop a microphone from hearing the loudspeaker, and it works on your phone only, not on the other person\'s. A file you open in another app is played by that app, so it isn\'t covered.</string>
 
     <string name="wk_settings_private">Your privacy</string>
     <string name="wk_settings_change">Change</string>
@@ -22,6 +25,8 @@
     <string name="wk_say_lock_none">App lock can\'t lock: your phone has no screen lock</string>
     <string name="wk_say_pictures_on">Screenshots are blocked</string>
     <string name="wk_say_pictures_off">Screenshots are allowed</string>
+    <string name="wk_say_sound_on">Sound recording is blocked</string>
+    <string name="wk_say_sound_off">Sound recording is allowed</string>
     <string name="wk_say_burn_never">No burn time is set</string>
     <string name="wk_say_burn_hour">Messages burn after 1 hour</string>
     <string name="wk_say_burn_day">Messages burn after 1 day</string>

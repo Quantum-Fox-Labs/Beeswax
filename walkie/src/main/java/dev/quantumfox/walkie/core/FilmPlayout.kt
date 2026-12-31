@@ -13,6 +13,8 @@ class FilmPlayout(
     private val giveUpMs: Long = 10_000,
     /** The same while somebody's speech is waiting for this to be over. */
     private val hurriedMs: Long = 3_000,
+    /** Enough to begin with if it has come about as fast as it plays, so that the rest can be counted on. */
+    private val soonMs: Long = startWithMs,
 ) {
     enum class Next {
         /** Something is coming, but not yet. */
@@ -30,6 +32,11 @@ class FilmPlayout(
     /** Since when it has stood still with somebody's speech waiting. A slow line brings a little all the time. */
     private var heldSince: Long? = null
     private var needs = startWithMs
+    private var beganAt = 0L
+    /** From where it is measured how fast it comes, and how much there was by then: what had gathered before anybody looked says nothing. */
+    private var firstAt = 0L
+    private var first = 0L
+    private var begun = false
     private var flowing = false
     private var ended = false
     private var whole = false
@@ -40,7 +47,9 @@ class FilmPlayout(
      */
     @Synchronized fun arrived(hereMs: Long, now: Long) {
         if (lastAt == null || hereMs > here) lastAt = now
+        if (here == 0L) beganAt = now
         here = maxOf(here, hereMs)
+        if (now - beganAt <= GATHERED_MS) { firstAt = now; first = here }
     }
 
     /** Nothing more is coming. What is in hand is still played. */
@@ -49,11 +58,17 @@ class FilmPlayout(
         this.whole = whole
     }
 
+    /** [soonMs] is only for one that comes about as fast as it plays, seen for long enough. */
+    private fun quick(now: Long) = soonMs == startWithMs || now - firstAt >= GATHERED_MS && (here - first) * 10 >= (now - firstAt) * 9
+
+    private companion object { const val GATHERED_MS = 500L }
+
     @Synchronized fun next(playedMs: Long, now: Long, othersWait: Boolean): Next {
         val since = lastAt ?: now.also { lastAt = it }
         val inHand = here - playedMs
-        if (!flowing) flowing = ended || inHand >= needs
+        if (!flowing) flowing = ended || inHand >= needs || !begun && inHand >= soonMs && quick(now)
         if (flowing) {
+            begun = true
             if (inHand > 0) { heldSince = null; return Next.PLAY }
             if (ended) return if (whole) Next.OVER else Next.GIVE_UP
             flowing = false

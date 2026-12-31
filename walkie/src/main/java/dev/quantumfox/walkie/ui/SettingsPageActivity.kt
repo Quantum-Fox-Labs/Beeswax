@@ -85,6 +85,11 @@ class SettingsPageActivity : WalkieScreen() {
             Guard.protect(this)
             show()
         }
+        if (Guard.soundCanBeBlocked) {
+            addSwitch(R.drawable.wk_ic_speaker_off, R.string.wk_no_sound, R.string.wk_no_sound_short, { getString(R.string.wk_no_sound_about) }, { Guard.soundBlocked(this) }) {
+                Guard.blockSound(this, !Guard.soundBlocked(this)); show()
+            }
+        }
         addChoice(R.drawable.wk_ic_burn, R.string.wk_burn_after, { withGroups(R.string.wk_burn_after_about, "\n\n", R.string.wk_group_burn_after_about) }, { getString(wordsFor(Choices.burnAfter(this))) }) {
             choose(R.string.wk_burn_after, BurnAfter.entries, Choices.burnAfter(this), { getString(wordsFor(it)) }, ::burnAfter)
         }

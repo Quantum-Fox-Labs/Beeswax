@@ -76,10 +76,12 @@ import dev.quantumfox.walkie.core.label
 import dev.quantumfox.walkie.core.left
 import dev.quantumfox.walkie.core.watchLive
 import dev.quantumfox.walkie.core.written
+import dev.quantumfox.walkie.ui.Guard
 import dev.quantumfox.walkie.ui.Wave
 import kotlinx.coroutines.CoroutineExceptionHandler
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.async
@@ -111,6 +113,7 @@ import java.io.File
 import java.io.Closeable
 import java.io.FileNotFoundException
 import java.net.Socket
+import java.util.concurrent.ConcurrentHashMap
 import org.json.JSONObject
 
 /**
@@ -125,7 +128,7 @@ class Walkie private constructor(private val context: Context) {
             CoroutineExceptionHandler { _, t -> Log.e(TAG, "Unexpected: ${t.javaClass.simpleName} at ${t.stackTrace.take(12).joinToString(" < ")}") },
     )
     private val prefs = context.getSharedPreferences("walkie", Context.MODE_PRIVATE)
-    private val audio = context.getSystemService(AudioManager::class.java)
+    private val audio = context.getSystemService(AudioManager::class.java).also { Guard.protectSound(context) }
     private val tor = Tor.get(context)
     private val switching = Mutex()
 
@@ -181,7 +184,7 @@ class Walkie private constructor(private val context: Context) {
     }
 
     /** Try everybody now, contacts and the hosts of groups, instead of waiting out the current pause. */
-    internal fun hurry() { engine.hurry(); groupLines.hurry() }
+    internal fun hurry() { tor.hurry(); engine.hurry(); groupLines.hurry() }
 
     /** Returns once it is known who or what [id] is, if anything. Groups are waited for only if it is no contact, and not for ever. */
     internal suspend fun load(id: String) {
@@ -257,7 +260,8 @@ class Walkie private constructor(private val context: Context) {
 
     private val contactStore = EncryptedContactStore(context)
     /** The contacts, and the lines to them. Groups have one of their own: see [groups]. */
-    val engine = WalkieEngine(
+    @OptIn(ExperimentalCoroutinesApi::class)
+    val engine: WalkieEngine = WalkieEngine(
         net, contactStore, EncryptedNoteStore(context), player, EncryptedPictureStore(context),
         elapsedMs = SystemClock::elapsedRealtime,
         startQuality = { Choices.startQuality(context) },
@@ -265,19 +269,23 @@ class Walkie private constructor(private val context: Context) {
         inUse = ::inUse,
         log = { Log.i(TAG, it) },
         film = films,
+        // Each contact holds a thread or two, and several while they are being called. Otherwise the vault, the photos and Tor itself would wait for one with many contacts.
+        io = Dispatchers.IO.limitedParallelism(512),
         aside = hall,
+        elsewhere = { groupLines.roundTrips() },
     ).also { hall.pairs = it }
     private fun inUse(noteId: String) =
         notePlayer.playing.value?.noteId == noteId || live.value?.noteId == noteId || photo.value == noteId || reading != null && notesOf(noteId) == reading
 
     // A second engine for the lines of groups, over the same Tor. Without one it has nothing to do.
     private val groupNotes = EncryptedNoteStore(context, "walkie/groups/notes", "walkie-group-notes", EncryptedNoteStore.LEAST_FREE_OF_GROUPS)
-    private val groupLines = groupEngine(
+    private val groupLines: WalkieEngine = groupEngine(
         net, groupBook.links, groupNotes, EncryptedPictureStore(context, "walkie/groups/pictures", "walkie-group-pictures"), hall, System::currentTimeMillis, SystemClock::elapsedRealtime,
         burnAfterMs = { Choices.burnAfter(context).ms }, inUse = ::inUse,
         // Somebody is speaking to a contact, or a contact to us, and that is live.
         yieldTo = { player.playing.value != null || films.live.value != null || _talking.value?.let { !isGroup(it) } == true },
         log = { Log.i(TAG, it) },
+        elsewhere = { engine.roundTrips() },
     ).also { hall.engine = it }
 
     /** Whatever is wanted of groups, but for what is said in them: that is asked for here, as with contacts, and the group's id stands for the person. */
@@ -557,7 +565,7 @@ class Walkie private constructor(private val context: Context) {
     private fun notesOf(noteId: String): String? = notes.of(noteId)?.contactId
 
     /** What has been typed and not sent, by person or group. In memory only. */
-    internal val drafts = HashMap<String, String>()
+    internal val drafts = ConcurrentHashMap<String, String>()
 
     // ---- one's own notes about contacts and groups ----
 
@@ -757,7 +765,10 @@ class Walkie private constructor(private val context: Context) {
     private fun before(): Errands {
         val was = runCatching { vaultStore.errands()?.let { Errands.fromJson(JSONObject(it)) } }
             .onFailure { Log.e(TAG, "The vault: ${it.javaClass.simpleName}") }.getOrNull() ?: return Errands()
-        val (gone, left) = was.out.partition { (_, to) -> remove(Uri.parse(to)) }
+        val (gone, left) = was.out.partition { (_, to) ->
+            // What it was to be written over, if there was anything, is still as it was.
+            if (to.startsWith(NOT_BEGUN)) Uri.parse(to.removePrefix(NOT_BEGUN)).let { if (isEmpty(it)) remove(it); true } else remove(Uri.parse(to))
+        }
         if (gone.isNotEmpty()) takenOut.value = TakenOut.FAILED
         return was.cutOff(Keeping.CUT_OFF.name).copy(out = emptyList(), left = was.left + left.map { it.first })
     }
@@ -884,7 +895,7 @@ class Walkie private constructor(private val context: Context) {
         hold(to, Intent.FLAG_GRANT_READ_URI_PERMISSION or Intent.FLAG_GRANT_WRITE_URI_PERMISSION)
         var mark = "" to to.toString()
         copying({
-            mark = aboutFile(to).first to to.toString()
+            mark = aboutFile(to).first to NOT_BEGUN + to
             errand { it.copy(out = it.out + mark) }
         }) {
             var begun = false
@@ -894,6 +905,10 @@ class Walkie private constructor(private val context: Context) {
                 _bringing.value = Bringing(kept.note.name, 0f, out = true)
                 var shown = 0f
                 vault.openFile(id).use { file ->
+                    // Opening it empties it, so from here on it is not left alone.
+                    val begins = mark.first to to.toString()
+                    errand { it.copy(out = it.out - mark + begins) }
+                    mark = begins
                     context.contentResolver.openOutputStream(to, "wt")!!.use { out ->
                         begun = true
                         check(file.copyTo(out) { done ->
@@ -912,6 +927,8 @@ class Walkie private constructor(private val context: Context) {
         }
     }
 
+    /** False also if nobody can say. */
+    private fun isEmpty(file: Uri) = runCatching { context.contentResolver.openAssetFileDescriptor(file, "r")?.use { it.length } }.getOrNull() == 0L
     private fun remove(file: Uri) = runCatching { DocumentsContract.deleteDocument(context.contentResolver, file) }.getOrDefault(false)
 
     /** From the start, or stop it if it is the one playing. */
@@ -1211,6 +1228,8 @@ class Walkie private constructor(private val context: Context) {
     internal val ringer = Ringer(context)
     private val limit = RingLimit()
     private var ringEnds: Job? = null
+    /** When a ring that made no sound was last counted as missed, by contact. */
+    private val missedAt = HashMap<String, Long>()
     private val _ringIn = MutableStateFlow<String?>(null)
     /** Who is ringing this phone. */
     val ringIn: StateFlow<String?> = _ringIn.asStateFlow()
@@ -1248,7 +1267,13 @@ class Walkie private constructor(private val context: Context) {
         engine.answerRing(contactId, seen = false)
         val aloud = _ringIn.value == null && audio.mode == AudioManager.MODE_NORMAL &&
             limit.allow(contactId, SystemClock.elapsedRealtime())
-        if (!aloud) return missedRing(contactId)
+        if (!aloud) {
+            // Nobody rings that often with the button there is, and each one counted is written down.
+            val now = SystemClock.elapsedRealtime()
+            if (now - (missedAt[contactId] ?: Long.MIN_VALUE / 2) < MISSED_APART_MS) return
+            missedAt[contactId] = now
+            return missedRing(contactId)
+        }
         _ringIn.value = contactId
         ringer.ring(contactId, name)
         ringEnds = scope.launch { delay(RING_MS); ringOver(contactId, seen = false) }
@@ -1280,6 +1305,7 @@ class Walkie private constructor(private val context: Context) {
     @Synchronized
     private fun forgetRings(contactId: String) {
         if (_ringIn.value == contactId) { _ringIn.value = null; ringEnds?.cancel() }
+        missedAt -= contactId
         ringer.clear(contactId)
     }
 
@@ -1412,6 +1438,10 @@ class Walkie private constructor(private val context: Context) {
         internal const val RING_MS = 20_000L
         /** From one ring to the next, to the same person. The other phone has its own limit: [RingLimit]. */
         private const val RING_AGAIN_MS = 60_000L
+        /** Whoever could not be heard ringing may ring again a minute after they did, and is counted as missed 20 seconds after that. */
+        private const val MISSED_APART_MS = 30_000L
+        /** Before where a copy out of the vault goes, for as long as nothing there has been touched. */
+        private const val NOT_BEGUN = "?"
         /** A version that cannot ring says nothing at all. */
         private const val NO_REPLY_MS = 15_000L
         /** A sound for a message that came longer ago than this says nothing any more. See [Moment]. */

@@ -73,6 +73,9 @@ internal class RouteFinder(
     }
 }
 
+/** Before all ways are tried again, once they have been [times] times before without any getting through. */
+internal fun pauseMs(times: Int): Long = longArrayOf(5_000, 15_000, 30_000, 60_000, 120_000).let { it[times.coerceIn(it.indices)] }
+
 /**
  * Tor's open connections to the network, from its ORCONN events.
  *

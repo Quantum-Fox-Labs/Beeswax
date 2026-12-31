@@ -8,6 +8,7 @@ import android.content.pm.PackageManager
 import android.content.res.ColorStateList
 import android.content.res.Configuration
 import android.graphics.Bitmap
+import android.graphics.BitmapFactory
 import android.net.Uri
 import android.os.Bundle
 import android.os.SystemClock
@@ -518,7 +519,14 @@ class VaultActivity : WalkieScreen() {
     /** Not on the main thread. */
     private fun pictureIn(id: String, bytes: ByteArray): Bitmap? {
         val note = all?.firstOrNull { it.id == id }?.note ?: return null
-        return if (!note.file) Photo.open(bytes, 0) else if (note.mine || Picture.isJpeg(bytes)) Faces.open(bytes) else null
+        return if (!note.file) Photo.open(bytes, 0) else if (note.mine || Picture.isJpeg(bytes) && !huge(bytes)) Faces.open(bytes) else null
+    }
+
+    /** A few bytes can say that they are a picture of any size, and to take it in may need memory for all of that. */
+    private fun huge(bytes: ByteArray) = BitmapFactory.Options().run {
+        inJustDecodeBounds = true
+        BitmapFactory.decodeByteArray(bytes, 0, bytes.size, this)
+        outWidth.toLong() * outHeight > 100_000_000
     }
 
     /** The phone cannot show it after all: another app may. */

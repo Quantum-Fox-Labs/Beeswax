@@ -28,6 +28,7 @@ import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.filterNotNull
 import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.flow.merge
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.mapNotNull
 import kotlinx.coroutines.flow.transformLatest
@@ -210,6 +211,10 @@ class Tor private constructor(private val context: Context) {
         return Socks5.connect(proxyPort, address, port, isolation, timeoutMs, opened)
     }
 
+    /** Somebody is looking: a pause because nothing gets through ends now. What runs is left alone. */
+    fun hurry() { nudges.update { it + 1 } }
+    private val nudges = MutableStateFlow(0)
+
     /**
      * Forget what Tor remembers about onion addresses it could not reach.
      *
@@ -246,11 +251,11 @@ class Tor private constructor(private val context: Context) {
         }
         try {
             while (true) {
-                network.value = connectivity.activeNetwork?.let { n -> connectivity.getNetworkCapabilities(n)?.let { here(n, it, null) } }
+                network.value = connectivity.activeNetwork?.let { n -> connectivity.about(n)?.let { here(n, it, null) } }
                 usable.value = emptySet()
                 // Known from the start, or it would seem to have just come on.
                 online.value = setOfNotNull(connectivity.activeNetwork?.takeIf {
-                    connectivity.getNetworkCapabilities(it)?.hasCapability(NetworkCapabilities.NET_CAPABILITY_VALIDATED) == true
+                    connectivity.about(it)?.hasCapability(NetworkCapabilities.NET_CAPABILITY_VALIDATED) == true
                 })
                 try {
                     connectivity.registerNetworkCallback(
@@ -267,10 +272,13 @@ class Tor private constructor(private val context: Context) {
                 }
             }
             var wait = 2_000L
+            var inVain = 0
             while (true) {
                 val startedAt = System.nanoTime()
                 val choice = asked.value
                 val chosen = _route.value
+                fun now() = listOf(asked.value, network.value, online.value, nudges.value)
+                val was = now()
                 try {
                     connect(choice, chosen)
                 } catch (e: CancellationException) {
@@ -278,10 +286,17 @@ class Tor private constructor(private val context: Context) {
                 } catch (e: OtherRoute) {
                     Log.i(TAG, "Starting over: ${e.message}")
                     wait = 2_000L
+                    if (e is NoWay) {
+                        _state.value = TorState.Failed(if (e.ran) "nothing got through" else "Tor does not start")
+                        // Four of them all night long would only empty the battery. Whatever could make a difference ends the pause.
+                        // A change during the last round has not been tried from the start either.
+                        if (withTimeoutOrNull(pauseMs(inVain++)) { merge(asked, network, online, nudges).first { now() != was } } != null || now() != was) inVain = 0
+                    } else inVain = 0
                     continue
                 } catch (t: Throwable) {
                     Log.w(TAG, "Tor stopped: ${t.message}")
                     _state.value = TorState.Failed(t.message ?: t.javaClass.simpleName)
+                    inVain = 0
                 }
                 if (System.nanoTime() - startedAt > 60_000_000_000L) wait = 2_000L
                 withTimeoutOrNull(wait) { asked.first { it != choice } }
@@ -293,7 +308,12 @@ class Tor private constructor(private val context: Context) {
     }
 
     /** Over because Tor is to be reached another way, not because anything broke. */
-    private class OtherRoute(why: String) : IOException(why)
+    private open class OtherRoute(why: String) : IOException(why)
+    /** Every way was tried. [ran]: at least one of them was a Tor that ran, so it is the network. */
+    private class NoWay(val ran: Boolean) : OtherRoute("nothing got through")
+
+    /** Some phones with Android 11 refuse now and then for no reason of ours. What is not known here comes by the callbacks. */
+    private fun ConnectivityManager.about(n: Network) = try { getNetworkCapabilities(n) } catch (_: SecurityException) { null }
 
     private fun here(n: Network, about: NetworkCapabilities, before: Here?): Here {
         if (!about.hasTransport(NetworkCapabilities.TRANSPORT_VPN)) return Here(n, false, "")
@@ -307,7 +327,7 @@ class Tor private constructor(private val context: Context) {
     /** What kind of network it is. What works on one Wi-Fi says little about mobile data. */
     private fun networkKind(): String {
         val connectivity = context.getSystemService(ConnectivityManager::class.java)
-        val about = network.value?.network?.let(connectivity::getNetworkCapabilities) ?: return "none"
+        val about = network.value?.network?.let { connectivity.about(it) } ?: return "none"
         return when {
             about.hasTransport(NetworkCapabilities.TRANSPORT_VPN) -> "vpn"
             about.hasTransport(NetworkCapabilities.TRANSPORT_WIFI) -> "wifi"
@@ -328,6 +348,8 @@ class Tor private constructor(private val context: Context) {
             _announced.value = emptySet()
             publishing.withLock { published.clear() }
             val firstRun = runs
+            /** Whether any Tor ran for long enough to be given up on. */
+            val ran = MutableStateFlow(false)
 
             fun begin(route: Route): Run {
                 val run = Run(++runs, route)
@@ -338,6 +360,7 @@ class Tor private constructor(private val context: Context) {
                     } catch (e: IOException) {
                         e
                     }
+                    if (why is OtherRoute) ran.value = true
                     racing.update { it - run }
                     if (chosen != Route.AUTO || used.value === run) over.complete(why) else Log.i(TAG, "${run.route} is out: ${why.message}")
                 }
@@ -347,7 +370,7 @@ class Tor private constructor(private val context: Context) {
             }
 
             val only = if (chosen == Route.AUTO) null else begin(chosen)
-            if (only == null) launch { race(finder.order(networkKind()), racing, used, over) { begin(it) } }
+            if (only == null) launch { race(finder.order(networkKind()), racing, used, over, ran) { begin(it) } }
 
             launch {
                 val first = racing.mapNotNull { all -> all.entries.firstOrNull { it.value >= 100 }?.key }.first()
@@ -445,6 +468,7 @@ class Tor private constructor(private val context: Context) {
         racing: StateFlow<Map<Run, Int>>,
         used: StateFlow<Run?>,
         over: CompletableDeferred<IOException>,
+        ran: StateFlow<Boolean>,
         begin: (Route) -> Unit,
     ) = coroutineScope {
         val watching = launch {
@@ -475,7 +499,7 @@ class Tor private constructor(private val context: Context) {
             // Most likely there was no internet behind the network. That says nothing about
             // the ways, and the slow ones must not be left in front when it is back.
             finder.forget(networkKind())
-            over.complete(OtherRoute("nothing got through"))
+            over.complete(NoWay(ran.value))
         }
         used.filterNotNull().first()
         racers.cancel()
@@ -603,7 +627,11 @@ class Tor private constructor(private val context: Context) {
                             // that is what makes Tor drop the connections it had.
                             tor.command("SETCONF DisableNetwork=1")
                             lines.reset()
-                            if (current != null) tor.command("SETCONF DisableNetwork=0")
+                            if (current != null) {
+                                tor.command("SETCONF DisableNetwork=0")
+                                // After a day without a network it has gone to sleep, and would not even try.
+                                try { tor.command("SIGNAL ACTIVE") } catch (e: IOException) { Log.i(TAG, "Not woken: ${e.message}") }
+                            }
                         }
                     } catch (e: IOException) {
                         ended.complete(IOException("Lost touch with Tor: ${e.message}"))

@@ -18,6 +18,76 @@ class FilmPlayoutTest {
         assertThat(next(1_499, 1_700)).isEqualTo(Next.PLAY)
     }
 
+    // ---- as groups have it: two and a half seconds, or one and a half if it comes as fast as it plays ----
+
+    private fun soon() = FilmPlayout(startWithMs = 2_500, soonMs = 1_500)
+    /** When it would begin, of a film that comes at [part] of the speed at which it plays, in steps of [stepMs]. */
+    private fun begins(part: Double, stepMs: Long = 60, lengthMs: Long = 20_000): Long {
+        val out = soon()
+        for (here in stepMs..lengthMs step stepMs) {
+            val now = 5_000 + (here / part).toLong()
+            out.arrived(here, now)
+            if (out.next(0, now, false) == Next.PLAY) return here
+        }
+        return -1
+    }
+
+    @Test fun `it starts sooner if it has come as fast as it plays`() {
+        for (part in listOf(1.0, .95)) assertThat(begins(part)).isEqualTo(1_500)
+        // Faster than that it is watched for a second before it is believed, or has two and a half in hand by then.
+        for (part in listOf(4.0, 2.0, 1.5)) assertThat(begins(part) / part).isLessThan(1_100.0)
+        for (part in listOf(.85, .6, .3, .15)) assertThat(begins(part)).isEqualTo(2_520)
+        // Nothing is known of how fast it comes if that much was here at once.
+        assertThat(soon().apply { arrived(1_500, 0) }.next(0, 0, false)).isEqualTo(Next.WAIT)
+        assertThat(soon().apply { arrived(2_500, 0) }.next(0, 0, false)).isEqualTo(Next.PLAY)
+        assertThat(soon().apply { arrived(700, 0); ended(whole = true) }.next(0, 0, false)).isEqualTo(Next.PLAY)
+    }
+
+    @Test fun `what had gathered while a voice was played is not taken for speed`() {
+        // Two seconds of a film that comes at four fifths, decoded in a quarter of a second, and then the rest as it comes.
+        val out = soon()
+        for (n in 1..5) out.arrived(320L * n, 50L * n)
+        assertThat(out.next(0, 250, false)).isEqualTo(Next.WAIT)
+        var here = 1_600L; var now = 250L
+        while (true) { here += 48; now += 60; out.arrived(here, now); if (out.next(0, now, false) == Next.PLAY) break }
+        assertThat(here).isAtLeast(2_500)
+        // The same at the speed at which it plays.
+        val quick = soon()
+        for (n in 1..5) quick.arrived(320L * n, 50L * n)
+        here = 1_600; now = 250
+        while (true) { here += 60; now += 60; quick.arrived(here, now); if (quick.next(0, now, false) == Next.PLAY) break }
+        assertThat(here).isLessThan(2_500)
+    }
+
+    @Test fun `one that stood still is not taken for quick, and one that catches up is`() {
+        val out = soon()
+        out.arrived(100, 0); out.arrived(1_400, 1_300)
+        assertThat(out.next(0, 1_300, false)).isEqualTo(Next.WAIT)
+        out.arrived(1_600, 2_600)
+        assertThat(out.next(0, 2_600, false)).isEqualTo(Next.WAIT)
+        out.arrived(2_400, 2_620)
+        assertThat(out.next(0, 2_620, false)).isEqualTo(Next.WAIT)
+        out.arrived(2_460, 2_621)
+        assertThat(out.next(0, 2_621, false)).isEqualTo(Next.PLAY)
+    }
+
+    @Test fun `run dry it waits for two and a half seconds however fast it came at first`() {
+        val out = soon()
+        out.arrived(100, 0); out.arrived(1_600, 1_500)
+        assertThat(out.next(0, 1_500, false)).isEqualTo(Next.PLAY)
+        assertThat(out.next(1_600, 3_100, false)).isEqualTo(Next.WAIT)
+        out.arrived(4_000, 3_200)
+        assertThat(out.next(1_600, 3_200, false)).isEqualTo(Next.WAIT)
+        out.arrived(4_100, 3_210)
+        assertThat(out.next(1_600, 3_210, false)).isEqualTo(Next.PLAY)
+    }
+
+    @Test fun `it waited for somebody's voice, and then goes by how it came until now`() {
+        val out = soon()
+        out.arrived(100, 0); out.arrived(4_100, 4_000)
+        assertThat(out.next(0, 9_000, true)).isEqualTo(Next.PLAY)
+    }
+
     @Test fun `one that is over before that starts at once`() {
         out.arrived(700, 0)
         assertThat(next(0, 0)).isEqualTo(Next.WAIT)

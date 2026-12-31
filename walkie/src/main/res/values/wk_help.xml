@@ -114,12 +114,13 @@
         <item>There is no backup. If you lose the phone or uninstall Beeswax, what is in the vault is gone.</item>
     </string-array>
 
-    <string name="wk_help_lock">App lock and screenshots</string>
+    <string name="wk_help_lock">App lock, screenshots and recordings</string>
     <string-array name="wk_help_lock_lines">
         <item>With <b>App lock</b> on, Beeswax asks for your fingerprint or the phone\'s PIN. Whoever knows that PIN can open it too.</item>
         <item>The lock hides the screen, not the sound. People can still ring you, and you may still hear them out loud.</item>
         <item><b>Block screenshots</b> is on from the start. It works on your phone only: the other person can switch it off on theirs, or photograph the screen.</item>
-        <item>Both are in Settings, under <b>Your privacy</b>.</item>
+        <item><b>Block sound recording</b> is on from the start too, on Android 10 or later. Other apps on your phone get silence instead of what Beeswax plays. It can\'t stop a microphone nearby.</item>
+        <item>All of these are in Settings, under <b>Your privacy</b>.</item>
     </string-array>
 
     <string name="wk_help_card">Notes about people, and your picture</string>

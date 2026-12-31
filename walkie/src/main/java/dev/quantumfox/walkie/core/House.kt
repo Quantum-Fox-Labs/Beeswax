@@ -161,6 +161,8 @@ internal class Allowance(private val mostADay: Long = MOST_A_DAY, private val of
         if (until > (sent[id] ?: 0)) sent[id] = until
         counted[id]?.next = until
     }
+    /** Nothing of it has been sent to them. */
+    fun none(id: String): Boolean = id !in sent
     fun done(id: String) { sent -= id; counted -= id }
 
     private fun newDay() { nowMs().let { if (it - dayAt >= DAY_MS) { dayAt = it; bytes = 0; notes = 0; reopened = 0; again = 0 } } }
@@ -190,13 +192,14 @@ internal class Allowance(private val mostADay: Long = MOST_A_DAY, private val of
 fun groupEngine(
     net: OnionNet, links: ContactStore, notes: NoteStore, pictures: PictureStore, house: House,
     wallMs: () -> Long, elapsedMs: () -> Long, burnAfterMs: () -> Long, inUse: (String) -> Boolean, yieldTo: () -> Boolean, log: (String) -> Unit,
+    elsewhere: () -> List<Long> = { emptyList() },
 ) = WalkieEngine(
     net, links, notes, VoiceSink.None, pictures, wallMs, elapsedMs,
     pingEveryMs = 20_000, deadAfterMs = 70_000, newBackoff = { Backoff(mostMs = 5 * 60_000) },
     burnAfterMs = burnAfterMs, inUse = inUse,
     // Each open line holds a thread, and another while somebody slow is sent something.
     io = Dispatchers.IO.limitedParallelism(100), doors = 24, tellForMs = GroupBook.TELL_FOR_MS,
-    house = house, yieldTo = yieldTo, fileMost = GROUP_FILE_MOST, spreadMs = 10_000, log = log,
+    house = house, yieldTo = yieldTo, fileMost = GROUP_FILE_MOST, spreadMs = 10_000, log = log, elsewhere = elsewhere,
 )
 
 /** It is sent once for each of the others. */

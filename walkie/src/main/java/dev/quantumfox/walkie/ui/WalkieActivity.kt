@@ -733,11 +733,14 @@ class WalkieActivity : WalkieScreen() {
             many(R.plurals.wk_vault_already_these, all.count { it == Walkie.Keeping.ALREADY }),
         )
         // Whoever goes on to burn them has to know which are not in there. That is not for a word that goes away by itself.
-        if (not.isEmpty()) Toast.makeText(this, lines.joinToString(" "), Toast.LENGTH_LONG).show() else AlertDialog.Builder(this)
-            .setTitle(many(R.plurals.wk_vault_not_these, not.size))
-            .setMessage((lines + not.map(::whyNot).distinct().map(::getString) + listOfNotNull(getString(R.string.wk_vault_not_these_about).takeIf { still })).joinToString("\n\n"))
-            .setPositiveButton(R.string.wk_ok, null)
-            .create().showCovered(this)
+        if (not.isEmpty()) Toast.makeText(this, lines.joinToString(" "), Toast.LENGTH_LONG).show() else whenOpen {
+            // It may have taken until after the lock came up.
+            AlertDialog.Builder(this)
+                .setTitle(many(R.plurals.wk_vault_not_these, not.size))
+                .setMessage((lines + not.map(::whyNot).distinct().map(::getString) + listOfNotNull(getString(R.string.wk_vault_not_these_about).takeIf { still })).joinToString("\n\n"))
+                .setPositiveButton(R.string.wk_ok, null)
+                .create().showCovered(this)
+        }
     }
 
     private fun sayKept(kind: Kind?, how: Walkie.Keeping) {
@@ -766,7 +769,7 @@ class WalkieActivity : WalkieScreen() {
 
     // ---- pictures and files, from and to the rest of the phone ----
 
-    internal fun pickPicture() { picking = true; toSend.launch(PickVisualMediaRequest(PickVisualMedia.ImageOnly)) }
+    internal fun pickPicture() { picking = true; runCatching { toSend.launch(PickVisualMediaRequest(PickVisualMedia.ImageOnly)) }.onFailure { picking = false; toast(R.string.wk_me_bad) } }
     internal fun pickFile() { picking = true; runCatching { fileToSend.launch(arrayOf("*/*")) }.onFailure { picking = false; toast(R.string.wk_file_bad) } }
 
     /** As it stands in a question. */
@@ -882,8 +885,7 @@ class WalkieActivity : WalkieScreen() {
                     val bytes = walkie.fileOf(id)
                     // Burned meanwhile, or not to be read.
                     check(bytes.isNotEmpty())
-                    begun = true
-                    contentResolver.openOutputStream(uri, "wt")!!.use { it.write(bytes) }
+                    contentResolver.openOutputStream(uri, "wt")!!.use { begun = true; it.write(bytes) }
                 }.onFailure {
                     // Half of it is no use, nor is the empty one Android has just made. One that was there before is not touched.
                     runCatching { if (begun || sizeOf(uri) == 0L) DocumentsContract.deleteDocument(contentResolver, uri) }
@@ -903,7 +905,12 @@ class WalkieActivity : WalkieScreen() {
     private var pictureFor: String? = null
 
     /** Android's own picker, which hands over the one picture and nothing else. */
-    internal fun choosePicture(group: String? = null) { pictureFor = group; picking = true; gallery.launch(PickVisualMediaRequest(PickVisualMedia.ImageOnly)) }
+    internal fun choosePicture(group: String? = null) {
+        pictureFor = group
+        picking = true
+        // A few phones have nothing to pick one with.
+        runCatching { gallery.launch(PickVisualMediaRequest(PickVisualMedia.ImageOnly)) }.onFailure { picking = false; toast(R.string.wk_me_bad) }
+    }
 
     private fun fitPicture(uri: android.net.Uri) {
         val group = pictureFor
@@ -931,10 +938,13 @@ class WalkieActivity : WalkieScreen() {
         if (walkie.engine.stuck.value) return@askText toast(R.string.wk_stuck)
         if (!walkie.on.value) turnOn()
         people.making(true)
+        fun there() = listOf(page?.id, chat?.id, group?.id, card?.id)
+        val before = there()
         work {
             try {
                 val id = withTimeoutOrNull(INVITE_WITHIN_MS) { makeInvite(name) }
-                if (id != null) openWindow(id)
+                // Not over another window that has been opened since, where somebody may be talking. It is in Contacts.
+                if (id != null) { if (there() == before && walkie.talking.value == null) openWindow(id) else toast(R.string.wk_invite_ready) }
                 else toast(if (walkie.torState.value is TorState.NoNetwork) R.string.wk_no_network else R.string.wk_invite_failed)
             } catch (_: NotSavedException) {
                 toast(R.string.wk_not_saved)
@@ -974,14 +984,17 @@ class WalkieActivity : WalkieScreen() {
 
     /** From a notification, or from a tapped link. With a link nothing happens until the person has given it a name. */
     private fun openedWith(intent: Intent) {
-        intent.getStringExtra(OPEN)?.let { id ->
-            setIntent(Intent(this, WalkieActivity::class.java))
-            return openWindow(id)
-        }
-        intent.getStringExtra(TURN_TO)?.let { name ->
-            setIntent(Intent(this, WalkieActivity::class.java))
-            Tab.entries.firstOrNull { it.name == name && it != Tab.VAULT }?.let(::turnTo)
-            return
+        // Other apps come in by another name, that of the icon or of the link. What they put in is not looked at: some cannot even be unpacked.
+        if (intent.component?.className == WalkieActivity::class.java.name) {
+            intent.getStringExtra(OPEN)?.let { id ->
+                setIntent(Intent(this, WalkieActivity::class.java))
+                return openWindow(id)
+            }
+            intent.getStringExtra(TURN_TO)?.let { name ->
+                setIntent(Intent(this, WalkieActivity::class.java))
+                Tab.entries.firstOrNull { it.name == name && it != Tab.VAULT }?.let(::turnTo)
+                return
+            }
         }
         val link = intent.takeIf { it.action == Intent.ACTION_VIEW }?.dataString ?: return
         setIntent(Intent(this, WalkieActivity::class.java))

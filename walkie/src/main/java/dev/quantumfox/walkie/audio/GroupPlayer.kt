@@ -46,6 +46,7 @@ internal class GroupPlayer(
         othersWait = { begun -> (begun || filmMay()) && contactWaits() },
         // It has come by way of the host's phone, and so less evenly.
         startWithMs = 2_500,
+        soonMs = 1_500,
     )
     private val far = MutableStateFlow<NotePlayer.Playing?>(null)
     /** How many there are, or of a video how many would last as long. 0 as long as that is not known. */

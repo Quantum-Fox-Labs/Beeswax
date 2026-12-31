@@ -44,6 +44,8 @@ internal class FilmPlayer(
     private val othersWait: (begun: Boolean) -> Boolean = { begun -> begun && !voiceIdle() },
     /** How much has to be in hand before it begins. */
     private val startWithMs: Long = 1_500,
+    /** Or this much, if it comes as fast as it plays. */
+    private val soonMs: Long = startWithMs,
 ) : FilmSink {
 
     enum class Over {
@@ -178,7 +180,7 @@ internal class FilmPlayer(
     private inner class Turn(private val clip: Clip) {
         private val since = now()
         private val reader = FilmReader()
-        private val playout = FilmPlayout(startWithMs)
+        private val playout = FilmPlayout(startWithMs, soonMs = soonMs)
         private val info = MediaCodec.BufferInfo()
         private var heading: FilmReader.Part.Heading? = null
         private var size: Size? = null
@@ -288,7 +290,7 @@ internal class FilmPlayer(
             val waits = next == FilmPlayout.Next.WAIT && !complete && (speaker != null || now - since > SLOW_MS)
             if (waits != stalled) {
                 stalled = waits
-                if (waits) { stalls++; if (speaker != null) onLevel(0f) }
+                if (waits && speaker != null) { stalls++; onLevel(0f) }
                 show(clip, size, stalled)
             }
             return null
@@ -344,6 +346,8 @@ internal class FilmPlayer(
                         (sum / channels).toShort()
                     }
                     if (pcm.isNotEmpty()) { chunks += Chunk(pcm, loudness(pcm)); decoded += pcm.size }
+                    // Little of a file can be hours of silence. What this app records is far shorter.
+                    check(ms(decoded) <= MOST_SOUND_MS) { "Too much sound" }
                 }
                 ear.releaseOutputBuffer(i, false)
                 if (info.flags and MediaCodec.BUFFER_FLAG_END_OF_STREAM != 0) { earDone = true; break }
@@ -574,6 +578,7 @@ internal class FilmPlayer(
         const val STUCK_MS = 500L
         const val STANDS_STILL_MS = 5_000L
         const val LAST_SOUND_MS = 1_000L
+        private const val MOST_SOUND_MS = 65_000L
         const val LATE_US = 60_000L
         const val MOST_TRIES = 3
         const val TRY_AGAIN_MS = 500L

@@ -18,6 +18,8 @@ class Playout(
     private val hurriedMs: Long = 3_000,
     /** Nine minutes. Whoever starts speaking is only let in while [waiting] is well below this. */
     private val mostPackets: Int = 9_000,
+    /** How long one talk may go on arriving. A press is a minute at most, and a slow line takes longer to bring it. */
+    private val longestMs: Long = 180_000,
 ) {
     sealed interface Next {
         class Play(val contactId: String, val packet: ByteArray) : Next
@@ -29,9 +31,10 @@ class Playout(
     }
 
     private class Talk(val contactId: String, val note: String?, var needs: Int, var lastAt: Long) {
+        val startedAt = lastAt
         val packets = ArrayDeque<ByteArray>()
         var ended = false
-        /** Ended here, for want of anything arriving, and not by whoever was speaking. */
+        /** Ended here, for want of anything arriving or for want of an end, and not by whoever was speaking. */
         var gaveUp = false
         var flowing = false
         /** Since when it has stood still. A slow line brings a little all the time. */
@@ -54,6 +57,8 @@ class Playout(
 
     @Synchronized fun packet(contactId: String, packet: ByteArray, now: Long) {
         val talk = open(contactId) ?: return
+        // One that never ends would keep everybody else waiting. What is in hand is still played.
+        if (now - talk.startedAt > longestMs) { talk.gaveUp = true; talk.ended = true; return }
         talk.lastAt = now
         if (talks.sumOf { it.packets.size } < mostPackets) talk.packets += packet
     }

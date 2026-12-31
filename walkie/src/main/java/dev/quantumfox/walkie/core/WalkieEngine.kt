@@ -47,6 +47,7 @@ import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
 import kotlinx.coroutines.withContext
 import kotlinx.coroutines.withTimeoutOrNull
+import kotlinx.coroutines.yield
 
 /** The road between phones. Tor in the app; a loopback in the tests. */
 interface OnionNet {
@@ -185,6 +186,8 @@ class WalkieEngine(
     private val spreadMs: Long = 0,
     /** Never given a name, an address or a key. */
     private val log: (String) -> Unit = {},
+    /** How long the lines of another engine on this phone take there and back, for [log]. */
+    private val elsewhere: () -> List<Long> = { emptyList() },
 ) {
     private val serial = Dispatchers.Default.limitedParallelism(1)
     private val random = SecureRandom()
@@ -200,6 +203,8 @@ class WalkieEngine(
         val silent = MutableStateFlow(false)
         /** [link] still works, but another is wanted in its place. */
         val replace = MutableStateFlow(false)
+        /** For [replace]: they asked for it, and not this phone. */
+        @Volatile var theyAsked = false
         /** This phone is talking to them. */
         @Volatile var speaking = false
         /** In a group: and what is said is going out over [link], none of it missing. */
@@ -298,7 +303,12 @@ class WalkieEngine(
         /** An earlier version never answers about a video, and must not hold up the rest. */
         fun freeFor(id: String) = note.value.let { it == null || it == id } || waiting == null && elapsedMs() - movedAt > stalledMs
 
-        fun begun(id: String) { note.value = id; there = -1; movedAt = elapsedMs() }
+        fun begun(id: String) { if (note.value != id) { since = elapsedMs(); had = -1 }; note.value = id; there = -1; movedAt = elapsedMs() }
+        /** Since when [note] has been on its way. */
+        var since = 0L
+            private set
+        /** How much of it they had when they first said so; -1 until then. */
+        var had = -1
 
         /** In a group: the note whose next lot is held back for something more urgent. */
         var waiting: String? = null
@@ -510,9 +520,9 @@ class WalkieEngine(
     /**
      * End a channel for both sides. It is gone from this phone's screen at once. If the
      * other phone cannot be told now, what is needed to tell it is kept, out of sight, for
-     * as long as [tellForMs].
+     * as long as [tellForMs]. Seen through also when the screen that asked for it is gone.
      */
-    suspend fun burn(id: String) = withContext(serial) {
+    suspend fun burn(id: String) = withContext(NonCancellable + serial) {
         val entry = entries[id]?.takeIf { house == null } ?: return@withContext
         voice.dropped(id)
         cutFilm(entry)
@@ -669,6 +679,8 @@ class WalkieEngine(
         val link = entry.link ?: return null
         val quality = entry.contact.quality
         val note = notes.begin(id, quality)
+        // The channel was burned at this very moment, and all its notes had gone but this one.
+        if (entry(id) !== entry || entry.contact.burnedAt != 0L) { notes.forget(note, id); return null }
         val at = ByteBuffer.allocate(8).putLong(notes.of(note)?.at ?: wallMs()).array()
         if (!link.send(Frame(FrameType.VOICE_START, bytes(note) + quality.code + at))) {
             notes.finish(note)
@@ -820,6 +832,7 @@ class WalkieEngine(
         internal var handed = false
         /** How often it had to wait for the line. */
         internal var waits = 0
+        internal var begunAt = 0L
 
         /** Kept whatever happens to the line. */
         fun add(piece: ByteArray) {
@@ -862,6 +875,7 @@ class WalkieEngine(
             val ago = (wallMs() - about.at).coerceAtLeast(0)
             if (!link.send(Frame(FrameType.VIDEO_LIVE, ByteBuffer.allocate(17).put(bytes(about.id)).putLong(ago).put(LIVE_FORMAT).array()))) return
             film.link = link
+            film.begunAt = elapsedMs()
             entry.goingLive = film.note
             box.live = film
             box.asked += film.note
@@ -932,6 +946,12 @@ class WalkieEngine(
                     box.begun(noteId)
                     // Another may get in line, in case this one is never answered.
                     if (house != null) fill(entry)
+                    if (firstWith(entry, note)) {
+                        // The others are offered it first: an offer behind which nothing waits says how long a line takes.
+                        yield()
+                        val still = entry.link === link && box.note.value == noteId && noteId in box.offered && entry.outbox.pace.offering(wireOf(entry, note))
+                        notes.of(noteId)?.takeIf { still && owes(entry, it) && firstWith(entry, it) }?.let { lot(entry, link, it, shared(it), 0, FILE_PARTS_AT_ONCE) }
+                    }
                     return@launch
                 }
                 delay(1_000)
@@ -1031,23 +1051,61 @@ class WalkieEngine(
                 if (!entry.allowance.maySend(note.id, next)) return if (more) Unit else putAside(entry, link, box, note.id)
                 box.taken()
             }
-            var size = 0
-            // One at a time, so that speech or a ping can slip in between.
-            for (n in 1..most) {
-                val first = next
-                next = fitting(sound, first)
-                if (next == first) return
-                val last = n == most || next == sound.size
-                val frame = part(wire, sound, first, next, ask = last)
-                // Too far behind. The one that asks for an answer has to get out, or it would end here.
-                if (!link.send(frame)) return offerAgain(entry, note.id)
-                size += frame.body.size
-                if (house != null) entry.allowance.sent(note.id, next)
-                if (last) break
-            }
-            out.pace.sent(wire, next, size)
+            // Too far behind. The one that asks for an answer has to get out, or it would end here.
+            val until = lot(entry, link, note, sound, next, most) ?: return offerAgain(entry, note.id)
+            if (until == next) return
+            next = until
         }
     }
+
+    /** One lot of it, of [most] frames from [start] on. Up to where that went, or null if the line is too far behind for all of it. */
+    private fun lot(entry: Entry, link: Link, note: Note, sound: List<ByteArray>, start: Int, most: Int): Int? {
+        val wire = wireOf(entry, note)
+        var next = start
+        var size = 0
+        // One at a time, so that speech or a ping can slip in between.
+        for (n in 1..most) {
+            val first = next
+            next = fitting(sound, first)
+            if (next == first) return start
+            val last = n == most || next == sound.size
+            val frame = part(wire, sound, first, next, ask = last)
+            if (!link.send(frame)) return null
+            size += frame.body.size
+            if (house != null) entry.allowance.sent(note.id, next)
+            if (last) break
+        }
+        entry.outbox.pace.sent(wire, next, size)
+        return next
+    }
+
+    /**
+     * In a group: whether the first lot goes right behind the offer, without the time there and back that the answer takes. Only of a
+     * photo just made and never sent to them, so they can have nothing of it, and only while nothing more urgent is on its way. If
+     * they do not want it, that lot was for nothing.
+     */
+    private fun firstWith(entry: Entry, note: Note): Boolean {
+        val out = entry.outbox
+        return house != null && note.kind == Kind.PHOTO && wallMs() - maxOf(note.at, note.postedAt) in 0..JUST_MADE_MS && entry.allowance.none(note.id) &&
+            // Whoever made it is only told of its place.
+            !(entry.isMember && note.author == entry.contact.number) &&
+            out.pace.room && !urgent(note) && entry.receiving == null && !out.hurried(out.of(note.kind)) && entries.values.none { it.speaking || it.filmsLive }
+    }
+
+    /**
+     * How fast something large went, and how long this line and the phone's others take there and back at that time: if all are slow it is
+     * the connection of this phone, and if not it is the way of this one line. Not whose line, nor what it was called or said.
+     */
+    private fun went(entry: Entry, what: String, bytes: Int, tookMs: Long) {
+        val took = tookMs.coerceAtLeast(1)
+        // Neither how many there are nor in which order: that would tell who is there.
+        val others = (roundTrips(entry) + elsewhere()).sorted()
+        log("$what: ${bytes / 1000} kB there in $took ms, ${bytes / took} kB/s. There and back ${entry.delayMs?.times(2) ?: "?"} ms, other lines ${if (others.isEmpty()) "?" else others[others.size / 2]}")
+    }
+
+    private fun roundTrips(but: Entry?): List<Long> = synchronized(entries) { entries.values.mapNotNull { e -> e.delayMs?.takeIf { e !== but && e.link != null }?.times(2) } }
+    /** How long each line takes there and back, as last measured. From any thread. */
+    fun roundTrips(): List<Long> = roundTrips(null)
 
     /**
      * Something more urgent goes out over the same connection, and smaller lots are not enough where nine lines each have one. So there
@@ -1174,6 +1232,7 @@ class WalkieEngine(
                         return pump(entry, live)
                     }
                     box.live = null
+                    if (count > 0) went(entry, "Live video", synchronized(live.pieces) { live.pieces.take(count).sumOf { it.size } }, elapsedMs() - live.begunAt)
                 }
                 // Also if it has gone meanwhile: it is one answer less to come.
                 val from = entry.outbox.pace.answered(wire, count)
@@ -1368,6 +1427,7 @@ class WalkieEngine(
         val contact = entry.contact
         val note = notes.of(id)?.takeIf { it.contactId == if (entry.isMember) contact.group else contact.id } ?: return
         val box = entry.outbox.of(note.kind)
+        if (box.note.value == id && box.had < 0 && count >= 0) box.had = count
         when {
             note.burned -> when {
                 !tells(entry, note) -> Unit
@@ -1380,6 +1440,8 @@ class WalkieEngine(
             // Nobody gets what was not meant for them, whoever told them what it is called.
             !owes(entry, note) -> Unit
             count != NOT_NOW && (count < 0 || count >= note.total) -> {
+                // What went over an earlier line does not count, and nor does the place that somebody's own was given.
+                if (note.kind == Kind.PHOTO && count == note.total && box.note.value == id && box.had in 0 until count) sounds[id]?.let { all -> went(entry, "Photo", all.drop(box.had).sumOf { it.size }, elapsedMs() - box.since) }
                 if (entry.isMember) notes.handed(id, contact.number) else notes.delivered(id)
                 entry.allowance.done(id)
                 box.done(id)
@@ -1593,7 +1655,7 @@ class WalkieEngine(
                 entry.takesLive = bits and TAKES_LIVE.toInt() != 0
                 entry.passesOn = bits and PASSES_ON.toInt() != 0
             }
-            FrameType.CALL_AGAIN -> entry.replace.value = true
+            FrameType.CALL_AGAIN -> { entry.theyAsked = true; entry.replace.value = true }
             FrameType.BURN -> house.left(contact)
             FrameType.BURNED, FrameType.GROUP_OUT -> house.frame(contact, frame)
             FrameType.GROUP_HELLO, FrameType.GROUP_IS, FrameType.GROUP_TALKING, FrameType.GROUP_ASK, FrameType.PICTURE_IS, FrameType.PICTURE_PART -> if (!parting) house.frame(contact, frame)
@@ -2049,11 +2111,13 @@ class WalkieEngine(
     private suspend fun attempt(entry: Entry, useOldKey: Boolean, where: OnionNet.Where) = coroutineScope {
         var line: Line? = meet(entry, useOldKey, where)
         var spareSocket: Socket? = null
+        var askedAt: Long? = null
         try {
             while (line != null) {
                 val now: Line = line
                 entry.silent.value = false
                 entry.replace.value = false
+                entry.theyAsked = false
                 val talking = async { holding(now.socket) { converse(entry, now.socket, now.session) } }
                 // A line gone silent may only be slow, and one from before a change of network
                 // may last a while yet, so it is left alone while another is tried. The other phone drops the old one when the new one reaches it.
@@ -2062,6 +2126,14 @@ class WalkieEngine(
                     while (true) {
                         combine(entry.silent, entry.replace) { silent, replace -> silent || replace }.first { it }
                         if (entry.contact.oldKey != null || entry.contact.burnedAt != 0L) awaitCancellation()
+                        // Who moves asks once. One that asks again and again would have this phone do nothing else.
+                        if (entry.theyAsked && !entry.silent.value) {
+                            val rest = (askedAt ?: (elapsedMs() - ASKED_APART_MS)) + ASKED_APART_MS - elapsedMs()
+                            if (rest > 0) withTimeoutOrNull(rest) { entry.silent.first { it } }
+                            askedAt = elapsedMs()
+                            // Trying again for the same is up to this phone.
+                            entry.theyAsked = false
+                        }
                         val works = entry.replace.value && !entry.silent.value
                         // The change would cut off whoever is speaking, or a video on its way as it is recorded.
                         if (works) withTimeoutOrNull(LET_FINISH_MS) {
@@ -2277,7 +2349,6 @@ class WalkieEngine(
                     entry.receiving = note
                     if (!notes.incoming(note, id, quality, spokenAt(frame.body), heard)) entry.receiving = null
                 }
-                change(id) { it.copy(lastHeardAt = wallMs()) }
             }
             FrameType.VOICE -> if (!silent) {
                 entry.receiving?.let { notes.append(it, frame.body) }
@@ -2312,13 +2383,15 @@ class WalkieEngine(
                 // cannot be done the line ends here, and they say it once more on the next.
                 saveForSure(without = entry)
                 synchronized(entries) { entries.remove(id) }
+                // Whatever was begun meanwhile. After this nothing more can be.
+                notes.forgetAll(id)
                 link.sendInstead(listOf(Frame(FrameType.BURNED)))
                 show()
                 if (!silent) _events.tryEmit(WalkieEvent.BurnedByOther(id, name))
                 letGoLater(entry)
             }
             FrameType.BURNED -> if (silent) remove(entry)
-            FrameType.CALL_AGAIN -> entry.replace.value = true
+            FrameType.CALL_AGAIN -> { entry.theyAsked = true; entry.replace.value = true }
             FrameType.RING -> if (!silent) _events.tryEmit(WalkieEvent.Ring(id, frame.body.firstOrNull() == 1.toByte()))
             FrameType.RING_ANSWER -> if (!silent) _events.tryEmit(WalkieEvent.RingAnswer(id, frame.body.firstOrNull() == 1.toByte()))
             FrameType.GROUP_INVITE, FrameType.GROUP_REPLY -> if (!silent) aside.frame(id, frame)
@@ -2506,11 +2579,15 @@ class WalkieEngine(
         private const val LONG_WAITED = 6
         /** Android keeps a network it is leaving for half a minute; by then the new line must be there. */
         private const val LET_FINISH_MS = 12_000L
+        /** How often another phone may have this one call it again while the line is fine. */
+        private const val ASKED_APART_MS = 20_000L
         /** What fits in a frame, less its own heading. */
         private const val PART_BYTES = 1_900
         internal const val PARTS_AT_ONCE = 4
         /** Far more to move: thirty kilobytes, and several of these at once when nothing is urgent; see [Pace]. */
         private const val FILE_PARTS_AT_ONCE = 16
+        /** A photo no older than this can only be on its way for the first time. */
+        private const val JUST_MADE_MS = 30_000L
         /**
          * Pieces of a video being recorded that may be on their way unanswered: some 70 kB, enough for
          * 28 kB/s with two and a half seconds there and back. Worked out, not measured.

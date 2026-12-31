@@ -1,0 +1,2 @@
+New under Your privacy, on Android 10 or later: Block sound recording. Other apps on your phone get silence instead of what Beeswax plays. On from the start.
+Under the hood: a full check of the code, with some twenty small fixes for rare cases.

@@ -150,6 +150,8 @@ internal class TalkWatch {
         for (n in at until open.size) open[n].open = false
         // With nobody before it, it has its place.
         while (line.firstOrNull()?.open == false) line.removeAt(0)
+        // Far more than there are people. A host that says anything at all is not to make it longer for ever.
+        while (line.size > MOST_PLACES) line.removeAt(line.indexOfFirst { !it.open }.coerceAtLeast(0))
     }
 
     /** They have finished. Whether nothing is to be waited for any more: it is here, it was burned, or it does not come. */
@@ -164,6 +166,8 @@ internal class TalkWatch {
     }
 
     internal companion object {
+        /** In the line, with those that are over. */
+        private const val MOST_PLACES = 64
         /** By then the host has offered it, unless it waits there for others, or there is nothing. */
         const val SOON_MS = 3_000L
         /** Offered, and not a word of it has come. */

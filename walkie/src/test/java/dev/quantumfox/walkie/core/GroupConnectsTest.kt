@@ -229,7 +229,8 @@ class GroupConnectsTest : GroupPhonesTest() {
         // Whoever declined can ask themselves.
         assertThat(b.how(a)).isEqualTo(Connecting.How.CAN)
         assertThat(listOf(s, a, b).flatMap { it.contacts }).isEmpty()
-        for (w in listOf(s, a, b)) w.later(7 * 24 * HOUR + 1)
+        // The host's last: whoever still has the question asks it anew on their next line if the host has none any more.
+        for (w in listOf(a, b, s)) w.later(7 * 24 * HOUR + 1)
         assertThat(listOf(s, a, b).flatMap { it.asks }).isEmpty()
         assertThat(a.how(b)).isEqualTo(Connecting.How.CAN)
         a.asks(b); until { b.rows.size == 1 }

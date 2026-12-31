@@ -16,6 +16,13 @@ class RouteTest {
         assertThat(tried).containsExactly(Route.DIRECT, Route.OBFS4, Route.SNOWFLAKE, Route.MEEK, Route.DIRECT).inOrder()
     }
 
+    @Test fun `with no way through the pauses grow, to two minutes at most`() {
+        val pauses = List(400) { pauseMs(it) }
+        assertThat(pauses.first()).isEqualTo(5_000)
+        assertThat(pauses).isInOrder()
+        assertThat(pauses.last()).isEqualTo(120_000)
+    }
+
     @Test fun `every way is in the race once, and one that just failed goes last`() {
         val finder = finder()
         assertThat(finder.order("wifi")).isEqualTo(RouteFinder.ORDER)

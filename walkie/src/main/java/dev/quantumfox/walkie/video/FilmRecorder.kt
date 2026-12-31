@@ -17,6 +17,7 @@ import android.util.Log
 import android.util.Size
 import android.view.Surface
 import dev.quantumfox.walkie.audio.loudness
+import dev.quantumfox.walkie.audio.microphone
 import dev.quantumfox.walkie.core.Cutter
 import dev.quantumfox.walkie.core.FilmWriter
 import java.nio.ByteBuffer
@@ -210,7 +211,7 @@ internal class FilmRecorder(private val size: Size, fps: Int, private val onBrok
         try {
             Process.setThreadPriority(Process.THREAD_PRIORITY_URGENT_AUDIO)
             val least = AudioRecord.getMinBufferSize(RATE, AudioFormat.CHANNEL_IN_MONO, AudioFormat.ENCODING_PCM_16BIT)
-            val on = AudioRecord(MediaRecorder.AudioSource.MIC, RATE, AudioFormat.CHANNEL_IN_MONO, AudioFormat.ENCODING_PCM_16BIT, maxOf(least, RATE * 2 * 3)).also { mic = it }
+            val on = microphone(MediaRecorder.AudioSource.MIC, RATE, maxOf(least, RATE * 2 * 3)).also { mic = it }
             check(on.state == AudioRecord.STATE_INITIALIZED) { "The microphone is not available" }
             on.startRecording()
             val pcm = ShortArray(FRAME)

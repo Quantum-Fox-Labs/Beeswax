@@ -128,8 +128,8 @@ abstract class PhonesTest {
 
     fun test(block: suspend () -> Unit) = runBlocking { withTimeout(20_000) { block() } }
 
-    suspend fun pair(callAgainMs: Long = 150): Pair<Phone, Phone> {
-        val a = Phone(callAgainMs = callAgainMs); val b = Phone(callAgainMs = callAgainMs)
+    suspend fun pair(callAgainMs: Long = 150, new: () -> Phone = { Phone(callAgainMs = callAgainMs) }): Pair<Phone, Phone> {
+        val a = new(); val b = new()
         a.engine.start(); b.engine.start()
         assertThat(b.engine.join(a.invite(), "First").problem).isNull()
         a.connected(); b.connected()
@@ -241,11 +241,14 @@ class MemoryStore(@Volatile var saved: List<Contact> = emptyList()) : ContactSto
     @Volatile var full = false
     /** Saves that failed. */
     val lost = AtomicInteger()
+    /** Told before each time it is written down, on the thread that does it. */
+    @Volatile var saving: () -> Unit = {}
     override fun load(): List<Contact> {
         if (closed.getAndUpdate { (it - 1).coerceAtLeast(0) } > 0) throw java.security.ProviderException("busy")
         return saved
     }
     override fun save(contacts: List<Contact>) {
+        saving()
         if (full) { lost.incrementAndGet(); throw IOException("No space left on device") }
         saved = contacts.toList()
     }

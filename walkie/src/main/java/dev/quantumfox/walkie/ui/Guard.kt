@@ -6,17 +6,20 @@ import android.content.BroadcastReceiver
 import android.content.Context
 import android.content.Intent
 import android.content.IntentFilter
+import android.media.AudioAttributes
+import android.media.AudioManager
 import android.os.Build
 import android.os.PowerManager
 import android.os.SystemClock
 import android.view.WindowManager.LayoutParams.FLAG_SECURE
 import androidx.core.content.ContextCompat
+import dev.quantumfox.walkie.audio.Speaker
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 
 /**
- * The two switches in the settings that keep others out of the app, and whether it is locked
+ * The three switches in the settings that keep others out of the app, and whether it is locked
  * just now. For the main thread.
  *
  * The lock is a door and not a safe: it keeps somebody who has the unlocked phone in their
@@ -26,6 +29,7 @@ import kotlinx.coroutines.flow.asStateFlow
 object Guard {
     private const val LOCK = "app-lock"
     private const val NO_PICTURES = "block-screenshots"
+    private const val NO_SOUND = "block-sound"
     /** Long enough to pick a picture or answer another app without having to unlock again. */
     private const val AWAY_MS = 30_000L
     /** Enough to look for a file. */
@@ -44,6 +48,24 @@ object Guard {
 
     internal fun picturesBlocked(context: Context) = prefs(context).getBoolean(NO_PICTURES, true)
     internal fun blockPictures(context: Context, on: Boolean) = prefs(context).edit().putBoolean(NO_PICTURES, on).apply()
+
+    /** Android lets no ordinary app record what another one plays before version 10, and has nothing to switch there. */
+    internal val soundCanBeBlocked = Build.VERSION.SDK_INT >= 29
+    internal fun soundBlocked(context: Context) = prefs(context).getBoolean(NO_SOUND, true)
+    internal fun blockSound(context: Context, on: Boolean) {
+        prefs(context).edit().putBoolean(NO_SOUND, on).apply()
+        protectSound(context)
+        Speaker.rulesChanged()
+    }
+
+    /**
+     * For all that this app begins to play from here on. Android forgets it when the app ends,
+     * so it is said again at every start, before there is anything to hear.
+     */
+    internal fun protectSound(context: Context) {
+        if (Build.VERSION.SDK_INT >= 29) context.getSystemService(AudioManager::class.java).allowedCapturePolicy =
+            if (soundBlocked(context)) AudioAttributes.ALLOW_CAPTURE_BY_NONE else AudioAttributes.ALLOW_CAPTURE_BY_ALL
+    }
 
     /** The phone has a fingerprint, PIN, pattern or password of its own to ask for. */
     internal fun canAsk(context: Context) = context.getSystemService(KeyguardManager::class.java).isDeviceSecure

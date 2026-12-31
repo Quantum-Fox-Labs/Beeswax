@@ -31,6 +31,7 @@
     <string name="wk_tor_failed">Tor stopped. Trying again…</string>
     <string name="wk_intro">Hold a button and talk. Your voice goes straight to the other phone through Tor, sealed all the way. No server, no number. What you two say, type and send is saved on your two phones only, until you burn it. A copy that one of you saved in a vault stays there.\n\nA group goes through the phone of its host, who can hear and read it all, and is saved on the phones of everybody in it.\n\nWhile it is on, the connection stays open so you hear each other at once. That uses more battery than usual.</string>
     <string name="wk_making_invite">Making an invite…</string>
+    <string name="wk_invite_ready">Your invite is ready. It is in Contacts.</string>
     <string name="wk_invite_failed">That did not work. Try again in a moment.</string>
     <string name="wk_battery">Android may close the connection when the phone rests. Tap to allow it to stay open.</string>
     <string name="wk_notify">Notifications are off, so this phone makes no sound when somebody rings you. Tap to allow them.</string>
